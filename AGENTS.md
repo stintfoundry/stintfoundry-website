@@ -23,6 +23,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - All UI copy goes in `messages/es.json` and `messages/en.json` (same keys in both).
 - Product data only through `@/lib/commerce` (`getProducts`, `getProduct`). Never call a provider directly from a page.
 - Typography: Radio Canada Big is the only typeface (`src/app/fonts.ts`), with -2% tracking set globally in `globals.css`. Titles (h1 to h4) are bold and uppercase; running text is regular and keeps its case. Use `font-semibold` for any other emphasis; no light weights. All text in `ink` (#2D2D2D): hierarchy comes from weight and size, never from gray.
-- Colors: steel `canvas` (#D8D8D8) background, graphite `ink` (#2D2D2D) text, `placeholder` (#AAAAAA) for missing images, `signal` red (#F70200) only in brand marks. Brand marks live in `src/components/brand.tsx`.
+- Colors: steel `canvas` (#D8D8D8) background, graphite `ink` (#2D2D2D) text, `placeholder` (#AAAAAA) for missing images, `signal` blue (#94C2D0) only in brand marks and the page-transition haze. Brand marks live in `src/components/brand.tsx`.
 - Layout: use `Container` (full width, `--gutter` side padding) so content lines up with the hero and product frames. No "·" separators or arrow characters.
-- Run `pnpm lint`, `pnpm typecheck` and `pnpm build` before committing.
+- Run `npm run lint`, `npm run typecheck` and `npm run build` before committing.

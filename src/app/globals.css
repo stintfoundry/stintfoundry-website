@@ -9,9 +9,9 @@
 @theme {
   --color-canvas: #d8d8d8;
   --color-placeholder: #d1cfcf;
-  --color-ink: #2d2d2d;
+  --color-ink: #332220;
   --color-line: #d1cfcf;
-  --color-signal: #f70200;
+  --color-signal: #EDEA8A;
   --color-night: #0f1110;
 
   --font-sans: var(--font-radio-canada-big), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -147,11 +147,16 @@
   animation-delay: calc(var(--i, 0) * 70ms + 350ms);
 }
 
+/* Hold the entrance until the hero video has a frame to show (see hero-video.tsx). */
+#hero:not([data-ready]) :is(.hero-rise, .hero-image) {
+  animation-play-state: paused;
+}
+
 /*
  * Page transition (see src/app/[locale]/template.tsx), after predicterra-web.
- * The page leaves through a red haze: the old page blurs, shrinks a touch and
- * fades into a glow of the brand red rising from the bottom of the canvas, and
- * the new one comes into focus out of it. Never full-strength colour, so no flash.
+ * The page leaves through a blue haze: the old page blurs, drifts up a touch and
+ * fades into a glow of the signal blue rising from the bottom of the canvas, and
+ * the new one rises from below into focus out of it. Never full-strength colour, so no flash.
  * The header stays put (view-transition-name: site-header in header-frame.tsx).
  */
 ::view-transition {
@@ -160,8 +165,8 @@
   background:
     linear-gradient(
       in oklab to top,
-      color-mix(in oklab, var(--color-signal) 30%, transparent) 0%,
-      color-mix(in oklab, var(--color-signal) 12%, transparent) 30%,
+      color-mix(in oklab, var(--color-signal) 60%, transparent) 0%,
+      color-mix(in oklab, var(--color-signal) 25%, transparent) 35%,
       transparent 70%
     ),
     var(--color-canvas);
@@ -181,7 +186,7 @@
   to {
     opacity: 0;
     filter: blur(18px);
-    transform: scale(0.985);
+    transform: translateY(-16px);
   }
 }
 
@@ -189,7 +194,7 @@
   from {
     opacity: 0;
     filter: blur(18px);
-    transform: scale(1.015);
+    transform: translateY(40px);
   }
 }
 

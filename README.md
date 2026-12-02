@@ -6,18 +6,18 @@ Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-in
 
 ```bash
 nvm use            # Node 22
-pnpm install
+npm install
 cp .env.example .env.local
-pnpm dev           # http://localhost:3000 → redirects to /es
+npm run dev         # http://localhost:3000 → redirects to /es
 ```
 
-| Script                      | What it does                          |
-| --------------------------- | ------------------------------------- |
-| `pnpm dev`                  | Development server                    |
-| `pnpm build` / `pnpm start` | Production build and server           |
-| `pnpm lint`                 | ESLint                                |
-| `pnpm typecheck`            | Generates route types and runs `tsc`  |
-| `pnpm format`               | Prettier (sorts Tailwind classes too) |
+| Script                        | What it does                          |
+| ----------------------------- | ------------------------------------- |
+| `npm run dev`                 | Development server                    |
+| `npm run build` / `npm start` | Production build and server           |
+| `npm run lint`                | ESLint                                |
+| `npm run typecheck`           | Generates route types and runs `tsc`  |
+| `npm run format`              | Prettier (sorts Tailwind classes too) |
 
 ## Structure
 

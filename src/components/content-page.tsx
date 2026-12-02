@@ -38,7 +38,9 @@ export function contentPage(key: PageKey, pathname: Exclude<AppPathname, "/produ
     return (
       <Container className="pt-12 md:pt-20">
         <article className="max-w-2xl">
-          <h1 className="text-[clamp(1.25rem,2vw,2rem)] leading-none font-semibold">{t("title")}</h1>
+          <h1 className="text-[clamp(1.25rem,2vw,2rem)] leading-none font-semibold">
+            {t("title")}
+          </h1>
           <p className="mt-6 max-w-md leading-relaxed">{t("description")}</p>
           <p className="mt-10 border-t border-line pt-5">{pages("inProgress")}</p>
         </article>

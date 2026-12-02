@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import type { ProductImage as ProductImageType } from "@/lib/commerce";
 
 /**
  * Product photo inside a frame that sets the aspect ratio. Without a photo the
  * frame stays as a subtle gray placeholder. An optional second photo shows on hover.
+ * Photos fade in once loaded, so they never pop in after a page transition.
  */
 export function ProductImage({
   image,
@@ -24,6 +28,8 @@ export function ProductImage({
   /** Above the fold, but not the LCP image. */
   eager?: boolean;
 }) {
+  const [loaded, setLoaded] = useState(false);
+
   return (
     <div className={`relative overflow-hidden bg-placeholder ${className}`}>
       {image && (
@@ -34,7 +40,9 @@ export function ProductImage({
           sizes={sizes}
           preload={preload}
           loading={!preload && eager ? "eager" : undefined}
-          className="object-cover"
+          onLoad={() => setLoaded(true)}
+          data-loaded={loaded || undefined}
+          className="object-cover opacity-0 transition-opacity duration-500 ease-out data-loaded:opacity-100"
         />
       )}
       {image && hoverImage && (

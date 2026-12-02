@@ -1,10 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 import type { CSSProperties } from "react";
-import heroImage from "@/assets/hero.jpg";
 import { Link } from "@/i18n/navigation";
 import { currentYear } from "@/lib/year";
 import { Checker, Crosshair, Lockup, TriangleBadge } from "./brand";
+import { HeroVideo } from "./hero-video";
 
 /*
  * Frame from the Figma hero: red marks on the gutter near the top and bottom,
@@ -29,17 +28,19 @@ export async function Hero() {
   return (
     <section
       id="hero"
+      // Entrance animations wait for data-ready, set once the video can paint (hero-video.tsx).
       className="relative isolate -mt-(--header-height) h-[calc(100svh-var(--announcement-height))] min-h-[32rem] overflow-hidden bg-night text-canvas"
     >
-      <Image
-        src={heroImage}
-        alt={t("heroImageAlt")}
-        fill
-        preload
-        sizes="100vw"
-        quality={80}
-        placeholder="blur"
-        className="hero-image -z-10 object-cover object-[15%_50%] md:object-[50%_45%]"
+      <HeroVideo
+        label={t("heroImageAlt")}
+        className="hero-image absolute inset-0 -z-10 size-full object-cover"
+      />
+
+      {/* Without JavaScript the hero never gets data-ready: show it as is. */}
+      <noscript
+        dangerouslySetInnerHTML={{
+          __html: "<style>#hero .hero-rise,#hero .hero-image{animation:none}</style>",
+        }}
       />
 
       {crosshairs.map((style, i) => (
@@ -60,16 +61,17 @@ export async function Hero() {
             style={rise(0)}
           />
           <h1 className="text-[clamp(1.5rem,2.5vw,3.25rem)] leading-[1.04]">
-            <span className="hero-rise block font-semibold" style={rise(1)}>
+            <span className="hero-rise block font-medium" style={rise(1)}>
               {t("heroTitleTop")}
             </span>
-            <span className="hero-rise block" style={rise(2)}>
+            {/* Radio Canada Big's lightest weight is Regular (400). */}
+            <span className="hero-rise block font-normal" style={rise(2)}>
               {t("heroTitleBottom")}
             </span>
           </h1>
           <Link
             href="/shop"
-            className="hero-rise mt-[clamp(1rem,1.6vw,1.75rem)] inline-block underline decoration-1 underline-offset-4 transition-opacity duration-150 ease-out hover:opacity-70"
+            className="hero-rise mt-[clamp(1.25rem,2vw,2rem)] inline-flex h-11 items-center bg-canvas px-6 font-bold text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-signal active:scale-[0.97]"
             style={rise(3)}
           >
             {t("heroCta")}

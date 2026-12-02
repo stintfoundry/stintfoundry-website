@@ -4,11 +4,12 @@ import { defineRouting } from "next-intl/routing";
  * Locales and localized URLs.
  *
  * Keys are the internal routes (folders under `src/app/[locale]`),
- * values are the public URLs per locale. Spanish is the default market.
+ * values are the public URLs per locale. English is the default; Spanish only
+ * when the visitor picks it (remembered in the locale cookie).
  */
 export const routing = defineRouting({
   locales: ["es", "en"],
-  defaultLocale: "es",
+  defaultLocale: "en",
   localePrefix: "always",
   pathnames: {
     "/": "/",
