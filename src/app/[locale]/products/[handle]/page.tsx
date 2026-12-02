@@ -3,14 +3,18 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { Suspense } from "react";
-import { Container } from "@/components/container";
+import { AccordionItem } from "@/components/accordion";
 import { Price } from "@/components/price";
-import { ProductImage } from "@/components/product-image";
+import { ProductCard } from "@/components/product-card";
+import { ProductGallery } from "@/components/product-gallery";
 import { VariantSelector } from "@/components/variant-selector";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
+import { getFormatPrice } from "@/lib/format-price";
 import { absoluteUrl, jsonLd, localizedAlternates } from "@/lib/seo";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
+import { currentYear } from "@/lib/year";
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -56,15 +60,30 @@ export default async function ProductPage({ params }: Props) {
   );
 }
 
+/** The info column sticks a little under the header, level with the gallery's thumbnails. */
+const STICKY_TOP = "lg:top-[calc(var(--header-height)+2.5rem)]";
+
 async function ProductDetails({ product }: { product: Product }) {
   const locale = await getLocale();
-  const t = await getTranslations("Product");
-  const handle = product.handle;
-  const href = { pathname: "/products/[handle]", params: { handle } } as const;
+  const [t, allProducts, year, formatPrice] = await Promise.all([
+    getTranslations("Product"),
+    getProducts(locale),
+    currentYear(),
+    getFormatPrice(),
+  ]);
+  const shippingAmount = formatPrice(FREE_SHIPPING_THRESHOLD, { whole: true });
+
+  const href = { pathname: "/products/[handle]", params: { handle: product.handle } } as const;
   const price = product.priceRange.minVariantPrice;
+  const related = allProducts.filter((p) => p.handle !== product.handle).slice(0, 2);
+  const [firstWord, ...rest] = product.title.split(" ");
+
+  // At least two frames, so the layout holds; missing photos stay as placeholders.
+  const gallery = [...product.images, null, null].slice(0, Math.max(2, product.images.length));
 
   return (
-    <Container className="grid gap-10 py-10 md:grid-cols-[3fr_2fr] md:gap-16 md:py-16">
+    // Gallery centered with room on the left, a wide gap, then the info column (after Nude Project).
+    <div className="mx-auto max-w-[112rem] px-(--gutter) pb-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-x-[clamp(3rem,7vw,9rem)] lg:pt-10 lg:pr-[clamp(2rem,6vw,7rem)] lg:pl-[clamp(2rem,8vw,10rem)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({
@@ -86,48 +105,82 @@ async function ProductDetails({ product }: { product: Product }) {
         })}
       />
 
-      <ul className="grid gap-4">
-        {product.images.map((image, i) => (
-          <li key={`${image.url}-${i}`}>
-            <ProductImage
-              image={image}
-              alt={t("imageAlt", { title: product.title, index: i + 1 })}
-              sizes="(min-width: 768px) 60vw, 100vw"
-              preload={i === 0}
-            />
-          </li>
-        ))}
-      </ul>
+      <ProductGallery
+        images={gallery}
+        alts={gallery.map((_, i) => t("imageAlt", { title: product.title, index: i + 1 }))}
+        thumbLabels={gallery.map((_, i) => t("showImage", { index: i + 1 }))}
+      />
 
-      <div className="md:sticky md:top-10 md:self-start">
-        <h1 className="text-3xl md:text-4xl">{product.title}</h1>
-        <Price money={price} className="mt-2 block text-xl text-muted" />
-        <p className="mt-6 max-w-prose">{product.description}</p>
-
-        <div className="mt-8">
-          <VariantSelector options={product.options} variants={product.variants} />
+      {/* Info panel */}
+      <div className={`flex flex-col gap-12 pt-10 lg:sticky lg:self-start lg:pt-0 ${STICKY_TOP}`}>
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+            <h1 className="text-[clamp(1.375rem,1.9vw,2.25rem)] leading-none">
+              <span className="font-semibold">{firstWord}</span>
+              {rest.length > 0 && <span> {rest.join(" ")}</span>}
+            </h1>
+            <p className="text-meta font-semibold tabular-nums">©{year}</p>
+          </div>
+          <p className="mt-6 max-w-sm leading-relaxed">{product.description}</p>
         </div>
 
-        <section className="mt-10 border-t border-line pt-6">
-          <h2 className="text-muted">{t("details")}</h2>
-          <p className="mt-2">{t("material")}</p>
-          <Link href="/size-guide" className="mt-4 inline-block underline underline-offset-4">
-            {t("sizeGuideLink")}
-          </Link>
-        </section>
+        <div className="space-y-6">
+          <Price money={price} className="block text-[clamp(1rem,1.2vw,1.375rem)]" />
+          <VariantSelector options={product.options} variants={product.variants} />
+          <p className="text-meta">{t("freeShipping", { amount: shippingAmount })}</p>
+
+          {related.length > 0 && (
+            <section className="pt-6">
+              <h2 className="mb-4">{t("completeTheLook")}</h2>
+              <ul className="flex gap-2">
+                {related.map((item) => (
+                  <li key={item.id} className="w-[clamp(6.5rem,8vw,9rem)]">
+                    <ProductCard product={item} sizes="8rem" imageClassName="aspect-square" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <div>
+          <AccordionItem title={t("specs")}>
+            <p>{t("specsBody")}</p>
+          </AccordionItem>
+          <AccordionItem title={t("sizing")}>
+            <p>{t("sizingBody")}</p>
+            <Link href="/size-guide" className="inline-block underline underline-offset-2">
+              {t("sizeGuideLink")}
+            </Link>
+          </AccordionItem>
+          <AccordionItem title={t("care")}>
+            <p>{t("careBody")}</p>
+          </AccordionItem>
+          <AccordionItem title={t("shippingTerms")}>
+            <p>{t("shippingBody", { amount: shippingAmount })}</p>
+            <p className="flex gap-4">
+              <Link href="/shipping" className="underline underline-offset-2">
+                {t("shippingLink")}
+              </Link>
+              <Link href="/legal/returns" className="underline underline-offset-2">
+                {t("returnsLink")}
+              </Link>
+            </p>
+          </AccordionItem>
+        </div>
       </div>
-    </Container>
+    </div>
   );
 }
 
 function ProductSkeleton() {
   return (
-    <Container className="grid gap-10 py-10 md:grid-cols-[3fr_2fr] md:gap-16 md:py-16">
-      <div className="aspect-[4/5] bg-surface" />
-      <div className="space-y-4">
-        <div className="h-10 w-2/3 bg-surface" />
-        <div className="h-6 w-1/4 bg-surface" />
+    <div className="mx-auto max-w-[112rem] px-(--gutter) lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-x-[clamp(3rem,7vw,9rem)] lg:pt-10 lg:pr-[clamp(2rem,6vw,7rem)] lg:pl-[clamp(2rem,8vw,10rem)]">
+      <div className="-mx-(--gutter) aspect-[4/5] bg-placeholder lg:mx-0 lg:ml-[calc(clamp(3.5rem,4.2vw,4.75rem)+clamp(1rem,1.6vw,1.75rem))]" />
+      <div className="space-y-4 pt-10 lg:pt-0">
+        <div className="h-8 w-2/3 bg-placeholder" />
+        <div className="h-4 w-1/3 bg-placeholder" />
       </div>
-    </Container>
+    </div>
   );
 }

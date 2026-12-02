@@ -1,6 +1,6 @@
 # Stint Foundry website
 
-Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4. Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
+Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4, Radio Canada Big as the only typeface (bold uppercase titles, -2% tracking). Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
 
 ## Getting started
 
@@ -76,11 +76,13 @@ Pages only call `getProducts()` and `getProduct()` from `@/lib/commerce`, so the
 
 ## Before launch
 
-- [ ] Brand font (replace Geist in `src/app/[locale]/layout.tsx` via `next/font/local`), logo, colors in `globals.css`
+- [x] Typeface (Radio Canada Big), wordmark, colors and hero
+- [ ] Product photos for Dark Star and Burnt Destiny (gray placeholders for now)
 - [ ] Favicon and default Open Graph image
 - [ ] Final claim and copy in `messages/*.json`
 - [ ] Legal pages written (required before the first sale, pre-orders included); have them reviewed by a lawyer or gestoría
 - [ ] Cookie consent banner before adding any analytics or ad pixels
-- [ ] Waitlist or newsletter form (Klaviyo or Shopify Email) with a privacy notice
+- [ ] Connect the newsletter form in the footer (`src/components/newsletter-form.tsx`) to Klaviyo or Shopify Email
+- [ ] Category pages (the home tiles link to the shop for now)
 - [ ] Shopify connected, cart and checkout
 - [ ] Hosting (Vercel recommended for Next.js) and the stintfoundry.com domain

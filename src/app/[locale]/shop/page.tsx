@@ -20,17 +20,15 @@ export default async function ShopPage() {
   const [t, products] = await Promise.all([getTranslations("Shop"), getProducts(locale)]);
 
   return (
-    <Container className="py-16 md:py-24">
-      <header className="mb-12 max-w-2xl">
-        <h1 className="text-4xl md:text-5xl">{t("title")}</h1>
-        <p className="mt-4 text-lg text-muted">{t("description")}</p>
+    <Container className="pt-12 md:pt-20">
+      <header className="mb-10 flex items-baseline justify-between gap-6 border-b border-line pb-5">
+        <h1 className="font-semibold">
+          {t("title")} <span className="font-normal">({products.length})</span>
+        </h1>
+        <p className="hidden sm:block">{t("description")}</p>
       </header>
 
-      {products.length > 0 ? (
-        <ProductGrid products={products} eager />
-      ) : (
-        <p className="text-muted">{t("empty")}</p>
-      )}
+      {products.length > 0 ? <ProductGrid products={products} eager /> : <p>{t("empty")}</p>}
     </Container>
   );
 }

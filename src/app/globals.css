@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens.
+ * Steel (#D8D8D8) is the page background and the text color on photos.
+ * Text on steel is graphite (#2D2D2D). Red is only for brand marks.
+ * Placeholder is a barely different gray for images that don't exist yet.
+ */
+@theme {
+  --color-canvas: #d8d8d8;
+  --color-placeholder: #d1cfcf;
+  --color-ink: #2d2d2d;
+  --color-line: #d1cfcf;
+  --color-signal: #f70200;
+  --color-night: #0f1110;
+
+  --font-sans: var(--font-radio-canada-big), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Type scale. */
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.35;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.5;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  /* Outer page margin. */
+  --gutter: max(0.75rem, 1.4vw);
+  --announcement-height: 2rem;
+  --header-height: 3.5rem;
+  interpolate-size: allow-keywords;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* -2% tracking, set per element so it scales with each font size. */
+  *,
+  ::before,
+  ::after {
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  b {
+    font-weight: inherit;
+  }
+
+  /* Titles: bold and uppercase. Running text, links and labels stay regular and keep their case. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  input::placeholder {
+    color: var(--color-ink);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Accordions open smoothly where the browser supports it. */
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 220ms var(--ease-out-strong),
+      content-visibility 220ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Hero entrance: the photo fades in while settling from a slight zoom,
+ * then the text rises in, staggered, once the photo is mostly there.
+ */
+@keyframes hero-image {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.hero-image {
+  animation: hero-image 1400ms var(--ease-out-strong) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 700ms var(--ease-out-strong) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 350ms);
+}
+
+/*
+ * Page transition (see src/app/[locale]/template.tsx), after predicterra-web.
+ * The page leaves through a red haze: the old page blurs, shrinks a touch and
+ * fades into a glow of the brand red rising from the bottom of the canvas, and
+ * the new one comes into focus out of it. Never full-strength colour, so no flash.
+ * The header stays put (view-transition-name: site-header in header-frame.tsx).
+ */
+::view-transition {
+  /* Clicks during the transition reach the live page. */
+  pointer-events: none;
+  background:
+    linear-gradient(
+      in oklab to top,
+      color-mix(in oklab, var(--color-signal) 30%, transparent) 0%,
+      color-mix(in oklab, var(--color-signal) 12%, transparent) 30%,
+      transparent 70%
+    ),
+    var(--color-canvas);
+}
+
+::view-transition-old(root),
+::view-transition-old(.page-out) {
+  animation: page-out 340ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root),
+::view-transition-new(.page-in) {
+  animation: page-in 640ms cubic-bezier(0.19, 1, 0.22, 1) 240ms both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(18px);
+    transform: scale(0.985);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: scale(1.015);
+  }
+}
+
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-image {
+    animation-name: hero-fade;
+    animation-duration: 300ms;
+  }
+
+  /* No blur or scale: pages just crossfade. */
+  ::view-transition-old(root),
+  ::view-transition-old(.page-out) {
+    animation: hero-fade 150ms ease reverse both;
+  }
+
+  ::view-transition-new(root),
+  ::view-transition-new(.page-in) {
+    animation: hero-fade 200ms ease both;
+  }
+
+  details::details-content {
+    transition: none;
+  }
+}

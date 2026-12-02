@@ -3,6 +3,10 @@
     "siteName": "Stint Foundry",
     "description": "Joyería de acero para quien entrena. Hecha para no quitártela."
   },
+  "Announcement": {
+    "shipping": "Envío gratis en pedidos de más de {amount}",
+    "preorder": "Preventa próximamente"
+  },
   "Navigation": {
     "home": "Inicio",
     "shop": "Tienda",
@@ -20,11 +24,17 @@
     "en": "English"
   },
   "Footer": {
-    "shop": "Tienda",
     "help": "Ayuda",
-    "brand": "Marca",
     "legal": "Legal",
-    "rights": "Todos los derechos reservados."
+    "brand": "Marca",
+    "rights": "Todos los derechos reservados.",
+    "newsletterTitle": "Únete a la lista",
+    "newsletterText": "Entérate antes que nadie de la preventa y de cada nuevo drop.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "Tu email",
+    "subscribe": "Suscribirme",
+    "consent": "He leído y acepto la <link>política de privacidad</link>.",
+    "newsletterSoon": "La lista abre muy pronto. Vuelve en unos días."
   },
   "Legal": {
     "notice": "Aviso legal",
@@ -37,26 +47,44 @@
     "claim": "The weight you wear",
     "heroTitleTop": "The weight",
     "heroTitleBottom": "You wear",
-    "heroImageAlt": "Cadena de acero puesta sobre una camiseta negra",
-    "featured": "Primera colección",
+    "heroImageAlt": "Cadena de acero sobre el pecho, con camiseta de tirantes negra",
+    "heroCta": "Ver la colección",
+    "newIn": "Novedades",
     "viewAll": "Ver todo",
-    "manifestoTitle": "Forjado sesión a sesión",
-    "manifesto": "El metal toma forma con calor y presión. El cuerpo, con constancia. Cada pieza de Stint Foundry está pensada para acompañarte en las dos cosas."
+    "categories": "Categorías",
+    "chains": "Cadenas",
+    "pendants": "Colgantes",
+    "manifestoTitleTop": "Forjado",
+    "manifestoTitleBottom": "Sesión a sesión",
+    "manifesto": "El metal toma forma con calor y presión. El cuerpo, con constancia. Cada pieza de Stint Foundry está pensada para acompañarte en las dos cosas.",
+    "aboutLink": "Nuestra historia",
+    "editorialImageAlt": "Modelo con cadena de acero y camiseta negra"
   },
   "Shop": {
     "title": "Tienda",
-    "description": "Cadenas, pulseras y chapas de acero inoxidable 316L.",
+    "description": "Cadenas y colgantes de acero inoxidable 316L.",
+    "count": "{count, plural, one {# producto} other {# productos}}",
     "empty": "Todavía no hay productos."
   },
   "Product": {
     "from": "Desde {price}",
     "comingSoon": "Próximamente",
-    "preorderNote": "La preventa abre pronto. Apúntate a la lista para enterarte el primero.",
-    "details": "Detalles",
-    "material": "Acero inoxidable 316L, resistente al sudor y al agua.",
-    "sizeGuideLink": "Consulta la guía de tallas",
-    "unavailable": "No disponible",
-    "imageAlt": "{title}, imagen {index}"
+    "addToCart": "Añadir a la cesta",
+    "freeShipping": "Envío gratis en pedidos de más de {amount}",
+    "completeTheLook": "Completa el look",
+    "specs": "Especificaciones",
+    "specsBody": "Acero inoxidable 316L. Resistente al sudor y al agua.",
+    "sizing": "Tallas",
+    "sizingBody": "Elige el largo según dónde quieras que caiga la cadena.",
+    "sizeGuideLink": "Ver la guía de tallas",
+    "care": "Mantenimiento y cuidado",
+    "careBody": "Acláralo con agua después de entrenar y sécalo con un paño suave. Evita productos abrasivos.",
+    "shippingTerms": "Envíos y condiciones",
+    "shippingBody": "Envío gratis en pedidos de más de {amount}.",
+    "shippingLink": "Envíos",
+    "returnsLink": "Devoluciones y garantía",
+    "imageAlt": "{title}, imagen {index}",
+    "showImage": "Ver imagen {index}"
   },
   "Pages": {
     "inProgress": "Contenido en preparación.",

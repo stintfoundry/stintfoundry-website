@@ -3,6 +3,10 @@
     "siteName": "Stint Foundry",
     "description": "Steel jewelry for people who train. Made to never take off."
   },
+  "Announcement": {
+    "shipping": "Free shipping on orders over {amount}",
+    "preorder": "Pre-orders opening soon"
+  },
   "Navigation": {
     "home": "Home",
     "shop": "Shop",
@@ -20,11 +24,17 @@
     "en": "English"
   },
   "Footer": {
-    "shop": "Shop",
     "help": "Help",
-    "brand": "Brand",
     "legal": "Legal",
-    "rights": "All rights reserved."
+    "brand": "Brand",
+    "rights": "All rights reserved.",
+    "newsletterTitle": "Join the list",
+    "newsletterText": "Be the first to hear about pre-orders and every new drop.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Your email",
+    "subscribe": "Subscribe",
+    "consent": "I have read and accept the <link>privacy policy</link>.",
+    "newsletterSoon": "The list opens very soon. Check back in a few days."
   },
   "Legal": {
     "notice": "Legal notice",
@@ -37,26 +47,44 @@
     "claim": "The weight you wear",
     "heroTitleTop": "The weight",
     "heroTitleBottom": "You wear",
-    "heroImageAlt": "Steel chain worn over a black t-shirt",
-    "featured": "First collection",
+    "heroImageAlt": "Steel chain on a bare chest, black tank top",
+    "heroCta": "Shop the collection",
+    "newIn": "New in",
     "viewAll": "View all",
-    "manifestoTitle": "Forged one stint at a time",
-    "manifesto": "Metal takes shape under heat and pressure. Bodies take shape through consistency. Every Stint Foundry piece is made to stay with you through both."
+    "categories": "Categories",
+    "chains": "Chains",
+    "pendants": "Pendants",
+    "manifestoTitleTop": "Forged",
+    "manifestoTitleBottom": "One stint at a time",
+    "manifesto": "Metal takes shape under heat and pressure. Bodies take shape through consistency. Every Stint Foundry piece is made to stay with you through both.",
+    "aboutLink": "Our story",
+    "editorialImageAlt": "Model wearing a steel chain and a black t-shirt"
   },
   "Shop": {
     "title": "Shop",
-    "description": "Chains, bracelets and tags in 316L stainless steel.",
+    "description": "Chains and pendants in 316L stainless steel.",
+    "count": "{count, plural, one {# product} other {# products}}",
     "empty": "No products yet."
   },
   "Product": {
     "from": "From {price}",
     "comingSoon": "Coming soon",
-    "preorderNote": "Pre-orders open soon. Join the list to hear first.",
-    "details": "Details",
-    "material": "316L stainless steel, sweat and water resistant.",
+    "addToCart": "Add to cart",
+    "freeShipping": "Free shipping on orders over {amount}",
+    "completeTheLook": "Complete the look",
+    "specs": "Specs",
+    "specsBody": "316L stainless steel. Sweat and water resistant.",
+    "sizing": "Sizing",
+    "sizingBody": "Choose the length by where you want the chain to sit.",
     "sizeGuideLink": "See the size guide",
-    "unavailable": "Unavailable",
-    "imageAlt": "{title}, image {index}"
+    "care": "Maintenance and care",
+    "careBody": "Rinse with water after training and dry with a soft cloth. Avoid abrasive products.",
+    "shippingTerms": "Shipping terms and conditions",
+    "shippingBody": "Free shipping on orders over {amount}.",
+    "shippingLink": "Shipping",
+    "returnsLink": "Returns and warranty",
+    "imageAlt": "{title}, image {index}",
+    "showImage": "View image {index}"
   },
   "Pages": {
     "inProgress": "Content in progress.",

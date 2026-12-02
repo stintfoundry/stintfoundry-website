@@ -22,7 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Import `Link`, `redirect`, `usePathname` and `useRouter` from `@/i18n/navigation`, never from `next/link` or `next/navigation`.
 - All UI copy goes in `messages/es.json` and `messages/en.json` (same keys in both).
 - Product data only through `@/lib/commerce` (`getProducts`, `getProduct`). Never call a provider directly from a page.
-- Typography: brand display text uses the `font-brand` utility (Pilat Wide, always uppercase); Demi = `font-semibold`, Light = `font-light`. Body text stays regular weight, sentence case, no positive letter-spacing, no monospaced fonts, no "·" separators or arrow characters.
-- Colors: steel `canvas` (#B2B2B2) background, graphite `ink` (#2D2D2D) text, `signal` red (#F70200) only in brand marks. Brand marks live in `src/components/brand.tsx`.
-- Layout: use `Container` (full width, `--gutter` side padding) so content lines up with the hero frame.
+- Typography: Radio Canada Big is the only typeface (`src/app/fonts.ts`), with -2% tracking set globally in `globals.css`. Titles (h1 to h4) are bold and uppercase; running text is regular and keeps its case. Use `font-semibold` for any other emphasis; no light weights. All text in `ink` (#2D2D2D): hierarchy comes from weight and size, never from gray.
+- Colors: steel `canvas` (#D8D8D8) background, graphite `ink` (#2D2D2D) text, `placeholder` (#AAAAAA) for missing images, `signal` red (#F70200) only in brand marks. Brand marks live in `src/components/brand.tsx`.
+- Layout: use `Container` (full width, `--gutter` side padding) so content lines up with the hero and product frames. No "·" separators or arrow characters.
 - Run `pnpm lint`, `pnpm typecheck` and `pnpm build` before committing.
