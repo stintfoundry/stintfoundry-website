@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "siteName": "Stint Foundry",
+    "description": "Joyería de acero para quien entrena. Hecha para no quitártela."
+  },
+  "Navigation": {
+    "home": "Inicio",
+    "shop": "Tienda",
+    "about": "Sobre nosotros",
+    "contact": "Contacto",
+    "faq": "Preguntas frecuentes",
+    "sizeGuide": "Guía de tallas",
+    "shipping": "Envíos",
+    "skipToContent": "Saltar al contenido",
+    "mainNavigation": "Navegación principal"
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "Footer": {
+    "shop": "Tienda",
+    "help": "Ayuda",
+    "brand": "Marca",
+    "legal": "Legal",
+    "rights": "Todos los derechos reservados."
+  },
+  "Legal": {
+    "notice": "Aviso legal",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "terms": "Condiciones de venta",
+    "returns": "Devoluciones y garantía"
+  },
+  "Home": {
+    "claim": "The weight you wear",
+    "heroTitleTop": "The weight",
+    "heroTitleBottom": "You wear",
+    "heroImageAlt": "Cadena de acero puesta sobre una camiseta negra",
+    "featured": "Primera colección",
+    "viewAll": "Ver todo",
+    "manifestoTitle": "Forjado sesión a sesión",
+    "manifesto": "El metal toma forma con calor y presión. El cuerpo, con constancia. Cada pieza de Stint Foundry está pensada para acompañarte en las dos cosas."
+  },
+  "Shop": {
+    "title": "Tienda",
+    "description": "Cadenas, pulseras y chapas de acero inoxidable 316L.",
+    "empty": "Todavía no hay productos."
+  },
+  "Product": {
+    "from": "Desde {price}",
+    "comingSoon": "Próximamente",
+    "preorderNote": "La preventa abre pronto. Apúntate a la lista para enterarte el primero.",
+    "details": "Detalles",
+    "material": "Acero inoxidable 316L, resistente al sudor y al agua.",
+    "sizeGuideLink": "Consulta la guía de tallas",
+    "unavailable": "No disponible",
+    "imageAlt": "{title}, imagen {index}"
+  },
+  "Pages": {
+    "inProgress": "Contenido en preparación.",
+    "about": {
+      "title": "Sobre nosotros",
+      "description": "La historia detrás de Stint Foundry."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Escríbenos para cualquier duda sobre pedidos, tallas o colaboraciones."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "description": "Materiales, cuidados, envíos y devoluciones."
+    },
+    "sizeGuide": {
+      "title": "Guía de tallas",
+      "description": "Cómo elegir el largo de la cadena y la talla de la pulsera."
+    },
+    "shipping": {
+      "title": "Envíos",
+      "description": "Plazos y costes de envío."
+    },
+    "legalNotice": {
+      "title": "Aviso legal",
+      "description": "Datos del titular de este sitio web."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Cómo tratamos tus datos personales."
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "description": "Qué cookies usamos y para qué."
+    },
+    "terms": {
+      "title": "Condiciones de venta",
+      "description": "Condiciones que se aplican a las compras en esta tienda."
+    },
+    "returns": {
+      "title": "Devoluciones y garantía",
+      "description": "Derecho de desistimiento, devoluciones y garantía."
+    }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o se ha movido.",
+    "back": "Volver al inicio"
+  }
+}

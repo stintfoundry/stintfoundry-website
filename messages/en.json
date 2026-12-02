@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "siteName": "Stint Foundry",
+    "description": "Steel jewelry for people who train. Made to never take off."
+  },
+  "Navigation": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "sizeGuide": "Size guide",
+    "shipping": "Shipping",
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main navigation"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "Footer": {
+    "shop": "Shop",
+    "help": "Help",
+    "brand": "Brand",
+    "legal": "Legal",
+    "rights": "All rights reserved."
+  },
+  "Legal": {
+    "notice": "Legal notice",
+    "privacy": "Privacy policy",
+    "cookies": "Cookie policy",
+    "terms": "Terms of sale",
+    "returns": "Returns and warranty"
+  },
+  "Home": {
+    "claim": "The weight you wear",
+    "heroTitleTop": "The weight",
+    "heroTitleBottom": "You wear",
+    "heroImageAlt": "Steel chain worn over a black t-shirt",
+    "featured": "First collection",
+    "viewAll": "View all",
+    "manifestoTitle": "Forged one stint at a time",
+    "manifesto": "Metal takes shape under heat and pressure. Bodies take shape through consistency. Every Stint Foundry piece is made to stay with you through both."
+  },
+  "Shop": {
+    "title": "Shop",
+    "description": "Chains, bracelets and tags in 316L stainless steel.",
+    "empty": "No products yet."
+  },
+  "Product": {
+    "from": "From {price}",
+    "comingSoon": "Coming soon",
+    "preorderNote": "Pre-orders open soon. Join the list to hear first.",
+    "details": "Details",
+    "material": "316L stainless steel, sweat and water resistant.",
+    "sizeGuideLink": "See the size guide",
+    "unavailable": "Unavailable",
+    "imageAlt": "{title}, image {index}"
+  },
+  "Pages": {
+    "inProgress": "Content in progress.",
+    "about": {
+      "title": "About",
+      "description": "The story behind Stint Foundry."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch about orders, sizing or collaborations."
+    },
+    "faq": {
+      "title": "FAQ",
+      "description": "Materials, care, shipping and returns."
+    },
+    "sizeGuide": {
+      "title": "Size guide",
+      "description": "How to choose your chain length and bracelet size."
+    },
+    "shipping": {
+      "title": "Shipping",
+      "description": "Delivery times and costs."
+    },
+    "legalNotice": {
+      "title": "Legal notice",
+      "description": "Details of the owner of this website."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How we handle your personal data."
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "description": "Which cookies we use and why."
+    },
+    "terms": {
+      "title": "Terms of sale",
+      "description": "Terms that apply to purchases in this store."
+    },
+    "returns": {
+      "title": "Returns and warranty",
+      "description": "Right of withdrawal, returns and warranty."
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "back": "Back to home"
+  }
+}
