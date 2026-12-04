@@ -20,6 +20,7 @@ export const routing = defineRouting({
     },
     "/about": { es: "/sobre-nosotros", en: "/about" },
     "/contact": { es: "/contacto", en: "/contact" },
+    "/notify": { es: "/avisame", en: "/notify" },
     "/faq": { es: "/preguntas-frecuentes", en: "/faq" },
     "/size-guide": { es: "/guia-de-tallas", en: "/size-guide" },
     "/shipping": { es: "/envios", en: "/shipping" },

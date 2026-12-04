@@ -42,7 +42,11 @@ export type Product = {
   id: string;
   /** URL slug, shared across locales */
   handle: string;
+  /** Catalogue code, e.g. "CAST_001" (from Shopify: a product metafield, to map). */
+  code: string | null;
   title: string;
+  /** Weight in grams; null until measured (shown as TBD). */
+  weightGrams: number | null;
   description: string;
   availableForSale: boolean;
   priceRange: {

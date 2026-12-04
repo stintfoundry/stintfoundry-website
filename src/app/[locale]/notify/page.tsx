@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Grid } from "@/components/grid";
+import { localizedAlternates } from "@/lib/seo";
+import { CURRENT_DROP } from "@/lib/store-config";
+import { MARK_YEAR } from "@/lib/year";
+import { NotifyForm } from "./notify-form";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "Notify" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: localizedAlternates("/notify", locale),
+    // Not linked yet; it goes live with the launch.
+    robots: { index: false, follow: false },
+  };
+}
+
+/**
+ * Notify list, on the home page's columns: title and drop in column 2, the
+ * line in column 5, the form in columns 8 to 10.
+ */
+export default async function NotifyPage() {
+  const t = await getTranslations("Notify");
+
+  return (
+    <Grid className="gap-y-(--row) pt-(--page-top) pb-[calc(2*var(--row))]">
+      <div className="col-span-4 md:col-span-3 md:col-start-2">
+        <h1>{t("title")}</h1>
+        <p>
+          {CURRENT_DROP} ©{MARK_YEAR}
+        </p>
+      </div>
+      <p className="col-span-4 max-w-[36ch] md:col-span-3 md:col-start-5">{t("text")}</p>
+      <div className="col-span-4 md:col-span-3 md:col-start-8">
+        <NotifyForm />
+      </div>
+    </Grid>
+  );
+}

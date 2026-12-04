@@ -1,28 +1,17 @@
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/commerce";
-import { useFormatPrice } from "./price";
 import { ProductImage } from "./product-image";
 
+/** Listing card: the photo and a plus under it. The name is for screen readers only. */
 export function ProductCard({
   product,
+  sizes,
   eager = false,
-  sizes = "(min-width: 1024px) 25vw, 50vw",
-  imageClassName,
-  infoClassName = "mt-2",
 }: {
   product: Product;
+  sizes: string;
   eager?: boolean;
-  sizes?: string;
-  imageClassName?: string;
-  /** Spacing around the name and price; the grid pads it so the whole cell is clickable. */
-  infoClassName?: string;
 }) {
-  const t = useTranslations("Product");
-  const formatPrice = useFormatPrice();
-  const { minVariantPrice, maxVariantPrice } = product.priceRange;
-  const hasRange = minVariantPrice.amount !== maxVariantPrice.amount;
-
   return (
     <Link
       href={{ pathname: "/products/[handle]", params: { handle: product.handle } }}
@@ -34,36 +23,12 @@ export function ProductCard({
         alt={product.title}
         sizes={sizes}
         eager={eager}
-        className={imageClassName}
+        className="aspect-[3/4]"
       />
-      <div className={`space-y-1 ${infoClassName}`}>
-        <h3 className="font-semibold">{product.title}</h3>
-        <p className="text-meta tabular-nums">
-          {hasRange
-            ? t("from", { price: formatPrice(minVariantPrice) })
-            : formatPrice(minVariantPrice)}
-        </p>
-      </div>
+      <h3 className="sr-only">{product.title}</h3>
+      <svg viewBox="0 0 9 9" aria-hidden="true" className="mx-auto mt-3 size-[9px]">
+        <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" fill="none" />
+      </svg>
     </Link>
-  );
-}
-
-/**
- * Grid after Nude Project: two columns on phones, four on desktop, a hairline
- * between photos and no dead space, since each card's padding is inside its link.
- */
-export function ProductGrid({ products, eager = false }: { products: Product[]; eager?: boolean }) {
-  return (
-    <ul className="grid grid-cols-2 gap-x-px lg:grid-cols-4">
-      {products.map((product, i) => (
-        <li key={product.id}>
-          <ProductCard
-            product={product}
-            eager={eager && i < 4}
-            infoClassName="pt-2.5 pr-2 pb-8 lg:pb-10"
-          />
-        </li>
-      ))}
-    </ul>
   );
 }

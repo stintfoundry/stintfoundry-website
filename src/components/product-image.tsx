@@ -6,7 +6,7 @@ import type { ProductImage as ProductImageType } from "@/lib/commerce";
 
 /**
  * Product photo inside a frame that sets the aspect ratio. Without a photo the
- * frame stays as a subtle gray placeholder. An optional second photo shows on hover.
+ * frame stays as a subtle gray placeholder marked IMAGE_PENDING. An optional second photo shows on hover.
  * Photos fade in once loaded, so they never pop in after a page transition.
  */
 export function ProductImage({
@@ -32,6 +32,11 @@ export function ProductImage({
 
   return (
     <div className={`relative overflow-hidden bg-placeholder ${className}`}>
+      {!image && (
+        <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+          IMAGE_PENDING
+        </span>
+      )}
       {image && (
         <Image
           src={image.url}

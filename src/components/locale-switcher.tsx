@@ -13,7 +13,7 @@ export function LocaleSwitcher() {
   const params = useParams();
 
   return (
-    <ul aria-label={t("label")} className="flex items-center gap-4">
+    <ul aria-label={t("label")} className="flex items-center gap-[1ch]">
       {routing.locales.map((locale) => (
         <li key={locale}>
           <Link
@@ -24,7 +24,7 @@ export function LocaleSwitcher() {
             hrefLang={locale}
             aria-label={t(locale)}
             aria-current={locale === current ? "true" : undefined}
-            className="decoration-1 underline-offset-4 transition-opacity duration-150 ease-out hover:opacity-60 aria-[current=true]:underline"
+            className="nav-link aria-[current=true]:decoration-current"
           >
             {locale.toUpperCase()}
           </Link>

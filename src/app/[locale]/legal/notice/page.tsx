@@ -1,7 +1,6 @@
-import { contentPage } from "@/components/content-page";
+import { legalPage } from "@/components/legal-page";
 
-// Required before launch (LSSI-CE): owner name, NIF, address, contact email.
-const page = contentPage("legalNotice", "/legal/notice");
+const page = legalPage("notice", "legalNotice", "/legal/notice");
 
 export const generateMetadata = page.generateMetadata;
 export default page.Page;

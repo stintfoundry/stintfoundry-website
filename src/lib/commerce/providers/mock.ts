@@ -16,6 +16,8 @@ type Localized = Record<Locale, string>;
 
 type MockProductSeed = {
   handle: string;
+  code: string;
+  weightGrams: number | null;
   title: Localized;
   description: Localized;
   price: string;
@@ -27,10 +29,12 @@ type MockProductSeed = {
 const seeds: MockProductSeed[] = [
   {
     handle: "stint-chain",
+    code: "CAST_001",
+    weightGrams: null,
     title: { es: "Stint Chain", en: "Stint Chain" },
     description: {
-      es: "Cadena barbada de acero inoxidable 316L. Pensada para llevarla siempre: entrenando, en la ducha y en la calle.",
-      en: "Curb chain in 316L stainless steel. Made to wear all the time: training, in the shower and on the street.",
+      es: "Cadena barbada. Hecha para no quitártela: entrenando, en el mar, en la ducha y en la calle.",
+      en: "Curb chain. Made to stay on: training, at sea, in the shower and on the street.",
     },
     price: "48.00",
     images: ["/images/products/stint-chain-model.jpg", "/images/products/stint-chain-detail.jpg"],
@@ -47,6 +51,8 @@ const seeds: MockProductSeed[] = [
   },
   {
     handle: "dark-star",
+    code: "CAST_002",
+    weightGrams: null,
     title: { es: "Dark Star", en: "Dark Star" },
     description: {
       es: "Colgante de estrella sobre cadena fina de acero inoxidable 316L.",
@@ -64,6 +70,8 @@ const seeds: MockProductSeed[] = [
   },
   {
     handle: "burnt-destiny",
+    code: "CAST_003",
+    weightGrams: null,
     title: { es: "Burnt Destiny", en: "Burnt Destiny" },
     description: {
       es: "Colgante con acabado quemado sobre cadena de acero inoxidable 316L.",
@@ -119,7 +127,9 @@ function toProduct(seed: MockProductSeed, locale: Locale): Product {
   return {
     id: `mock-product-${seed.handle}`,
     handle: seed.handle,
+    code: seed.code,
     title,
+    weightGrams: seed.weightGrams,
     description: seed.description[locale],
     availableForSale: false,
     priceRange: { minVariantPrice: price, maxVariantPrice: price },

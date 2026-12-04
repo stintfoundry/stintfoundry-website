@@ -4,17 +4,17 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { Suspense } from "react";
 import { AccordionItem } from "@/components/accordion";
+import { AddToCart } from "@/components/add-to-cart";
+import { Grid } from "@/components/grid";
 import { Price } from "@/components/price";
-import { ProductCard } from "@/components/product-card";
-import { ProductGallery } from "@/components/product-gallery";
-import { VariantSelector } from "@/components/variant-selector";
+import { ProductImage } from "@/components/product-image";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
 import { getFormatPrice } from "@/lib/format-price";
 import { absoluteUrl, jsonLd, localizedAlternates } from "@/lib/seo";
-import { FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
-import { currentYear } from "@/lib/year";
+import { CURRENT_DROP, FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
+import { MARK_YEAR } from "@/lib/year";
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -60,36 +60,65 @@ export default async function ProductPage({ params }: Props) {
   );
 }
 
-/** The info column sticks a little under the header, level with the gallery's thumbnails. */
-const STICKY_TOP = "lg:top-[calc(var(--header-height)+2.5rem)]";
+/**
+ * The column sticks where it starts and runs down to the bottom margin, so the
+ * accordions sit on the bottom crosshairs and stay there while the photos scroll.
+ */
+const STICKY =
+  "md:sticky md:top-[calc(var(--bar)+var(--pdp-top))] md:h-[calc(100svh-2*var(--bar)-var(--pdp-top))]";
 
+/*
+ * Photos stacked in columns 2–6 (a swipeable row on phones), one row higher
+ * than other pages. Columns 8–11 stick beside them: name, year and price with the buy link at the top, and the
+ * description, material, care and shipping as accordions at the bottom.
+ */
 async function ProductDetails({ product }: { product: Product }) {
   const locale = await getLocale();
-  const [t, allProducts, year, formatPrice] = await Promise.all([
-    getTranslations("Product"),
-    getProducts(locale),
-    currentYear(),
-    getFormatPrice(),
-  ]);
+  const [t, formatPrice] = await Promise.all([getTranslations("Product"), getFormatPrice()]);
   const shippingAmount = formatPrice(FREE_SHIPPING_THRESHOLD, { whole: true });
 
   const href = { pathname: "/products/[handle]", params: { handle: product.handle } } as const;
   const price = product.priceRange.minVariantPrice;
-  const related = allProducts.filter((p) => p.handle !== product.handle).slice(0, 2);
-  const [firstWord, ...rest] = product.title.split(" ");
 
   // At least two frames, so the layout holds; missing photos stay as placeholders.
   const gallery = [...product.images, null, null].slice(0, Math.max(2, product.images.length));
 
+  const lengths = product.options.find((o) => o.values.length > 0)?.values ?? [];
+  const specs = [
+    { label: t("weight"), value: product.weightGrams ? `${product.weightGrams} G` : "TBD" },
+    ...(lengths.length > 0 ? [{ label: t("length"), value: lengths.join(" / ") }] : []),
+    { label: t("material"), value: t("materialBody") },
+    { label: t("resists"), value: t("resistsBody") },
+  ];
+
+  const details = [
+    { label: t("description"), value: product.description },
+    { label: t("careLabel"), value: t("careBody") },
+    {
+      label: t("shippingLabel"),
+      value: (
+        <>
+          {t("shippingBody", { amount: shippingAmount })}{" "}
+          <Link href="/shipping" className="body-link">
+            {t("shippingLink")}
+          </Link>{" "}
+          <Link href="/legal/returns" className="body-link">
+            {t("returnsLink")}
+          </Link>
+        </>
+      ),
+    },
+  ];
+
   return (
-    // Gallery centered with room on the left, a wide gap, then the info column (after Nude Project).
-    <div className="mx-auto max-w-[112rem] px-(--gutter) pb-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-x-[clamp(3rem,7vw,9rem)] lg:pt-10 lg:pr-[clamp(2rem,6vw,7rem)] lg:pl-[clamp(2rem,8vw,10rem)]">
+    <Grid className="gap-y-[calc(var(--row)+var(--g))] pt-(--pdp-top) pb-[calc(2*var(--row))] [--pdp-top:calc(var(--row)+2*var(--g))]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({
           "@context": "https://schema.org",
           "@type": "Product",
           name: product.title,
+          sku: product.code ?? undefined,
           description: product.description,
           image: product.images.map((image) => image.url),
           brand: { "@type": "Brand", name: "Stint Foundry" },
@@ -105,82 +134,61 @@ async function ProductDetails({ product }: { product: Product }) {
         })}
       />
 
-      <ProductGallery
-        images={gallery}
-        alts={gallery.map((_, i) => t("imageAlt", { title: product.title, index: i + 1 }))}
-        thumbLabels={gallery.map((_, i) => t("showImage", { index: i + 1 }))}
-      />
+      <ul className="col-span-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-(--g) overflow-x-auto md:col-span-5 md:col-start-2 md:flex-col md:overflow-visible">
+        {gallery.map((image, i) => (
+          <li key={i} className="w-full shrink-0 snap-start">
+            <ProductImage
+              image={image}
+              alt={t("imageAlt", { title: product.title, index: i + 1 })}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              preload={i === 0}
+              className="aspect-[4/5]"
+            />
+          </li>
+        ))}
+      </ul>
 
-      {/* Info panel */}
-      <div className={`flex flex-col gap-12 pt-10 lg:sticky lg:self-start lg:pt-0 ${STICKY_TOP}`}>
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <h1 className="text-[clamp(1.375rem,1.9vw,2.25rem)] leading-none">
-              <span className="font-semibold">{firstWord}</span>
-              {rest.length > 0 && <span> {rest.join(" ")}</span>}
-            </h1>
-            <p className="text-meta font-semibold tabular-nums">©{year}</p>
+      <div
+        className={`col-span-4 flex flex-col gap-(--row) md:col-start-8 md:self-start ${STICKY}`}
+      >
+        <div className="space-y-(--g)">
+          <div>
+            <div className="flex justify-between gap-4">
+              <p>{product.code}</p>
+              <p>
+                {CURRENT_DROP} ©{MARK_YEAR}
+              </p>
+            </div>
+            <h1>{product.title}</h1>
+            <Price money={price} />
           </div>
-          <p className="mt-6 max-w-sm leading-relaxed">{product.description}</p>
+          <AddToCart product={product} />
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6">
+            {specs.map(({ label, value }) => (
+              <div key={label} className="col-span-2 grid grid-cols-subgrid">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="space-y-6">
-          <Price money={price} className="block text-[clamp(1rem,1.2vw,1.375rem)]" />
-          <VariantSelector options={product.options} variants={product.variants} />
-          <p className="text-meta">{t("freeShipping", { amount: shippingAmount })}</p>
-
-          {related.length > 0 && (
-            <section className="pt-6">
-              <h2 className="mb-4">{t("completeTheLook")}</h2>
-              <ul className="flex gap-2">
-                {related.map((item) => (
-                  <li key={item.id} className="w-[clamp(6.5rem,8vw,9rem)]">
-                    <ProductCard product={item} sizes="8rem" imageClassName="aspect-square" />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
-
-        <div>
-          <AccordionItem title={t("specs")}>
-            <p>{t("specsBody")}</p>
-          </AccordionItem>
-          <AccordionItem title={t("sizing")}>
-            <p>{t("sizingBody")}</p>
-            <Link href="/size-guide" className="inline-block underline underline-offset-2">
-              {t("sizeGuideLink")}
-            </Link>
-          </AccordionItem>
-          <AccordionItem title={t("care")}>
-            <p>{t("careBody")}</p>
-          </AccordionItem>
-          <AccordionItem title={t("shippingTerms")}>
-            <p>{t("shippingBody", { amount: shippingAmount })}</p>
-            <p className="flex gap-4">
-              <Link href="/shipping" className="underline underline-offset-2">
-                {t("shippingLink")}
-              </Link>
-              <Link href="/legal/returns" className="underline underline-offset-2">
-                {t("returnsLink")}
-              </Link>
-            </p>
-          </AccordionItem>
+        <div className="md:mt-auto">
+          {details.map(({ label, value }) => (
+            <AccordionItem key={label} title={label}>
+              <p>{value}</p>
+            </AccordionItem>
+          ))}
         </div>
       </div>
-    </div>
+    </Grid>
   );
 }
 
 function ProductSkeleton() {
   return (
-    <div className="mx-auto max-w-[112rem] px-(--gutter) lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(19rem,25rem)] lg:gap-x-[clamp(3rem,7vw,9rem)] lg:pt-10 lg:pr-[clamp(2rem,6vw,7rem)] lg:pl-[clamp(2rem,8vw,10rem)]">
-      <div className="-mx-(--gutter) aspect-[4/5] bg-placeholder lg:mx-0 lg:ml-[calc(clamp(3.5rem,4.2vw,4.75rem)+clamp(1rem,1.6vw,1.75rem))]" />
-      <div className="space-y-4 pt-10 lg:pt-0">
-        <div className="h-8 w-2/3 bg-placeholder" />
-        <div className="h-4 w-1/3 bg-placeholder" />
-      </div>
-    </div>
+    <Grid className="pt-[calc(var(--row)+2*var(--g))]">
+      <div className="col-span-4 aspect-[4/5] bg-placeholder md:col-span-5 md:col-start-2" />
+    </Grid>
   );
 }

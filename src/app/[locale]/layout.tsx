@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
-import { AnnouncementBar } from "@/components/announcement-bar";
+import { CartProvider } from "@/components/cart/cart-context";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { CookieBanner } from "@/components/consent/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { SiteFrame } from "@/components/site-frame";
 import { routing, type Locale } from "@/i18n/routing";
 import { allowIndexing, siteUrl } from "@/lib/seo";
-import { radioCanadaBig } from "../fonts";
+import { plexMono } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -37,21 +40,25 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = await getTranslations({ locale: locale as Locale, namespace: "Navigation" });
 
   return (
-    <html lang={locale} className={radioCanadaBig.variable}>
-      <body className="flex min-h-dvh flex-col">
+    <html lang={locale} className={plexMono.variable}>
+      <body className="flex min-h-svh flex-col">
         <NextIntlClientProvider>
-          <a
-            href="#content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-canvas"
-          >
-            {t("skipToContent")}
-          </a>
-          <AnnouncementBar />
-          <Header />
-          <main id="content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <CartProvider>
+            <a
+              href="#content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-canvas"
+            >
+              {t("skipToContent")}
+            </a>
+            <Header />
+            <main id="content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <SiteFrame />
+            <CartDrawer />
+            <CookieBanner />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -1,7 +1,32 @@
-import { contentPage } from "@/components/content-page";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { PageIntro } from "@/components/grid";
+import { localizedAlternates } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/store-config";
 
-// TODO: contact form or email address (and a privacy notice next to any form).
-const page = contentPage("contact", "/contact");
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "Pages.contact" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: localizedAlternates("/contact", locale),
+  };
+}
 
-export const generateMetadata = page.generateMetadata;
-export default page.Page;
+/** Title, a line on what to write about, and the email address. */
+export default async function ContactPage() {
+  const t = await getTranslations("Pages.contact");
+
+  return (
+    <PageIntro
+      title={t("title")}
+      text={t("description")}
+      aside={
+        <a href={`mailto:${CONTACT_EMAIL}`} className="body-link">
+          {CONTACT_EMAIL}
+        </a>
+      }
+    />
+  );
+}

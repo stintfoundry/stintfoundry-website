@@ -1,6 +1,6 @@
 # Stint Foundry website
 
-Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4, Radio Canada Big as the only typeface (bold uppercase titles, -2% tracking). Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
+Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4, IBM Plex Mono in one size, all uppercase, on a 12-column grid. Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
 
 ## Getting started
 
@@ -74,15 +74,33 @@ Pages only call `getProducts()` and `getProduct()` from `@/lib/commerce`, so the
 
 `NEXT_PUBLIC_ALLOW_INDEXING` is `false` by default, which sends `noindex` and blocks crawlers in `robots.txt`. Set it to `true` only in production at launch, together with `NEXT_PUBLIC_SITE_URL`. Canonical URLs, hreflang alternates, the sitemap and Product JSON-LD are already in place.
 
+## Launch stack
+
+Services planned for launch, and why (prices as checked in December 2026):
+
+| Need                                      | Service                                                                                                                                                                                                 | Cost                                                                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalogue, stock, orders, payments, taxes | Shopify Basic + the free Headless channel (Storefront API token). This site stays the storefront; only the payment page is Shopify's, branded with our logo, colours and font in its checkout settings. | ~32 €/month (24 €/month paid yearly). Shopify Payments: 2.1 % + 0.30 € per EU card sale, 3.2 % + 0.30 € outside the EU; other gateways add 2 %. |
+| Hosting this site                         | Vercel Pro (Hobby is non-commercial only).                                                                                                                                                              | 20 $/month                                                                                                                                      |
+| Domain and DNS                            | Cloudflare (already registered). `stintfoundry.com` points to Vercel; a subdomain such as `checkout.stintfoundry.com` points to Shopify so the payment page keeps our domain.                           | Yearly renewal                                                                                                                                  |
+| `hello@stintfoundry.com`                  | Cloudflare Email Routing: forwards to an existing inbox, free. Use Google Workspace or Zoho only if a real mailbox is needed.                                                                           | Free                                                                                                                                            |
+| Notify list and launch emails             | Brevo free plan (300 emails/day, up to 100,000 contacts). Point `WAITLIST_WEBHOOK_URL` at it and name it in `src/lib/legal.ts`.                                                                         | Free                                                                                                                                            |
+| Analytics                                 | None yet. If added, gate it behind cookie consent (`src/lib/consent.ts`) and list it in the cookie policy.                                                                                              | —                                                                                                                                               |
+
 ## Before launch
 
-- [x] Typeface (Radio Canada Big), wordmark, colors and hero
+- [x] Typeface (IBM Plex Mono, standing in for Monograf), wordmark, colors and grid
+- [ ] Decide on Monograf: buy the web licence and swap it in `src/app/fonts.ts`, or keep IBM Plex Mono
 - [ ] Product photos for Dark Star and Burnt Destiny (gray placeholders for now)
 - [ ] Favicon and default Open Graph image
 - [ ] Final claim and copy in `messages/*.json`
 - [ ] Legal pages written (required before the first sale, pre-orders included); have them reviewed by a lawyer or gestoría
 - [ ] Cookie consent banner before adding any analytics or ad pixels
-- [ ] Connect the newsletter form in the footer (`src/components/newsletter-form.tsx`) to Klaviyo or Shopify Email
+- [ ] Connect the side cart to a Shopify cart and its checkout (`src/components/cart/`)
+- [ ] Replace the placeholder contact email in `src/lib/store-config.ts`
+- [ ] Fill in the owner data in `src/lib/legal.ts` and have the legal texts reviewed
+- [ ] Write the terms of sale and the returns policy (`/legal/terms`, `/legal/returns`)
+- [ ] Set `WAITLIST_WEBHOOK_URL` and link `/notify` from the site at launch
 - [ ] Category pages (the home tiles link to the shop for now)
 - [ ] Shopify connected, cart and checkout
 - [ ] Hosting (Vercel recommended for Next.js) and the stintfoundry.com domain

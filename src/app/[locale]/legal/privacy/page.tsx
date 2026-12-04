@@ -1,7 +1,6 @@
-import { contentPage } from "@/components/content-page";
+import { legalPage } from "@/components/legal-page";
 
-// Required before launch (RGPD/LOPDGDD): controller, purposes, legal basis, rights.
-const page = contentPage("privacy", "/legal/privacy");
+const page = legalPage("privacy", "privacy", "/legal/privacy");
 
 export const generateMetadata = page.generateMetadata;
 export default page.Page;

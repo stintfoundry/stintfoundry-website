@@ -96,7 +96,7 @@ const PRODUCT_QUERY = /* GraphQL */ `
   }
 `;
 
-type ShopifyProduct = Omit<Product, "images" | "options" | "variants"> & {
+type ShopifyProduct = Omit<Product, "images" | "options" | "variants" | "code" | "weightGrams"> & {
   images: { nodes: Product["images"] };
   options: { name: string; optionValues: { name: string }[] }[];
   variants: { nodes: Product["variants"] };
@@ -130,6 +130,9 @@ async function storefront<T>(query: string, variables: Record<string, unknown>):
 function toProduct(p: ShopifyProduct): Product {
   return {
     ...p,
+    // TODO: read both from product metafields once they exist in Shopify.
+    code: null,
+    weightGrams: null,
     images: p.images.nodes,
     options: p.options.map((o) => ({
       name: o.name,

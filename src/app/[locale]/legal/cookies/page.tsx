@@ -1,7 +1,6 @@
-import { contentPage } from "@/components/content-page";
+import { legalPage } from "@/components/legal-page";
 
-// Required before launch (LSSI-CE art. 22): cookie list and consent mechanism.
-const page = contentPage("cookies", "/legal/cookies");
+const page = legalPage("cookies", "cookies", "/legal/cookies");
 
 export const generateMetadata = page.generateMetadata;
 export default page.Page;

@@ -1,6 +1,27 @@
-import { contentPage } from "@/components/content-page";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { PageIntro } from "@/components/grid";
+import { localizedAlternates } from "@/lib/seo";
 
-const page = contentPage("about", "/about");
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "Pages.about" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: localizedAlternates("/about", locale),
+  };
+}
 
-export const generateMetadata = page.generateMetadata;
-export default page.Page;
+/** Short manifesto, filed as a process document. */
+export default async function AboutPage() {
+  const t = await getTranslations("Pages.about");
+
+  return (
+    <PageIntro
+      title={t("title")}
+      text={<p className="max-w-[36ch]">{t("body")}</p>}
+      aside="PROCESS_01"
+    />
+  );
+}

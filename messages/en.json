@@ -1,11 +1,7 @@
 {
   "Metadata": {
     "siteName": "Stint Foundry",
-    "description": "Steel jewelry for people who train. Made to never take off."
-  },
-  "Announcement": {
-    "shipping": "Free shipping on orders over {amount}",
-    "preorder": "Pre-orders opening soon"
+    "description": "Steel objects made to be worn through every stint. Training, sea, work."
   },
   "Navigation": {
     "home": "Home",
@@ -24,17 +20,9 @@
     "en": "English"
   },
   "Footer": {
-    "help": "Help",
     "legal": "Legal",
-    "brand": "Brand",
-    "rights": "All rights reserved.",
-    "newsletterTitle": "Join the list",
-    "newsletterText": "Be the first to hear about pre-orders and every new drop.",
-    "emailLabel": "Email",
-    "emailPlaceholder": "Your email",
-    "subscribe": "Subscribe",
-    "consent": "I have read and accept the <link>privacy policy</link>.",
-    "newsletterSoon": "The list opens very soon. Check back in a few days."
+    "privacy": "Privacy",
+    "cookies": "Cookies"
   },
   "Legal": {
     "notice": "Legal notice",
@@ -45,52 +33,40 @@
   },
   "Home": {
     "claim": "The weight you wear",
-    "heroTitleTop": "The weight",
-    "heroTitleBottom": "You wear",
-    "heroImageAlt": "Steel chain on the chest of a man training, black tank top",
-    "heroCta": "Shop the collection",
-    "newIn": "New in",
-    "viewAll": "View all",
-    "categories": "Categories",
-    "chains": "Chains",
-    "pendants": "Pendants",
-    "manifestoTitleTop": "Forged",
-    "manifestoTitleBottom": "One stint at a time",
-    "manifesto": "Metal takes shape under heat and pressure. Bodies take shape through consistency. Every Stint Foundry piece is made to stay with you through both.",
-    "aboutLink": "Our story",
-    "editorialImageAlt": "Model wearing a steel chain and a black t-shirt"
+    "heroCta": "Shop HEAT_01"
   },
   "Shop": {
     "title": "Shop",
     "description": "Chains and pendants in 316L stainless steel.",
-    "count": "{count, plural, one {# product} other {# products}}",
-    "empty": "No products yet."
+    "empty": "No products yet.",
+    "items": "Items ({count})"
   },
   "Product": {
     "from": "From {price}",
-    "comingSoon": "Coming soon",
+    "comingSoon": "In production",
     "addToCart": "Add to cart",
     "freeShipping": "Free shipping on orders over {amount}",
-    "completeTheLook": "Complete the look",
-    "specs": "Specs",
-    "specsBody": "316L stainless steel. Sweat and water resistant.",
-    "sizing": "Sizing",
-    "sizingBody": "Choose the length by where you want the chain to sit.",
-    "sizeGuideLink": "See the size guide",
-    "care": "Maintenance and care",
     "careBody": "Rinse with water after training and dry with a soft cloth. Avoid abrasive products.",
-    "shippingTerms": "Shipping terms and conditions",
     "shippingBody": "Free shipping on orders over {amount}.",
     "shippingLink": "Shipping",
     "returnsLink": "Returns and warranty",
     "imageAlt": "{title}, image {index}",
-    "showImage": "View image {index}"
+    "material": "Material",
+    "materialBody": "316L stainless steel",
+    "careLabel": "Care",
+    "shippingLabel": "Shipping",
+    "description": "Description",
+    "weight": "Weight",
+    "length": "Length",
+    "resists": "Resists",
+    "resistsBody": "Sweat / Salt / Water"
   },
   "Pages": {
     "inProgress": "Content in progress.",
     "about": {
       "title": "About",
-      "description": "The story behind Stint Foundry."
+      "description": "Steel objects made to be worn through every stint.",
+      "body": "Steel objects, made to be worn through every stint. Training, sea, work. 316L stainless steel that takes sweat, salt and water. Put it on. Leave it on."
     },
     "contact": {
       "title": "Contact",
@@ -110,15 +86,15 @@
     },
     "legalNotice": {
       "title": "Legal notice",
-      "description": "Details of the owner of this website."
+      "description": "Owner details and terms of use of this website."
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "How we handle your personal data."
+      "description": "How Stint Foundry handles your personal data."
     },
     "cookies": {
       "title": "Cookie policy",
-      "description": "Which cookies we use and why."
+      "description": "Which cookies this site uses and how to manage them."
     },
     "terms": {
       "title": "Terms of sale",
@@ -133,5 +109,47 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "back": "Back to home"
+  },
+  "Cart": {
+    "title": "Cart",
+    "close": "Close",
+    "empty": "Your cart is empty.",
+    "continue": "Shop HEAT_01",
+    "decrease": "One less",
+    "increase": "One more",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping and taxes calculated at checkout.",
+    "checkout": "Checkout"
+  },
+  "Notify": {
+    "title": "Notify me",
+    "description": "Leave your email and we'll tell you when the Stint Foundry store opens.",
+    "text": "HEAT_01 is being cast. Leave your email and we'll tell you when the store opens. Nothing else.",
+    "email": "Email",
+    "emailPlaceholder": "Your email",
+    "consent": "I accept the <link>privacy policy</link> and want to receive emails about the opening and new drops.",
+    "consentPlain": "I accept the privacy policy and want to receive emails about the opening and new drops.",
+    "submit": "Notify me",
+    "sending": "Sending",
+    "success": "You're on the list. We'll write when HEAT_01 is ready.",
+    "errorEmail": "That email doesn't look right.",
+    "errorConsent": "Tick the box to join the list.",
+    "errorServer": "Something went wrong. Try again in a moment."
+  },
+  "Cookies": {
+    "title": "Cookies",
+    "text": "We use technical cookies so the site works and, only if you accept, analytics to see how it's used.",
+    "policy": "Cookie policy",
+    "accept": "Accept",
+    "reject": "Reject",
+    "settings": "Settings",
+    "save": "Save",
+    "technical": "Technical",
+    "technicalText": "Language, cart and this choice.",
+    "alwaysOn": "Always on",
+    "analytics": "Analytics",
+    "analyticsText": "Visits and pages viewed. None in use yet."
   }
 }

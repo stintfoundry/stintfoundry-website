@@ -1,61 +1,76 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens.
- * Steel (#D8D8D8) is the page background and the text color on photos.
- * Text on steel is graphite (#2D2D2D). Red is only for brand marks.
- * Placeholder is a barely different gray for images that don't exist yet.
+ * Brand tokens. Two colours: ink on canvas. Line is ink faded into the canvas,
+ * for the frame hairlines and dividers. Placeholder fills missing photos.
  */
 @theme {
-  --color-canvas: #d8d8d8;
-  --color-placeholder: #d1cfcf;
-  --color-ink: #332220;
-  --color-line: #d1cfcf;
-  --color-signal: #EDEA8A;
-  --color-night: #0f1110;
+  --color-canvas: #fcfbfb;
+  --color-ink: #322a29;
+  --color-line: #d8d5d5;
+  --color-placeholder: #efeded;
 
-  --font-sans: var(--font-radio-canada-big), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Type scale. */
-  --text-meta: 0.6875rem;
-  --text-meta--line-height: 1.35;
-  --text-body: 0.8125rem;
-  --text-body--line-height: 1.5;
+  /* One size for everything (11px); the hierarchy comes from placement, not size. */
+  --text-base: 0.75rem;
+  --text-base--line-height: 1.35;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
+/*
+ * The page grid: 12 columns (4 on phones) between two outer margins. Vertically,
+ * one screen is the menu bar, ten rows and the footer bar, so the home page sits
+ * exactly on it. Content starts almost two gaps in from the hairlines (--inset).
+ * Units are cqw of <body> (a size container), so the scrollbar never offsets the
+ * grid from the fixed frame. Don't use these on <body> itself.
+ */
 :root {
-  /* Outer page margin. */
-  --gutter: max(0.75rem, 1.4vw);
-  --announcement-height: 2rem;
-  --header-height: 3.5rem;
+  /* Outer margin: where the frame hairlines run. */
+  --m: max(0.75rem, 1.75cqw);
+  /* Gap between columns and between rows. */
+  --g: max(0.625rem, 1.66cqw);
+  /* Content edge: almost two gaps in from the hairlines. */
+  --inset: calc(var(--m) + 1.75 * var(--g));
+  /*
+   * Menu and footer bars, at the very top and bottom of the screen. The
+   * crosshairs mark where they end: the menu sits above the top pair, the
+   * footer below the bottom pair.
+   */
+  --bar: 3.75rem;
+  /* One of the ten rows between the menu and the footer. */
+  --row: max(2rem, calc((100svh - 2 * var(--bar) - 11 * var(--g)) / 10));
+  /* Space above page content, under the menu bar: two empty rows. */
+  --page-top: calc(var(--g) + 2 * (var(--row) + var(--g)));
+  /* Lets accordions animate to height: auto. */
   interpolate-size: allow-keywords;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
+    /* The scrollbar's space stays reserved, so opening the cart never shifts the page. */
+    scrollbar-gutter: stable;
+  }
+
+  /* The cart drawer locks the page behind it. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
+    container-type: inline-size;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     font-weight: 400;
+    text-transform: uppercase;
     font-synthesis: none;
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* -2% tracking, set per element so it scales with each font size. */
-  *,
-  ::before,
-  ::after {
-    letter-spacing: -0.02em;
   }
 
   h1,
@@ -64,34 +79,29 @@
   h4,
   strong,
   b {
+    font-size: inherit;
     font-weight: inherit;
   }
 
-  /* Titles: bold and uppercase. Running text, links and labels stay regular and keep their case. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-weight: 600;
-    text-transform: uppercase;
+  /* Tailwind's reset turns off uppercase on controls; keep it. */
+  button,
+  select {
+    text-transform: inherit;
   }
 
-  input::placeholder {
-    color: var(--color-ink);
-    opacity: 1;
+  /* Typed values stay as written. */
+  input,
+  textarea {
+    text-transform: none;
   }
 
-  ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-canvas);
+  a,
+  button {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  :focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  /* Accordions open smoothly where the browser supports it. */
+  /* Accordions (accordion.tsx) open smoothly where the browser supports it. */
   details::details-content {
     height: 0;
     overflow: clip;
@@ -112,120 +122,130 @@
   summary::-webkit-details-marker {
     display: none;
   }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 /*
- * Hero entrance: the photo fades in while settling from a slight zoom,
- * then the text rises in, staggered, once the photo is mostly there.
+ * Links. In the page body they're underlined, and the underline lifts on hover.
+ * In the menu and footer (nav-link) they only underline on hover.
  */
-@keyframes hero-image {
-  from {
-    opacity: 0;
-    transform: scale(1.06);
+@utility body-link {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  transition: text-decoration-color 150ms ease;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: transparent;
+    }
   }
 }
 
-.hero-image {
-  animation: hero-image 1400ms var(--ease-out-strong) both;
-}
+@utility nav-link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms ease;
 
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.4em);
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 }
 
-@keyframes hero-fade {
-  from {
-    opacity: 0;
+/* Cart drawer (cart-drawer.tsx): slides in from the right over a faint veil. */
+.cart-drawer {
+  translate: 100% 0;
+  transition:
+    translate 320ms var(--ease-out-strong),
+    display 320ms allow-discrete,
+    overlay 320ms allow-discrete;
+}
+
+.cart-drawer[open] {
+  translate: 0 0;
+
+  @starting-style {
+    translate: 100% 0;
   }
 }
 
-.hero-rise {
-  animation: hero-rise 700ms var(--ease-out-strong) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 350ms);
+.cart-drawer::backdrop {
+  background-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  opacity: 0;
+  transition:
+    opacity 320ms ease,
+    display 320ms allow-discrete,
+    overlay 320ms allow-discrete;
 }
 
-/* Hold the entrance until the hero video has a frame to show (see hero-video.tsx). */
-#hero:not([data-ready]) :is(.hero-rise, .hero-image) {
-  animation-play-state: paused;
+.cart-drawer[open]::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 /*
- * Page transition (see src/app/[locale]/template.tsx), after predicterra-web.
- * The page leaves through a blue haze: the old page blurs, drifts up a touch and
- * fades into a glow of the signal blue rising from the bottom of the canvas, and
- * the new one rises from below into focus out of it. Never full-strength colour, so no flash.
- * The header stays put (view-transition-name: site-header in header-frame.tsx).
+ * Page transition (src/app/[locale]/template.tsx): a plain fade, the old page
+ * out quickly, then the new one in. The header, the footer and the frame stay
+ * put (named site-header, site-footer and site-frame) and sit above the pages,
+ * the frame on top so the hairlines never get covered.
  */
-::view-transition {
-  /* Clicks during the transition reach the live page. */
-  pointer-events: none;
-  background:
-    linear-gradient(
-      in oklab to top,
-      color-mix(in oklab, var(--color-signal) 60%, transparent) 0%,
-      color-mix(in oklab, var(--color-signal) 25%, transparent) 35%,
-      transparent 70%
-    ),
-    var(--color-canvas);
-}
-
-::view-transition-old(root),
 ::view-transition-old(.page-out) {
-  animation: page-out 340ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-fade 150ms ease both reverse;
 }
 
-::view-transition-new(root),
 ::view-transition-new(.page-in) {
-  animation: page-in 640ms cubic-bezier(0.19, 1, 0.22, 1) 240ms both;
+  animation: page-fade 250ms ease 100ms both;
 }
 
-@keyframes page-out {
-  to {
-    opacity: 0;
-    filter: blur(18px);
-    transform: translateY(-16px);
-  }
-}
-
-@keyframes page-in {
+@keyframes page-fade {
   from {
     opacity: 0;
-    filter: blur(18px);
-    transform: translateY(40px);
   }
 }
 
 ::view-transition-group(site-header),
-::view-transition-new(site-header) {
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-group(site-footer),
+::view-transition-old(site-footer),
+::view-transition-new(site-footer),
+::view-transition-group(site-frame),
+::view-transition-old(site-frame),
+::view-transition-new(site-frame) {
   animation: none;
 }
 
-::view-transition-old(site-header) {
-  display: none;
+::view-transition-group(site-header),
+::view-transition-group(site-footer) {
+  z-index: 1;
+}
+
+::view-transition-group(site-frame) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-image {
-    animation-name: hero-fade;
-    animation-duration: 300ms;
-  }
-
-  /* No blur or scale: pages just crossfade. */
-  ::view-transition-old(root),
-  ::view-transition-old(.page-out) {
-    animation: hero-fade 150ms ease reverse both;
-  }
-
-  ::view-transition-new(root),
+  /* No fade: pages just swap. */
+  ::view-transition-old(.page-out),
   ::view-transition-new(.page-in) {
-    animation: hero-fade 200ms ease both;
+    animation: none;
   }
 
-  details::details-content {
-    transition: none;
+  .cart-drawer,
+  .cart-drawer::backdrop {
+    transition-duration: 0ms;
   }
 }

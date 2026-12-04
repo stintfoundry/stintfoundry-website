@@ -1,0 +1,126 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { Link } from "@/i18n/navigation";
+import { useFormatPrice } from "../price";
+import { useCart } from "./cart-context";
+
+/**
+ * Side cart: a modal <dialog> sliding in from the right (globals.css). Escape,
+ * the close button or a click on the veil close it.
+ */
+export function CartDrawer() {
+  const t = useTranslations("Cart");
+  const formatPrice = useFormatPrice();
+  const { lines, count, subtotal, isOpen, close, setQuantity } = useCart();
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="cart-title"
+      onClose={close}
+      // A click on the dialog itself (not its content) is a click on the veil.
+      onClick={(event) => event.target === ref.current && close()}
+      className="cart-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink md:w-[max(24rem,33cqw)] md:border-l md:border-line"
+    >
+      <div className="flex h-full flex-col px-(--m) pt-(--m) pb-(--m)">
+        <div className="flex h-(--bar) shrink-0 items-start justify-between pt-3">
+          <h2 id="cart-title">
+            {t("title")} ({count})
+          </h2>
+          <button type="button" onClick={close} className="cursor-pointer nav-link">
+            {t("close")}
+          </button>
+        </div>
+
+        {lines.length === 0 ? (
+          <div className="flex flex-1 flex-col items-start gap-4 pt-(--g)">
+            <p>{t("empty")}</p>
+            <Link href="/shop" onClick={close} className="body-link">
+              {t("continue")}
+            </Link>
+          </div>
+        ) : (
+          <>
+            <ul className="-mr-2 flex-1 space-y-(--g) overflow-y-auto pt-(--g) pr-2">
+              {lines.map((line) => (
+                <li key={line.variantId} className="grid grid-cols-[4.5rem_1fr] gap-x-4">
+                  <div className="relative aspect-[3/4] bg-placeholder">
+                    {line.image && (
+                      <Image src={line.image} alt="" fill sizes="4.5rem" className="object-cover" />
+                    )}
+                  </div>
+                  <div className="flex flex-col">
+                    <Link
+                      href={{ pathname: "/products/[handle]", params: { handle: line.handle } }}
+                      onClick={close}
+                      className="self-start nav-link"
+                    >
+                      {line.title}
+                    </Link>
+                    {line.variantTitle && <p>{line.variantTitle}</p>}
+                    <p>{formatPrice(line.price)}</p>
+                    <div className="mt-auto flex items-center gap-4">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setQuantity(line.variantId, line.quantity - 1)}
+                          aria-label={t("decrease")}
+                          className="cursor-pointer px-1 nav-link"
+                        >
+                          −
+                        </button>
+                        <span aria-label={t("quantity")}>{line.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => setQuantity(line.variantId, line.quantity + 1)}
+                          aria-label={t("increase")}
+                          className="cursor-pointer px-1 nav-link"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(line.variantId, 0)}
+                        className="ml-auto cursor-pointer nav-link"
+                      >
+                        {t("remove")}
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="shrink-0 space-y-4 border-t border-line pt-4">
+              <p className="flex justify-between">
+                <span>{t("subtotal")}</span>
+                {subtotal && <span>{formatPrice(subtotal)}</span>}
+              </p>
+              <p>{t("shippingNote")}</p>
+              {/* TODO: go to the Shopify checkout (cart.checkoutUrl) once connected. */}
+              <button
+                type="button"
+                disabled
+                className="cursor-pointer body-link disabled:cursor-not-allowed disabled:no-underline"
+              >
+                {t("checkout")}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}

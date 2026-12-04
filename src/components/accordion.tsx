@@ -1,19 +1,17 @@
 import type { ReactNode } from "react";
 
-/** Native disclosure: works without JavaScript, opens smoothly where supported. */
+/** Native disclosure: a hairline, the label and a plus that turns into a minus when open. */
 export function AccordionItem({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details className="group border-t border-line last:border-b">
-      <summary className="flex items-center justify-between py-2.5 transition-opacity duration-150 ease-out hover:opacity-60">
-        {title}
-        <span
-          aria-hidden="true"
-          className="text-base leading-none transition-transform duration-200 ease-out group-open:rotate-45"
-        >
-          +
+      <summary className="flex items-center justify-between py-2.5">
+        <span className="nav-link group-hover:decoration-current">{title}</span>
+        <span aria-hidden="true">
+          <span className="group-open:hidden">+</span>
+          <span className="hidden group-open:inline">−</span>
         </span>
       </summary>
-      <div className="space-y-2 pb-4">{children}</div>
+      <div className="max-w-[48ch] space-y-2 pb-4">{children}</div>
     </details>
   );
 }

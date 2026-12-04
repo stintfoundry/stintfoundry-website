@@ -18,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts(routing.defaultLocale);
 
   return [
-    ...staticPathnames.map((pathname) => entry(pathname)),
+    // The notify page stays out until launch (it is noindex for now).
+    ...staticPathnames.filter((p) => p !== "/notify").map((pathname) => entry(pathname)),
     ...products.map((product) =>
       entry({ pathname: "/products/[handle]", params: { handle: product.handle } }),
     ),

@@ -1,13 +1,16 @@
 import localFont from "next/font/local";
 
 /**
- * Radio Canada Big, the site typeface (SIL OFL, from Google Fonts, self-hosted).
- * Variable from Regular (400) to Bold (700): regular for running text, bold for titles.
+ * IBM Plex Mono (SIL Open Font License, see fonts/OFL-ibm-plex-mono.txt), Latin
+ * subset, Regular 400 and Medium 500. Stand-in for Monograf until there are web
+ * font files with a licence.
  */
-export const radioCanadaBig = localFont({
-  src: "./fonts/RadioCanadaBig-Variable.woff2",
-  weight: "400 600",
-  variable: "--font-radio-canada-big",
+export const plexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
   display: "swap",
-  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+  fallback: ["ui-monospace", "Menlo", "monospace"],
 });
