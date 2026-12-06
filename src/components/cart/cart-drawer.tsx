@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
+import { FadeImage } from "../fade-image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { startCheckout } from "@/lib/commerce/checkout";
@@ -85,7 +85,13 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
                 >
                   <div className="relative aspect-[3/4] bg-placeholder">
                     {line.image && (
-                      <Image src={line.image} alt="" fill sizes="4.5rem" className="object-cover" />
+                      <FadeImage
+                        src={line.image}
+                        alt=""
+                        fill
+                        sizes="4.5rem"
+                        className="object-cover"
+                      />
                     )}
                   </div>
                   <div className="flex flex-col">

@@ -11,3 +11,6 @@ export const SITE_REVISION = "REV.01 04.12.2026";
 
 /** Shown on the contact page. Placeholder until the real inbox exists. */
 export const CONTACT_EMAIL = "hello@stintfoundry.com";
+
+/** Brand Instagram (@stintfoundry): footer link and the Organization JSON-LD. */
+export const INSTAGRAM_URL = "https://www.instagram.com/stintfoundry/";

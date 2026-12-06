@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { joinNotifyList, type NotifyState } from "@/lib/notify-action";
 import { shippingCountryOptions } from "@/lib/shipping";
@@ -20,12 +20,18 @@ export function NotifyForm({
   product,
   lengths = [],
   source,
+  intro,
+  formClassName = "",
 }: {
   /** Product code and name, e.g. "CAST_001 Stint Chain". */
   product?: string;
   lengths?: string[];
   /** Where the signup comes from; defaults to "product" or "notify". */
   source?: string;
+  /** Shown above the form and replaced, with the form, by the success message. */
+  intro?: ReactNode;
+  /** Extra classes for the <form> (e.g. to position it under the intro). */
+  formClassName?: string;
 }) {
   const t = useTranslations("Notify");
   const locale = useLocale();
@@ -39,7 +45,7 @@ export function NotifyForm({
 
   if (state.status === "ok") {
     return (
-      <p role="status" aria-live="polite">
+      <p role="status" aria-live="polite" className="fade-in">
         {product ? t("successProduct") : t("success")}
       </p>
     );
@@ -53,127 +59,131 @@ export function NotifyForm({
         ? t("errorCountry")
         : problem === "consent"
           ? t("errorConsent")
-          : problem === "server"
-            ? t("errorServer")
-            : null;
+          : problem === "rate"
+            ? t("errorRate")
+            : problem === "server"
+              ? t("errorServer")
+              : null;
 
   return (
-    <form
-      action={action}
-      noValidate
-      // Checked here first, so the form only goes to the server when it can succeed.
-      onSubmit={(event) => {
-        const problem = !EMAIL.test(email.trim())
-          ? "email"
-          : !country
-            ? "country"
-            : !consent
-              ? "consent"
-              : null;
-        setCheck(problem);
-        if (problem) event.preventDefault();
-      }}
-      className="space-y-4"
-    >
-      <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="source" value={source ?? (product ? "product" : "notify")} />
-      {product && <input type="hidden" name="product" value={product} />}
-      <input type="hidden" name="consentText" value={t("consentPlain")} />
-      {/* Honeypot, hidden from people and assistive tech. */}
-      <input
-        type="text"
-        name="company"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute -left-[9999px] h-px w-px opacity-0"
-      />
-
-      {lengths.length > 0 && (
-        <SelectRow
-          label={t("length")}
-          name="length"
-          value={length}
-          onChange={setLength}
-          options={[
-            { value: "", label: t("lengthUnsure") },
-            ...lengths.map((l) => ({ value: l, label: l })),
-          ]}
-        />
-      )}
-
-      <label className="block">
-        <span className="sr-only">{t("email")}</span>
+    <>
+      {intro}
+      <form
+        action={action}
+        noValidate
+        // Checked here first, so the form only goes to the server when it can succeed.
+        onSubmit={(event) => {
+          const problem = !EMAIL.test(email.trim())
+            ? "email"
+            : !country
+              ? "country"
+              : !consent
+                ? "consent"
+                : null;
+          setCheck(problem);
+          if (problem) event.preventDefault();
+        }}
+        className={`space-y-4 ${formClassName}`}
+      >
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="source" value={source ?? (product ? "product" : "notify")} />
+        {product && <input type="hidden" name="product" value={product} />}
+        {/* Honeypot, hidden from people and assistive tech. */}
         <input
-          type="email"
-          name="email"
-          required
-          autoComplete="email"
-          spellCheck={false}
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-invalid={problem === "email" || undefined}
-          // 16px on phones so iOS doesn't zoom in on focus.
-          className="w-full border-b border-current bg-transparent pb-1.5 text-[16px] outline-none placeholder:text-current placeholder:uppercase placeholder:opacity-60 focus-visible:outline-none md:text-base"
+          type="text"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-px w-px opacity-0"
         />
-      </label>
 
-      <div className="space-y-1.5">
-        <SelectRow
-          label={t("country")}
-          name="country"
-          value={country}
-          onChange={(value) => {
-            setCountry(value);
-            if (value && check === "country") setCheck(null);
-          }}
-          placeholder={t("countryPlaceholder")}
-          options={shippingCountryOptions(locale).map((c) => ({ value: c.code, label: c.name }))}
-          required
-          invalid={problem === "country"}
-        />
-        <p className="opacity-60">{t("countryNote")}</p>
-      </div>
-
-      <label className="flex cursor-pointer items-start gap-2">
-        <input
-          type="checkbox"
-          name="consent"
-          checked={consent}
-          onChange={(e) => {
-            setConsent(e.target.checked);
-            if (e.target.checked && check === "consent") setCheck(null);
-          }}
-          aria-invalid={problem === "consent" || undefined}
-          className="mt-0.5 size-3 shrink-0 accent-current"
-        />
-        <span>
-          {t.rich("consent", {
-            link: (chunks) => (
-              <Link href="/legal/privacy" className="body-link">
-                {chunks}
-              </Link>
-            ),
-          })}
-        </span>
-      </label>
-
-      <div className="flex items-center gap-4">
-        <button
-          type="submit"
-          disabled={pending}
-          className="notify-submit inline-flex h-6 cursor-pointer items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97] disabled:cursor-wait"
-        >
-          {pending ? t("sending") : t("submit")}
-        </button>
-        {error && (
-          <p role="alert" className="normal-case">
-            {error}
-          </p>
+        {lengths.length > 0 && (
+          <SelectRow
+            label={t("length")}
+            name="length"
+            value={length}
+            onChange={setLength}
+            options={[
+              { value: "", label: t("lengthUnsure") },
+              ...lengths.map((l) => ({ value: l, label: l })),
+            ]}
+          />
         )}
-      </div>
-    </form>
+
+        <label className="block">
+          <span className="sr-only">{t("email")}</span>
+          <input
+            type="email"
+            name="email"
+            required
+            autoComplete="email"
+            spellCheck={false}
+            placeholder={t("emailPlaceholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={problem === "email" || undefined}
+            // 16px on phones so iOS doesn't zoom in on focus.
+            className="w-full border-b border-current bg-transparent pb-1.5 text-[16px] outline-none placeholder:text-base placeholder:text-current placeholder:uppercase placeholder:opacity-60 focus-visible:outline-none md:text-base"
+          />
+        </label>
+
+        <div className="space-y-1.5">
+          <SelectRow
+            label={t("country")}
+            name="country"
+            value={country}
+            onChange={(value) => {
+              setCountry(value);
+              if (value && check === "country") setCheck(null);
+            }}
+            placeholder={t("countryPlaceholder")}
+            options={shippingCountryOptions(locale).map((c) => ({ value: c.code, label: c.name }))}
+            required
+            invalid={problem === "country"}
+          />
+          <p className="opacity-60">{t("countryNote")}</p>
+        </div>
+
+        <label className="flex cursor-pointer items-start gap-2">
+          <input
+            type="checkbox"
+            name="consent"
+            checked={consent}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              if (e.target.checked && check === "consent") setCheck(null);
+            }}
+            aria-invalid={problem === "consent" || undefined}
+            className="mt-0.5 size-3 shrink-0 accent-current"
+          />
+          <span>
+            {t.rich("consent", {
+              link: (chunks) => (
+                <Link href="/legal/privacy" className="body-link">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </span>
+        </label>
+
+        <div className="flex items-center gap-4">
+          <button
+            type="submit"
+            disabled={pending}
+            className="notify-submit inline-flex h-6 cursor-pointer items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97] disabled:cursor-wait"
+          >
+            {pending ? t("sending") : t("submit")}
+          </button>
+          {error && (
+            <p role="alert" className="normal-case">
+              {error}
+            </p>
+          )}
+        </div>
+      </form>
+    </>
   );
 }
 

@@ -1,10 +1,13 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
+import { routing, type Locale } from "@/i18n/routing";
 import { isShippingCountry } from "./shipping";
 
 export type NotifyState = {
   status: "idle" | "ok" | "error";
-  error?: "email" | "country" | "consent" | "server";
+  error?: "email" | "country" | "consent" | "rate" | "server";
 };
 
 type Signup = {
@@ -20,6 +23,31 @@ type Signup = {
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SOURCES = ["home", "notify", "product"];
+
+/*
+ * Rate limit: at most 5 signups per IP every 10 minutes, so a script can't fill
+ * the Brevo list (and its free-plan quota) with junk. Kept in memory, so it
+ * only covers one server instance; enough against casual abuse. For more, move
+ * it to a shared store (e.g. Upstash Redis) or turn on Brevo's double opt-in.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const attempts = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (attempts.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) return true;
+  recent.push(now);
+  attempts.set(ip, recent);
+  if (attempts.size > 5000) {
+    for (const [key, times] of attempts) {
+      if (times.every((t) => now - t >= WINDOW_MS)) attempts.delete(key);
+    }
+  }
+  return false;
+}
 
 /**
  * Adds an email to the notify list, from /notify or from a product page (then
@@ -36,6 +64,9 @@ export async function joinNotifyList(_: NotifyState, form: FormData): Promise<No
   // Honeypot: people never fill this field in; bots do.
   if (form.get("company")) return { status: "ok" };
 
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (rateLimited(ip)) return { status: "error", error: "rate" };
+
   const email = String(form.get("email") ?? "")
     .trim()
     .toLowerCase();
@@ -45,14 +76,20 @@ export async function joinNotifyList(_: NotifyState, form: FormData): Promise<No
   if (form.get("consent") !== "on") return { status: "error", error: "consent" };
 
   const field = (name: string) => String(form.get(name) ?? "").slice(0, 200);
+  const locale: Locale = routing.locales.includes(field("locale") as Locale)
+    ? (field("locale") as Locale)
+    : routing.defaultLocale;
+  // The consent text is the one we show, never whatever the browser sent.
+  const t = await getTranslations({ locale, namespace: "Notify" });
+  const source = SOURCES.includes(field("source")) ? field("source") : "notify";
   const signup: Signup = {
     email,
-    locale: field("locale"),
-    source: field("source") || "notify",
+    locale,
+    source,
     product: field("product"),
     length: field("length"),
     country,
-    consentText: field("consentText"),
+    consentText: t("consentPlain"),
     date: new Date().toISOString(),
   };
 

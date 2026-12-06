@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import { FadeImage } from "./fade-image";
 import { useEffect, useRef, useState } from "react";
 import type { ProductImage } from "@/lib/commerce";
 
@@ -41,12 +41,13 @@ export function ProductGallery({
   useEffect(() => {
     const el = stack.current;
     if (!el || count < 2) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
     let locked = false;
     let travel = 0;
     let quiet: number | undefined;
 
     const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (!desktop.matches || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       const current = Math.round(el.scrollTop / el.clientHeight);
       const target = current + Math.sign(event.deltaY);
       if (!locked && (target < 0 || target >= count)) return;
@@ -86,37 +87,26 @@ export function ProductGallery({
 
   return (
     <div className={className}>
-      {/* Phones: swipeable row of squares. */}
-      <ul className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto md:hidden">
-        {images.map((image, i) => (
-          <li key={image.url} className="relative aspect-square w-full shrink-0 snap-start">
-            <Image
-              src={image.url}
-              alt={alt(i)}
-              fill
-              sizes="100vw"
-              preload={i === 0}
-              className="object-cover"
-            />
-          </li>
-        ))}
-      </ul>
-
-      {/* Desktop: one photo per block height, snapping as you scroll. */}
+      {/* One set of photos for both layouts, so each is downloaded once: a
+          swipeable row of squares on phones, a vertical stack snapping one
+          photo per block height on desktop. */}
       <div
         ref={stack}
         onScroll={(e) =>
           setIndex(Math.round(e.currentTarget.scrollTop / e.currentTarget.clientHeight))
         }
-        className="absolute inset-0 hidden snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain md:block"
+        className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto md:absolute md:inset-0 md:block md:snap-y md:overflow-x-hidden md:overflow-y-auto md:overscroll-contain"
       >
         {images.map((image, i) => (
-          <div key={image.url} className="relative h-full snap-start snap-always">
-            <Image
+          <div
+            key={image.url}
+            className="relative aspect-square w-full shrink-0 snap-start snap-always md:aspect-auto md:h-full"
+          >
+            <FadeImage
               src={image.url}
               alt={alt(i)}
               fill
-              sizes="50vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               preload={i === 0}
               className="object-cover"
             />
@@ -137,13 +127,9 @@ export function ProductGallery({
                 aria-current={i === index || undefined}
                 className="group relative block aspect-square w-[clamp(2rem,2.8cqw,3rem)] cursor-pointer border border-line bg-canvas"
               >
-                <Image
-                  src={image.url}
-                  alt=""
-                  fill
-                  sizes="48px"
-                  className="object-cover opacity-50 transition-opacity duration-150 ease-out group-hover:opacity-100 group-aria-current:opacity-100"
-                />
+                <span className="ease absolute inset-0 opacity-50 transition-opacity duration-150 group-hover:opacity-100 group-aria-current:opacity-100">
+                  <FadeImage src={image.url} alt="" fill sizes="48px" className="object-cover" />
+                </span>
               </button>
             </li>
           ))}

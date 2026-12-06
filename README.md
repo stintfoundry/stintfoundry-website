@@ -110,10 +110,20 @@ Services planned for launch, and why (prices as checked in December 2026):
   - Sitemap, robots, canonical and hreflang with the final domain (`NEXT_PUBLIC_SITE_URL=https://www.stintfoundry.com`), and `NEXT_PUBLIC_ALLOW_INDEXING=true` only when the site opens.
   - Core Web Vitals (Lighthouse / PageSpeed): home photo weight, fonts, layout shift.
   - Alt texts, heading order, internal links; Google Search Console and Bing Webmaster set up with the sitemap.
-- [ ] Security review:
-  - No secrets in the repo or its git history (`.env*`, tokens, API keys); only `NEXT_PUBLIC_*` values reach the browser. Rotate any key that was ever exposed.
-  - Vercel env vars per environment (Production / Preview), least-privilege keys (Brevo: Contacts only; Shopify: public Storefront token only).
-  - Server actions (notify form, checkout): input validation, rate limiting or bot protection against spam signups, no internal errors shown to visitors.
-  - Security headers: Content-Security-Policy, HSTS (others already in `next.config.ts`).
-  - `npm audit` and dependency updates; 2FA on GitHub, Vercel, Cloudflare, Shopify and Brevo.
-  - Waitlist mode: `PREVIEW_TOKEN` long and random, changed if it leaks.
+- [ ] Clean up what's no longer used, after checking nothing imports it:
+  - Fonts: the Pilat Wide files and `IBMPlexMono-Medium.woff2` in `src/app/fonts/` (only IBM Plex Mono Regular is loaded).
+  - Media: `public/videos/` (hero videos and posters), `public/textures/noise.gif`, `src/assets/editorial.jpg`, and `src/assets/home.jpg` plus the commented-out photo and unused imports in the home page if the background photo stays off.
+  - Placeholder catalogue images (`public/images/products/`, the test hoodie) once real photos are in Shopify.
+  - Brand marks in `src/components/brand.tsx` that no page uses (old logo with text, lockup, triangle badge…), and components or message keys left from earlier designs.
+  - `stintfoundry-website.zip` in the project root (keep it out of git).
+- [ ] Lighthouse 100 in Performance, Accessibility, Best Practices and SEO on the home, shop, product and legal pages, mobile and desktop (or as close as the stack allows; note what can't reach 100 and why). Measure on production (`www.stintfoundry.com`), not locally.
+- [ ] Security review (first pass done 06.12.2026):
+  - [x] No secrets in the repo or its git history (checked `.env*`, Brevo, Shopify and preview tokens); `.env*` and `*.zip` are gitignored. Only `NEXT_PUBLIC_*` values reach the browser.
+  - [x] `npm audit`: 0 vulnerabilities.
+  - [x] Security headers in `next.config.ts`: CSP (production only), HSTS, `X-Frame-Options: DENY`, COOP, nosniff, referrer and permissions policies.
+  - [x] Notify form: honeypot, rate limit (5 per IP every 10 minutes, in memory), server-side validation of every field; the stored consent text comes from our own copy, not from the browser.
+  - [x] Checkout action: validates cart lines and cart IDs before calling Shopify; errors never reach visitors.
+  - [ ] 2FA on GitHub, Vercel, Cloudflare, Shopify and Brevo.
+  - [ ] Vercel env vars set for Production only where needed; least-privilege keys (Brevo: Contacts only; Shopify: public Storefront token only). Rotate any key that was ever pasted somewhere public.
+  - [ ] If junk signups ever show up: move the rate limit to a shared store (e.g. Upstash Redis) or turn on Brevo's double opt-in.
+  - [ ] Waitlist mode: `PREVIEW_TOKEN` long and random, changed if it leaks.

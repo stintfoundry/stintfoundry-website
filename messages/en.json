@@ -148,7 +148,8 @@
     "country": "Country",
     "countryPlaceholder": "Choose",
     "countryNote": "For now we only ship within the European Union.",
-    "errorCountry": "Choose your country."
+    "errorCountry": "Choose your country.",
+    "errorRate": "Too many tries. Give it a few minutes."
   },
   "Cookies": {
     "title": "Cookies",

@@ -17,6 +17,8 @@
   --text-base--line-height: 1.35;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Gentler ease-out for things that appear on their own (pages, photos). */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /*
@@ -104,17 +106,30 @@
     text-underline-offset: 0.25em;
   }
 
-  /* Accordions (accordion.tsx) open smoothly where the browser supports it. */
+  /* Lets height transition to and from auto (the accordions below). */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  /* Accordions (accordion.tsx) open smoothly where the browser supports it:
+     the height eases open and the content fades in a beat behind it. */
   details::details-content {
     height: 0;
+    opacity: 0;
     overflow: clip;
     transition:
-      height 220ms var(--ease-out-strong),
-      content-visibility 220ms allow-discrete;
+      height 240ms var(--ease-out-strong),
+      opacity 180ms var(--ease-out-soft),
+      content-visibility 240ms allow-discrete;
   }
 
   details[open]::details-content {
     height: auto;
+    opacity: 1;
+    transition:
+      height 260ms var(--ease-out-strong),
+      opacity 240ms var(--ease-out-soft) 60ms,
+      content-visibility 260ms allow-discrete;
   }
 
   summary {
@@ -192,17 +207,48 @@ body:has(#home-bg) .home-content .notify-submit {
   color: #000;
 }
 
-/* Cart drawer (cart-drawer.tsx): slides in from the right over a faint veil. */
+/*
+ * Photos (fade-image.tsx) fade in once loaded instead of popping in, over
+ * whatever is behind them (the placeholder tone or the page).
+ */
+.fade-image {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out-soft);
+}
+
+.fade-image[data-loaded] {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .fade-image {
+    opacity: 1;
+  }
+}
+
+/* Anything that replaces something else in place (e.g. the notify form's
+   success message) fades in rather than appearing at once. */
+.fade-in {
+  transition: opacity 320ms var(--ease-out-soft);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Cart drawer (cart-drawer.tsx): slides in from the right over a faint veil,
+   and leaves quicker than it came. */
 .cart-drawer {
   translate: 100% 0;
   transition:
-    translate 320ms var(--ease-out-strong),
-    display 320ms allow-discrete,
-    overlay 320ms allow-discrete;
+    translate 220ms var(--ease-out-strong),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
 .cart-drawer[open] {
   translate: 0 0;
+  transition-duration: 320ms;
 
   @starting-style {
     translate: 100% 0;
@@ -213,13 +259,14 @@ body:has(#home-bg) .home-content .notify-submit {
   background-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
   opacity: 0;
   transition:
-    opacity 320ms ease,
-    display 320ms allow-discrete,
-    overlay 320ms allow-discrete;
+    opacity 220ms ease,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
 .cart-drawer[open]::backdrop {
   opacity: 1;
+  transition-duration: 320ms;
 
   @starting-style {
     opacity: 0;
@@ -227,20 +274,34 @@ body:has(#home-bg) .home-content .notify-submit {
 }
 
 /*
- * Page transition (src/app/[locale]/template.tsx): a plain fade, the old page
- * out quickly, then the new one in. The header, the footer and the frame stay
+ * Page transition (src/app/[locale]/template.tsx): the old page fades out
+ * quickly; the new one fades in a touch slower, rising 6px into place, with
+ * the two overlapping slightly so there's never a blank frame. The header, the footer and the frame stay
  * put (named site-header, site-footer and site-frame) and sit above the pages,
  * the frame on top so the hairlines never get covered.
  */
 ::view-transition-old(.page-out) {
-  animation: page-fade 150ms ease both reverse;
+  animation: page-out 140ms var(--ease-out-soft) both;
 }
 
 ::view-transition-new(.page-in) {
-  animation: page-fade 250ms ease 100ms both;
+  animation: page-in 320ms var(--ease-out-soft) 80ms both;
 }
 
-@keyframes page-fade {
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes page-fade-in {
   from {
     opacity: 0;
   }
@@ -268,10 +329,14 @@ body:has(#home-bg) .home-content .notify-submit {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* No fade: pages just swap. */
-  ::view-transition-old(.page-out),
+  /* Pages and photos still fade (it helps to see the change), but nothing moves. */
   ::view-transition-new(.page-in) {
-    animation: none;
+    animation: page-fade-in 200ms var(--ease-out-soft) both;
+  }
+
+  details::details-content,
+  details[open]::details-content {
+    transition: none;
   }
 
   .cart-drawer,

@@ -7,6 +7,7 @@ import { NotifyForm } from "@/components/notify-form";
 import { Link } from "@/i18n/navigation";
 import { jsonLd, localizedAlternates, siteUrl } from "@/lib/seo";
 import { SITE_LOCKED } from "@/lib/site-lock";
+import { INSTAGRAM_URL } from "@/lib/store-config";
 import { MARK_YEAR } from "@/lib/year";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,6 +35,7 @@ export default async function HomePage() {
           "@type": "Organization",
           name: meta("siteName"),
           url: siteUrl,
+          sameAs: [INSTAGRAM_URL],
         })}
       />
 
@@ -72,10 +74,12 @@ export default async function HomePage() {
 
         {SITE_LOCKED ? (
           <div className="relative col-span-4 col-start-1 row-start-5 self-end leading-[1.15] md:col-start-8 md:row-start-4">
-            <p className="max-w-[36ch]">{t("notify")}</p>
-            <div className="absolute top-full left-0 w-full pt-(--g)">
-              <NotifyForm source="home" />
-            </div>
+            {/* After signing up, only the success message stays, on this baseline. */}
+            <NotifyForm
+              source="home"
+              intro={<p className="max-w-[36ch]">{t("notify")}</p>}
+              formClassName="absolute top-full left-0 w-full pt-(--g)"
+            />
           </div>
         ) : (
           <div className="col-span-4 col-start-1 row-start-7 self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">

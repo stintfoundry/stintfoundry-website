@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { FadeImage } from "./fade-image";
 import type { ProductImage as ProductImageType } from "@/lib/commerce";
 
 /**
@@ -28,8 +28,6 @@ export function ProductImage({
   /** Above the fold, but not the LCP image. */
   eager?: boolean;
 }) {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <div className={`relative overflow-hidden bg-placeholder ${className}`}>
       {!image && (
@@ -38,16 +36,14 @@ export function ProductImage({
         </span>
       )}
       {image && (
-        <Image
+        <FadeImage
           src={image.url}
           alt={image.altText ?? alt}
           fill
           sizes={sizes}
           preload={preload}
           loading={!preload && eager ? "eager" : undefined}
-          onLoad={() => setLoaded(true)}
-          data-loaded={loaded || undefined}
-          className="object-cover opacity-0 transition-opacity duration-500 ease-out data-loaded:opacity-100"
+          className="object-cover"
         />
       )}
       {image && hoverImage && (

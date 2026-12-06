@@ -148,7 +148,8 @@
     "country": "País",
     "countryPlaceholder": "Elige",
     "countryNote": "De momento solo enviamos dentro de la Unión Europea.",
-    "errorCountry": "Elige tu país."
+    "errorCountry": "Elige tu país.",
+    "errorRate": "Demasiados intentos. Prueba dentro de unos minutos."
   },
   "Cookies": {
     "title": "Cookies",

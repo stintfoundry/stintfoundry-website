@@ -1,13 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { SITE_REVISION } from "@/lib/store-config";
+import { INSTAGRAM_URL, SITE_REVISION } from "@/lib/store-config";
 import { CookieSettingsLink } from "./consent/cookie-settings-link";
 import { LocaleSwitcher } from "./locale-switcher";
 
 /**
- * Bar at the very bottom, below the bottom crosshairs: language in column 2, the site revision in
- * column 5,
- * cookie settings, legal and privacy in columns 9 to 11.
+ * Bar at the very bottom, below the bottom crosshairs: language in column 2,
+ * the site revision in column 5, Instagram in column 8 and cookie settings,
+ * legal and privacy in columns 9 to 11. On phones the links share the bar
+ * evenly (no revision).
  */
 export async function Footer() {
   const t = await getTranslations("Footer");
@@ -16,23 +17,25 @@ export async function Footer() {
     <footer
       // Stays in place during page transitions (see globals.css).
       style={{ viewTransitionName: "site-footer" }}
-      className="site-footer grid h-(--bar) grid-cols-4 items-center gap-x-(--g) bg-canvas px-(--inset) md:grid-cols-12"
+      className="site-footer flex h-(--bar) items-center justify-between gap-x-(--g) bg-canvas px-(--inset) md:grid md:grid-cols-12"
     >
-      <div className="col-start-1 md:col-start-2">
+      <div className="md:col-start-2">
         <LocaleSwitcher />
       </div>
       <p className="hidden md:col-span-2 md:col-start-5 md:block">{SITE_REVISION}</p>
-      <CookieSettingsLink className="col-start-2 justify-self-center md:col-start-9" />
-      <Link
-        href="/legal/notice"
-        className="col-start-3 justify-self-center nav-link md:col-start-10"
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="nav-link md:col-start-8 md:justify-self-center"
       >
+        Instagram
+      </a>
+      <CookieSettingsLink className="md:col-start-9 md:justify-self-center" />
+      <Link href="/legal/notice" className="nav-link md:col-start-10 md:justify-self-center">
         {t("legal")}
       </Link>
-      <Link
-        href="/legal/privacy"
-        className="col-start-4 justify-self-center nav-link md:col-start-11"
-      >
+      <Link href="/legal/privacy" className="nav-link md:col-start-11 md:justify-self-center">
         {t("privacy")}
       </Link>
     </footer>
