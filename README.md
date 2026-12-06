@@ -104,3 +104,15 @@ Services planned for launch, and why (prices as checked in December 2026):
 - [ ] Category pages (the home tiles link to the shop for now)
 - [ ] Live Shopify store set up following [docs/shopify.md](docs/shopify.md) (the dev store can't go live)
 - [ ] Hosting (Vercel recommended for Next.js) and the stintfoundry.com domain
+- [ ] SEO review, to get the most out of it before opening:
+  - Titles, descriptions and Open Graph images per page and locale; Product JSON-LD with price, availability and SKU.
+  - Sitemap, robots, canonical and hreflang with the final domain (`NEXT_PUBLIC_SITE_URL=https://www.stintfoundry.com`), and `NEXT_PUBLIC_ALLOW_INDEXING=true` only when the site opens.
+  - Core Web Vitals (Lighthouse / PageSpeed): home photo weight, fonts, layout shift.
+  - Alt texts, heading order, internal links; Google Search Console and Bing Webmaster set up with the sitemap.
+- [ ] Security review:
+  - No secrets in the repo or its git history (`.env*`, tokens, API keys); only `NEXT_PUBLIC_*` values reach the browser. Rotate any key that was ever exposed.
+  - Vercel env vars per environment (Production / Preview), least-privilege keys (Brevo: Contacts only; Shopify: public Storefront token only).
+  - Server actions (notify form, checkout): input validation, rate limiting or bot protection against spam signups, no internal errors shown to visitors.
+  - Security headers: Content-Security-Policy, HSTS (others already in `next.config.ts`).
+  - `npm audit` and dependency updates; 2FA on GitHub, Vercel, Cloudflare, Shopify and Brevo.
+  - Waitlist mode: `PREVIEW_TOKEN` long and random, changed if it leaks.

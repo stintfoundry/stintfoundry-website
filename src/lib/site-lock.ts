@@ -8,7 +8,14 @@
  * src/proxy.ts; the cookie is readable in the browser only so the menu can
  * show itself, the token is what grants access.
  */
-export const SITE_LOCKED = process.env.NEXT_PUBLIC_SITE_LOCKED === "true";
+// Forgiving on purpose: "true", "TRUE", " true " or "\"true\"" pasted into
+// Vercel all count.
+export const SITE_LOCKED = ["true", "1", "yes"].includes(
+  (process.env.NEXT_PUBLIC_SITE_LOCKED ?? "")
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .toLowerCase(),
+);
 
 export const PREVIEW_COOKIE = "sf-preview";
 

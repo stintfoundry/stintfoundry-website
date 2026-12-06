@@ -39,7 +39,7 @@ export default async function HomePage() {
 
       {/* Full-screen photo behind everything; the rest turns white with a
           difference blend over it (globals.css, #home-bg). */}
-      <div id="home-bg" aria-hidden="true" className="fixed inset-0 -z-10 bg-ink">
+      {/* <div id="home-bg" aria-hidden="true" className="fixed inset-0 -z-10 bg-ink">
         <Image
           src={homeImage}
           alt=""
@@ -49,7 +49,7 @@ export default async function HomePage() {
           placeholder="blur"
           className="object-cover object-[50%_30%]"
         />
-      </div>
+      </div> */}
 
       {/* The ten rows between the menu and the footer. */}
       <div className="home-content grid grid-cols-4 grid-rows-[repeat(10,var(--row))] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12">
