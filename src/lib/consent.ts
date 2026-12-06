@@ -5,8 +5,13 @@
  * Anything optional (analytics…) must check hasConsent() before loading and
  * listen for CONSENT_EVENT to react to changes.
  */
-export const OPTIONAL_CATEGORIES = ["analytics"] as const;
-export type Category = (typeof OPTIONAL_CATEGORIES)[number];
+/** Categories that can ever be offered; each needs `<name>` and `<name>Text` in Cookies (messages/*.json). */
+export type Category = "analytics";
+// None in use today: Vercel Web Analytics stores nothing on the device. Before
+// loading anything that does (an ad pixel such as Meta's), add its category
+// here, to the type above and to the cookie policy; the banner and the footer
+// panel come back on their own.
+export const OPTIONAL_CATEGORIES: readonly Category[] = [];
 export type Consent = Record<Category, boolean> & { date: string; version: number };
 
 const KEY = "sf-consent";

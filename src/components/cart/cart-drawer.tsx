@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { startCheckout } from "@/lib/commerce/checkout";
+import { solidButton } from "../add-to-cart";
 import { useFormatPrice } from "../price";
 import { useCart } from "./cart-context";
 
@@ -54,8 +55,11 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
       onClick={(event) => event.target === ref.current && close()}
       className="cart-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink md:w-[max(24rem,33cqw)] md:border-l md:border-line"
     >
-      <div className="flex h-full flex-col px-(--m) pt-(--m) pb-(--m)">
-        <div className="flex h-(--bar) shrink-0 items-start justify-between pt-3">
+      {/* Hairlines run the full width of the panel, and the header and the
+          empty strip at the bottom are one bar tall, so they line up with the
+          site's top and bottom lines. */}
+      <div className="flex h-full flex-col">
+        <div className="flex h-(--bar) shrink-0 items-center justify-between border-b border-line px-(--m)">
           <h2 id="cart-title">
             {t("title")} ({count})
           </h2>
@@ -65,7 +69,7 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
         </div>
 
         {lines.length === 0 ? (
-          <div className="flex flex-1 flex-col items-start gap-4 pt-(--g)">
+          <div className="flex flex-1 flex-col items-start gap-4 px-(--m) pt-(--g)">
             <p>{t("empty")}</p>
             <Link href="/shop" onClick={close} className="body-link">
               {t("continue")}
@@ -73,9 +77,12 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
           </div>
         ) : (
           <>
-            <ul className="-mr-2 flex-1 space-y-(--g) overflow-y-auto pt-(--g) pr-2">
+            <ul className="flex-1 divide-y divide-line overflow-y-auto">
               {lines.map((line) => (
-                <li key={line.variantId} className="grid grid-cols-[4.5rem_1fr] gap-x-4">
+                <li
+                  key={line.variantId}
+                  className="grid grid-cols-[4.5rem_1fr] gap-x-4 px-(--m) py-(--g)"
+                >
                   <div className="relative aspect-[3/4] bg-placeholder">
                     {line.image && (
                       <Image src={line.image} alt="" fill sizes="4.5rem" className="object-cover" />
@@ -124,7 +131,7 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
               ))}
             </ul>
 
-            <div className="shrink-0 space-y-4 border-t border-line pt-4">
+            <div className="shrink-0 space-y-4 border-t border-line px-(--m) py-[calc(1.5*var(--g))]">
               <p className="flex justify-between">
                 <span>{t("subtotal")}</span>
                 {subtotal && <span>{formatPrice(subtotal)}</span>}
@@ -134,7 +141,7 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
                 type="button"
                 onClick={checkout}
                 disabled={!checkoutEnabled || pending}
-                className="cursor-pointer body-link disabled:cursor-not-allowed disabled:no-underline"
+                className={`${solidButton} cursor-pointer active:scale-[0.97]`}
               >
                 {pending ? t("redirecting") : t("checkout")}
               </button>
@@ -142,6 +149,7 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
             </div>
           </>
         )}
+        <div aria-hidden="true" className="h-(--bar) shrink-0 border-t border-line" />
       </div>
     </dialog>
   );

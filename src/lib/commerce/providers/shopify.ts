@@ -78,6 +78,9 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
     weight: metafield(namespace: "custom", key: "weight_grams") {
       value
     }
+    tagline: metafield(namespace: "custom", key: "tagline") {
+      value
+    }
   }
 `;
 
@@ -103,8 +106,12 @@ const PRODUCT_QUERY = /* GraphQL */ `
   }
 `;
 
-type ShopifyProduct = Omit<Product, "images" | "options" | "variants" | "code" | "weightGrams"> & {
+type ShopifyProduct = Omit<
+  Product,
+  "images" | "options" | "variants" | "code" | "weightGrams" | "tagline"
+> & {
   code: { value: string } | null;
+  tagline: { value: string } | null;
   weight: { value: string } | null;
   images: { nodes: Product["images"] };
   options: { name: string; optionValues: { name: string }[] }[];
@@ -141,11 +148,12 @@ function isDefaultOption(o: ShopifyProduct["options"][number]) {
   return o.optionValues.length === 1 && o.optionValues[0].name === "Default Title";
 }
 
-function toProduct({ code, weight, ...p }: ShopifyProduct): Product {
+function toProduct({ code, weight, tagline, ...p }: ShopifyProduct): Product {
   const grams = Number(weight?.value);
   return {
     ...p,
     code: code?.value || null,
+    tagline: tagline?.value || null,
     weightGrams: Number.isFinite(grams) && grams > 0 ? grams : null,
     images: p.images.nodes,
     options: p.options

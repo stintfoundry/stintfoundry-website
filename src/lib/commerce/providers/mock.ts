@@ -19,9 +19,10 @@ type MockProductSeed = {
   code: string;
   weightGrams: number | null;
   title: Localized;
+  tagline?: Localized;
   description: Localized;
   price: string;
-  images: string[];
+  images: { url: string; width: number; height: number }[];
   options: { name: Localized; values: Record<Locale, string[]> }[];
   tags: string[];
 };
@@ -32,12 +33,21 @@ const seeds: MockProductSeed[] = [
     code: "CAST_001",
     weightGrams: null,
     title: { es: "Stint Chain", en: "Stint Chain" },
+    tagline: {
+      es: "Directa, simple y efectiva.",
+      en: "Straightforward, simple and effective.",
+    },
     description: {
       es: "Cadena barbada. Hecha para no quitártela: entrenando, en el mar, en la ducha y en la calle.",
       en: "Curb chain. Made to stay on: training, at sea, in the shower and on the street.",
     },
     price: "48.00",
-    images: ["/images/products/stint-chain-model.jpg", "/images/products/stint-chain-detail.jpg"],
+    images: [
+      // Placeholder packshot (transparent background) to test the product page.
+      { url: "/images/products/sfco-hoodie.webp", width: 1600, height: 1600 },
+      { url: "/images/products/stint-chain-model.jpg", width: 1456, height: 816 },
+      { url: "/images/products/stint-chain-detail.jpg", width: 1456, height: 816 },
+    ],
     options: [
       {
         name: { es: "Largo", en: "Length" },
@@ -114,18 +124,14 @@ function toProduct(seed: MockProductSeed, locale: Locale): Product {
     price,
   }));
 
-  const images: ProductImage[] = seed.images.map((url) => ({
-    url,
-    altText: null,
-    width: 1456,
-    height: 816,
-  }));
+  const images: ProductImage[] = seed.images.map((image) => ({ ...image, altText: null }));
 
   return {
     id: `mock-product-${seed.handle}`,
     handle: seed.handle,
     code: seed.code,
     title,
+    tagline: seed.tagline?.[locale] ?? null,
     weightGrams: seed.weightGrams,
     description: seed.description[locale],
     availableForSale: false,

@@ -45,6 +45,8 @@ export type Product = {
   /** Catalogue code, e.g. "CAST_001" (from Shopify: a product metafield, to map). */
   code: string | null;
   title: string;
+  /** One short line shown beside the brand on the product page (Shopify: custom.tagline). */
+  tagline: string | null;
   /** Weight in grams; null until measured (shown as TBD). */
   weightGrams: number | null;
   description: string;

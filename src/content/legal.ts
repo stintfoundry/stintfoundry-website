@@ -119,6 +119,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         body: [
           [
             "Lista de aviso. Si nos dejas tu email para que te avisemos cuando abra la tienda, salga un nuevo drop o esté lista una pieza, lo usamos solo para eso, junto con la fecha, el idioma, tu país y, si nos lo indicas, la pieza y el largo que te interesan. Base legal: tu consentimiento. Lo guardamos hasta que te des de baja (cada email incluye un enlace para hacerlo) o nos lo pidas.",
+            "Estadísticas de visitas. Contamos cuántas personas visitan la web, qué páginas ven, desde qué país y con qué tipo de dispositivo, con Vercel Web Analytics. No usa cookies ni guarda nada en tu dispositivo, y los datos se ven solo de forma agregada, sin identificarte. Base legal: nuestro interés legítimo en saber cómo se usa la web para mejorarla.",
             "Contacto. Si nos escribes, usamos tus datos para responderte. Base legal: tu consentimiento al escribirnos. Los guardamos el tiempo necesario para atender tu consulta.",
             "Pedidos. Cuando la tienda esté activa, usaremos tu nombre, dirección, email y teléfono para gestionar tu compra, el envío, la facturación y las devoluciones. Base legal: la ejecución del contrato de compraventa y el cumplimiento de obligaciones legales. Los guardamos durante los plazos que exige la normativa fiscal y mercantil.",
           ],
@@ -130,7 +131,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         body: [
           "No vendemos ni cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio, algunos proveedores tratan datos por nuestra cuenta, con contratos que los obligan a protegerlos:",
           [
-            `Alojamiento web: ${o.hosting}.`,
+            `Alojamiento web y estadísticas de visitas: ${o.hosting}.`,
             `Envío de emails y gestión de la lista de aviso: ${o.emailProvider}.`,
             "Plataforma de la tienda y pagos (cuando esté activa): Shopify y su pasarela de pago.",
             "Empresas de transporte, para entregarte los pedidos.",
@@ -167,6 +168,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         body: [
           [
             "Notify list. If you leave your email so we can tell you when the store opens, a new drop comes out or a piece is ready, we use it only for that, together with the date, the language, your country and, if you tell us, the piece and length you are interested in. Legal basis: your consent. We keep it until you unsubscribe (every email has a link to do so) or ask us to delete it.",
+            "Visit statistics. We count how many people visit the site, which pages they see, from which country and on what kind of device, with Vercel Web Analytics. It doesn't use cookies or store anything on your device, and the data is only seen in aggregate, without identifying you. Legal basis: our legitimate interest in knowing how the site is used so we can improve it.",
             "Contact. If you write to us, we use your details to reply. Legal basis: your consent when you write. We keep them for as long as it takes to deal with your enquiry.",
             "Orders. Once the store is open, we will use your name, address, email and phone number to process your purchase, shipping, invoicing and returns. Legal basis: performance of the sales contract and compliance with legal obligations. We keep them for the periods required by tax and commercial law.",
           ],
@@ -178,7 +180,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         body: [
           "We don't sell or share your data with third parties, unless required by law. To run the service, some providers process data on our behalf, under contracts that oblige them to protect it:",
           [
-            `Web hosting: ${o.hosting}.`,
+            `Web hosting and visit statistics: ${o.hosting}.`,
             `Email sending and notify list: ${o.emailProvider}.`,
             "Store platform and payments (once open): Shopify and its payment gateway.",
             "Carriers, to deliver your orders.",
@@ -227,15 +229,15 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         ],
       },
       {
-        heading: "Analítica (opcionales)",
+        heading: "Estadísticas sin cookies",
         body: [
-          "Solo con tu permiso, podremos usar herramientas de analítica para saber cuántas personas visitan la web y qué páginas ven. Ahora mismo no usamos ninguna; si la añadimos, aparecerá aquí con su nombre, proveedor y duración, y no se cargará hasta que la aceptes.",
+          "Para contar visitas usamos Vercel Web Analytics, que no usa cookies ni guarda nada en tu dispositivo. Por eso no te pedimos permiso. Más detalles en la política de privacidad.",
         ],
       },
       {
         heading: "Cómo gestionarlas",
         body: [
-          "Puedes aceptar, rechazar o cambiar tu elección cuando quieras desde el enlace Cookies del pie de página. También puedes borrarlas o bloquearlas desde los ajustes de tu navegador; si bloqueas las técnicas, puede que la web no funcione bien.",
+          "Ahora mismo solo usamos almacenamiento técnico, que no necesita tu consentimiento. Si algún día añadimos cookies opcionales (por ejemplo, de publicidad), te pediremos permiso antes de usarlas y podrás cambiar tu elección desde el enlace Cookies del pie de página. También puedes borrarlas o bloquearlas desde los ajustes de tu navegador; si bloqueas las técnicas, puede que la web no funcione bien.",
         ],
       },
     ],
@@ -258,15 +260,15 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         ],
       },
       {
-        heading: "Analytics (optional)",
+        heading: "Cookieless statistics",
         body: [
-          "Only with your permission, we may use analytics tools to know how many people visit the site and which pages they see. We don't use any right now; if we add one, it will be listed here with its name, provider and duration, and it won't load until you accept it.",
+          "To count visits we use Vercel Web Analytics, which doesn't use cookies or store anything on your device. That's why we don't ask for your permission. More details in the privacy policy.",
         ],
       },
       {
         heading: "How to manage them",
         body: [
-          "You can accept, reject or change your choice at any time from the Cookies link in the footer. You can also delete or block them in your browser settings; if you block the technical ones, the site may not work properly.",
+          "Right now we only use technical storage, which doesn't need your consent. If we ever add optional cookies (for example, for advertising), we'll ask for your permission before using them and you'll be able to change your choice from the Cookies link in the footer. You can also delete or block them in your browser settings; if you block the technical ones, the site may not work properly.",
         ],
       },
     ],

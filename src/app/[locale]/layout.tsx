@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
+import { Analytics } from "@vercel/analytics/next";
 import { CookieBanner } from "@/components/consent/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -58,6 +59,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             <SiteFrame />
             <CartDrawer checkoutEnabled={process.env.COMMERCE_PROVIDER === "shopify"} />
             <CookieBanner />
+            {/* Cookieless visit counts (Vercel Web Analytics), so no consent needed. */}
+            <Analytics />
           </CartProvider>
         </NextIntlClientProvider>
       </body>

@@ -8,7 +8,7 @@ import { AddToCart } from "@/components/add-to-cart";
 import { Grid } from "@/components/grid";
 import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
-import { ProductImage } from "@/components/product-image";
+import { ProductGallery } from "@/components/product-gallery";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
@@ -61,18 +61,15 @@ export default async function ProductPage({ params }: Props) {
   );
 }
 
-/**
- * The column sticks where it starts and runs down to the bottom margin, so the
- * accordions sit on the bottom crosshairs and stay there while the photos scroll.
- */
-const STICKY =
-  "md:sticky md:top-[calc(var(--bar)+var(--pdp-top))] md:h-[calc(100svh-2*var(--bar)-var(--pdp-top))]";
-
 /*
- * Photos stacked in columns 2–6 (a swipeable row on phones), one row higher
- * than other pages. Columns 8–11 stick beside them: code, drop, name and price
- * with the buy button (or, while in production, the notify form) at the top,
- * and description, specs, care and shipping as accordions at the bottom.
+ * Exactly one screen between the menu bar and the footer bar (whose full-width
+ * hairlines come from the site frame), divided by a hairline down the middle
+ * and across under the first row. Row 1: name, the product's own line, and its
+ * code and drop. Left: the photos filling the rest, from the left hairline to
+ * the middle line (never past the side hairlines).
+ * Right: the main block (title, price, description, buy button or notify form)
+ * taking all the room left, and the accordions under it, one open at a time,
+ * so the page never scrolls. On phones it all stacks and scrolls.
  */
 async function ProductDetails({ product }: { product: Product }) {
   const locale = await getLocale();
@@ -81,9 +78,6 @@ async function ProductDetails({ product }: { product: Product }) {
 
   const href = { pathname: "/products/[handle]", params: { handle: product.handle } } as const;
   const price = product.priceRange.minVariantPrice;
-
-  // At least two frames, so the layout holds; missing photos stay as placeholders.
-  const gallery = [...product.images, null, null].slice(0, Math.max(2, product.images.length));
 
   const lengths = product.options.find((o) => o.values.length > 0)?.values ?? [];
   const sellable = product.variants.some((v) => v.availableForSale);
@@ -95,7 +89,19 @@ async function ProductDetails({ product }: { product: Product }) {
   ];
 
   const details = [
-    { label: t("description"), value: product.description },
+    {
+      label: t("specs"),
+      value: (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6">
+          {specs.map((spec) => (
+            <div key={spec.label} className="col-span-2 grid grid-cols-subgrid">
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ),
+    },
     { label: t("careLabel"), value: t("careBody") },
     {
       label: t("shippingLabel"),
@@ -113,8 +119,12 @@ async function ProductDetails({ product }: { product: Product }) {
     },
   ];
 
+  // Full-width hairline at the top of a grid row. Every other item has an
+  // explicit column so it can sit over these instead of being pushed aside.
+  const line = "pointer-events-none col-span-full -mx-(--inset) h-px self-start bg-line";
+
   return (
-    <Grid className="gap-y-[calc(var(--row)+var(--g))] pt-(--pdp-top) pb-[calc(2*var(--row))] [--pdp-top:calc(var(--row)+2*var(--g))]">
+    <section className="relative grid grid-cols-4 gap-x-(--g) px-(--inset) [--col:calc((100cqw-2*var(--inset)-11*var(--g))/12)] md:h-[calc(100svh-2*var(--bar))] md:grid-cols-12 md:grid-rows-[auto_minmax(0,1fr)_auto]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({
@@ -137,83 +147,85 @@ async function ProductDetails({ product }: { product: Product }) {
         })}
       />
 
-      <ul className="col-span-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-(--g) overflow-x-auto md:col-span-5 md:col-start-2 md:flex-col md:overflow-visible">
-        {gallery.map((image, i) => (
-          <li key={i} className="w-full shrink-0 snap-start">
-            <ProductImage
-              image={image}
-              alt={t("imageAlt", { title: product.title, index: i + 1 })}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              preload={i === 0}
-              className="aspect-[4/5]"
-            />
-          </li>
-        ))}
-      </ul>
+      {/* Hairlines: down the middle and under row 1 (on phones also above the
+          main block; on desktop the accordions draw their own). */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-line md:block"
+      />
+      <span aria-hidden="true" className={`${line} row-start-2`} />
+      <span aria-hidden="true" className={`${line} row-start-3 md:hidden`} />
 
-      <div
-        className={`col-span-4 flex flex-col gap-(--row) md:col-start-8 md:self-start ${STICKY}`}
-      >
-        <div className="space-y-(--g)">
-          <div>
-            <div className="flex justify-between gap-4">
-              <p>{product.code}</p>
-              <p>
-                {CURRENT_DROP} ©{MARK_YEAR}
-              </p>
-            </div>
-            <h1>{product.title}</h1>
-            <Price money={price} />
-          </div>
-          {sellable ? (
-            <AddToCart product={product} />
-          ) : (
-            <div className="space-y-3">
-              <div>
-                <p>{t("comingSoon")}</p>
-                <p className="max-w-[40ch]">{t("notifyText")}</p>
-              </div>
-              <NotifyForm
-                product={[product.code, product.title].filter(Boolean).join(" ")}
-                // One adjustable size: only ask when there is a real choice.
-                lengths={lengths.length > 1 ? lengths : []}
-              />
-            </div>
-          )}
-        </div>
-
-        <div className="md:mt-auto">
-          {[
-            details[0],
-            {
-              label: t("specs"),
-              value: (
-                <dl className="grid grid-cols-[auto_1fr] gap-x-6">
-                  {specs.map((spec) => (
-                    <div key={spec.label} className="col-span-2 grid grid-cols-subgrid">
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ),
-            },
-            ...details.slice(1),
-          ].map(({ label, value }) => (
-            <AccordionItem key={label} title={label}>
-              <div>{value}</div>
-            </AccordionItem>
-          ))}
-        </div>
+      {/* Row 1: name, the product's line, and its code and drop top right. */}
+      <div className="col-span-2 col-start-1 row-start-1 self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-2">
+        <p>Stintfoundry Co.</p>
+        <p>©{MARK_YEAR}</p>
       </div>
-    </Grid>
+      {product.tagline && (
+        <p className="hidden self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-1 md:block">
+          {product.tagline}
+        </p>
+      )}
+      <div className="col-span-2 col-start-3 row-start-1 self-start justify-self-end py-(--g) text-right leading-[1.15] md:col-span-2 md:col-start-10">
+        <p>{product.code}</p>
+        <p>{CURRENT_DROP}</p>
+      </div>
+
+      {/* Left, rows 2 and 3: photos from the left hairline to the middle line. */}
+      <ProductGallery
+        images={product.images}
+        title={product.title}
+        className="relative col-span-4 col-start-1 row-start-2 mx-[calc(var(--m)-var(--inset))] my-(--g) md:col-span-6 md:col-start-1 md:row-span-2 md:row-start-2 md:my-0 md:mr-[calc(-0.5*var(--g))]"
+      />
+
+      {/* Right, row 2: the main block, with title, price, description and the
+          buy button (or, in production, the notify form). Scrolls on its own
+          if an open accordion below leaves it short of room. */}
+      <div className="col-span-4 col-start-1 row-start-3 [scrollbar-width:none] space-y-(--g) py-[calc(1.5*var(--g))] md:col-start-8 md:row-start-2 md:min-h-0 md:overflow-y-auto">
+        <div className="leading-[1.15]">
+          <h1>{product.title}</h1>
+          <Price money={price} />
+        </div>
+        <p className="max-w-[56ch]">{product.description}</p>
+        {sellable ? (
+          <AddToCart product={product} />
+        ) : (
+          <div className="space-y-3">
+            <div>
+              <p>{t("comingSoon")}</p>
+              <p className="max-w-[40ch]">{t("notifyText")}</p>
+            </div>
+            <NotifyForm
+              product={[product.code, product.title].filter(Boolean).join(" ")}
+              // One adjustable size: only ask when there is a real choice.
+              lengths={lengths.length > 1 ? lengths : []}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Right, row 3: specs, care and shipping. Hairlines across the whole
+          block, text on the grid; one open at a time. */}
+      <div className="col-span-4 col-start-1 row-start-4 -mx-(--inset) md:col-span-6 md:col-start-7 md:row-start-3 md:mr-[calc(-1*var(--inset))] md:ml-[calc(-0.5*var(--g))]">
+        {details.map(({ label, value }) => (
+          <AccordionItem
+            key={label}
+            title={label}
+            name="product-details"
+            inset="px-(--inset) md:pr-[calc(var(--inset)+var(--col)+var(--g))] md:pl-[calc(var(--col)+1.5*var(--g))]"
+          >
+            {value}
+          </AccordionItem>
+        ))}
+      </div>
+    </section>
   );
 }
 
 function ProductSkeleton() {
   return (
-    <Grid className="pt-[calc(var(--row)+2*var(--g))]">
-      <div className="col-span-4 aspect-[4/5] bg-placeholder md:col-span-5 md:col-start-2" />
+    <Grid className="md:h-[calc(100svh-2*var(--bar))]">
+      <div className="col-span-4 aspect-square bg-placeholder md:col-span-6 md:col-start-7 md:aspect-auto" />
     </Grid>
   );
 }

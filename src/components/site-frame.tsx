@@ -2,7 +2,8 @@ import { Crosshair } from "./brand";
 
 /*
  * Frame fixed to the viewport across the whole site: a hairline down each outer
- * margin and a crosshair on each under the menu bar and above the footer bar.
+ * margin, one across the full width under the menu bar and above the footer
+ * bar, and a crosshair where they meet.
  * The crosshairs sit over the lines. Never intercepts clicks.
  */
 const corners = [
@@ -22,6 +23,8 @@ export function SiteFrame() {
     >
       <span className="absolute inset-y-0 left-(--m) w-px -translate-x-1/2 bg-line" />
       <span className="absolute inset-y-0 right-(--m) w-px translate-x-1/2 bg-line" />
+      <span className="absolute inset-x-0 top-(--bar) h-px -translate-y-1/2 bg-line" />
+      <span className="absolute inset-x-0 bottom-(--bar) h-px translate-y-1/2 bg-line" />
       {corners.map((position) => (
         <Crosshair
           key={position}

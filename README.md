@@ -68,6 +68,7 @@ Pages only call `getProducts()` and `getProduct()` from `@/lib/commerce`, so the
 - **Now:** `COMMERCE_PROVIDER=mock` reads the catalog in `src/lib/commerce/providers/mock.ts`. Edit products, prices and options there.
 - **Shopify:** set `COMMERCE_PROVIDER=shopify`, `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`. Products come from the Storefront API, and "Checkout" in the side cart creates a Shopify cart and goes to its checkout (`src/lib/commerce/checkout.ts`).
 - **Store setup, test purchase and moving to the live store:** see [docs/shopify.md](docs/shopify.md).
+- **Ideas for future pieces** (not in the catalogue yet): [docs/product-concepts.md](docs/product-concepts.md).
 - Product data is cached with the `products` tag. A Shopify product webhook calling `revalidateTag("products")` will refresh it.
 
 ## Search engines
