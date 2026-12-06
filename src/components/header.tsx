@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CartButton } from "./cart/cart-button";
 import { HomeLogo } from "./home-logo";
+import { PreviewOnly } from "./preview-only";
 
 /**
  * Menu bar at the top, above the top crosshairs. The menu sits centred in
@@ -23,16 +24,19 @@ export async function Header() {
           aria-label={t("mainNavigation")}
           className="contents md:col-span-4 md:col-start-5 md:grid md:grid-cols-subgrid"
         >
-          <Link href="/shop" className="whitespace-nowrap nav-link md:justify-self-center">
-            {t("shop")}
-          </Link>
-          <Link href="/about" className="whitespace-nowrap nav-link md:justify-self-center">
-            {t("about")}
-          </Link>
-          <Link href="/contact" className="whitespace-nowrap nav-link md:justify-self-center">
-            {t("contact")}
-          </Link>
-          <CartButton className="md:justify-self-center" />
+          {/* Hidden in waitlist mode (lib/site-lock.ts). */}
+          <PreviewOnly>
+            <Link href="/shop" className="whitespace-nowrap nav-link md:justify-self-center">
+              {t("shop")}
+            </Link>
+            <Link href="/about" className="whitespace-nowrap nav-link md:justify-self-center">
+              {t("about")}
+            </Link>
+            <Link href="/contact" className="whitespace-nowrap nav-link md:justify-self-center">
+              {t("contact")}
+            </Link>
+            <CartButton className="md:justify-self-center" />
+          </PreviewOnly>
         </nav>
       </div>
     </header>

@@ -185,6 +185,13 @@ body:has(#home-bg) .site-frame svg {
   color: #fff;
 }
 
+/* The notify form on the home page: a white button with black text inverts
+   cleanly under the difference blend, like the rest of the text. */
+body:has(#home-bg) .home-content .notify-submit {
+  background-color: #fff;
+  color: #000;
+}
+
 /* Cart drawer (cart-drawer.tsx): slides in from the right over a faint veil. */
 .cart-drawer {
   translate: 100% 0;

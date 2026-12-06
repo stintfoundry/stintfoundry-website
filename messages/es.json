@@ -33,7 +33,8 @@
   },
   "Home": {
     "claim": "The weight you wear",
-    "heroCta": "Ver HEAT_01"
+    "heroCta": "Ver HEAT_01",
+    "notify": "La tienda abre pronto. Déjanos tu email y te avisamos."
   },
   "Shop": {
     "title": "Tienda",
