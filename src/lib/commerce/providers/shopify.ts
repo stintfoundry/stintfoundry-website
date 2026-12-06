@@ -4,8 +4,8 @@ import type { CommerceProvider, Product } from "../types";
 /**
  * Shopify Storefront API provider.
  *
- * Not tested against a live store yet: enable it with COMMERCE_PROVIDER=shopify
- * once the store exists, then run the queries and adjust the mapping if needed.
+ * Enable it with COMMERCE_PROVIDER=shopify. Products must be published to the
+ * Headless sales channel to show up here. Checkout lives in ../checkout.ts.
  * Docs: https://shopify.dev/docs/api/storefront
  */
 
@@ -71,6 +71,13 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
       title
       description
     }
+    # Optional metafields (Settings → Custom data → Products, with Storefront access).
+    code: metafield(namespace: "custom", key: "code") {
+      value
+    }
+    weight: metafield(namespace: "custom", key: "weight_grams") {
+      value
+    }
   }
 `;
 
@@ -97,12 +104,14 @@ const PRODUCT_QUERY = /* GraphQL */ `
 `;
 
 type ShopifyProduct = Omit<Product, "images" | "options" | "variants" | "code" | "weightGrams"> & {
+  code: { value: string } | null;
+  weight: { value: string } | null;
   images: { nodes: Product["images"] };
   options: { name: string; optionValues: { name: string }[] }[];
   variants: { nodes: Product["variants"] };
 };
 
-async function storefront<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+export async function storefront<T>(query: string, variables: Record<string, unknown>): Promise<T> {
   if (!domain || !token) {
     throw new Error(
       "Shopify is not configured. Set SHOPIFY_STORE_DOMAIN and SHOPIFY_STOREFRONT_ACCESS_TOKEN.",
@@ -127,22 +136,29 @@ async function storefront<T>(query: string, variables: Record<string, unknown>):
   return json.data as T;
 }
 
-function toProduct(p: ShopifyProduct): Product {
+/** A product without options has a single "Title: Default Title" option in Shopify. */
+function isDefaultOption(o: ShopifyProduct["options"][number]) {
+  return o.optionValues.length === 1 && o.optionValues[0].name === "Default Title";
+}
+
+function toProduct({ code, weight, ...p }: ShopifyProduct): Product {
+  const grams = Number(weight?.value);
   return {
     ...p,
-    // TODO: read both from product metafields once they exist in Shopify.
-    code: null,
-    weightGrams: null,
+    code: code?.value || null,
+    weightGrams: Number.isFinite(grams) && grams > 0 ? grams : null,
     images: p.images.nodes,
-    options: p.options.map((o) => ({
-      name: o.name,
-      values: o.optionValues.map((v) => v.name),
-    })),
+    options: p.options
+      .filter((o) => !isDefaultOption(o))
+      .map((o) => ({
+        name: o.name,
+        values: o.optionValues.map((v) => v.name),
+      })),
     variants: p.variants.nodes,
   };
 }
 
-function contextVariables(locale: Locale) {
+export function contextVariables(locale: Locale) {
   return { language: locale.toUpperCase(), country };
 }
 

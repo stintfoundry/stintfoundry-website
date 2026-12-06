@@ -21,7 +21,7 @@ export default async function AboutPage() {
     <PageIntro
       title={t("title")}
       text={<p className="max-w-[36ch]">{t("body")}</p>}
-      aside="PROCESS_01"
+      aside="STRAIGHTFORWARD, SIMPLE AND EFFECTIVE."
     />
   );
 }

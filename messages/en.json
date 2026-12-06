@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteName": "Stint Foundry",
-    "description": "Steel objects made to be worn through every stint. Training, sea, work."
+    "description": "Steel necklaces made to wear every day, whether you're training, in the sea or at work."
   },
   "Navigation": {
     "home": "Home",
@@ -59,14 +59,16 @@
     "weight": "Weight",
     "length": "Length",
     "resists": "Resists",
-    "resistsBody": "Sweat / Salt / Water"
+    "resistsBody": "Sweat / Salt / Water",
+    "notifyText": "Leave your email and we'll tell you when it's ready. You won't pay anything and you're not committing to buy.",
+    "specs": "Specs"
   },
   "Pages": {
     "inProgress": "Content in progress.",
     "about": {
       "title": "About",
-      "description": "Steel objects made to be worn through every stint.",
-      "body": "Steel objects, made to be worn through every stint. Training, sea, work. 316L stainless steel that takes sweat, salt and water. Put it on. Leave it on."
+      "description": "Why we make jewellery in 316L steel.",
+      "body": "We make steel jewellery to wear through every stint, whether that's a training session, a day in the sea or a shift at work. It's 316L stainless steel, so sweat, salt and water don't bother it. Put it on and leave it on."
     },
     "contact": {
       "title": "Contact",
@@ -107,7 +109,7 @@
   },
   "NotFound": {
     "title": "Page not found",
-    "description": "The page you are looking for does not exist or has moved.",
+    "description": "This page doesn't exist or has moved.",
     "back": "Back to home"
   },
   "Cart": {
@@ -120,23 +122,32 @@
     "quantity": "Quantity",
     "remove": "Remove",
     "subtotal": "Subtotal",
-    "shippingNote": "Shipping and taxes calculated at checkout.",
-    "checkout": "Checkout"
+    "shippingNote": "Shipping and taxes are calculated at checkout.",
+    "checkout": "Checkout",
+    "redirecting": "Opening checkout…",
+    "checkoutError": "We couldn't open checkout. Try again in a moment."
   },
   "Notify": {
     "title": "Notify me",
     "description": "Leave your email and we'll tell you when the Stint Foundry store opens.",
-    "text": "HEAT_01 is being cast. Leave your email and we'll tell you when the store opens. Nothing else.",
+    "text": "We're still casting HEAT_01. Leave your email and we'll let you know when the store opens. We won't fill your inbox.",
     "email": "Email",
     "emailPlaceholder": "Your email",
     "consent": "I accept the <link>privacy policy</link> and want to receive emails about the opening and new drops.",
     "consentPlain": "I accept the privacy policy and want to receive emails about the opening and new drops.",
     "submit": "Notify me",
     "sending": "Sending",
-    "success": "You're on the list. We'll write when HEAT_01 is ready.",
+    "success": "You're on the list. We'll email you when HEAT_01 is ready.",
     "errorEmail": "That email doesn't look right.",
     "errorConsent": "Tick the box to join the list.",
-    "errorServer": "Something went wrong. Try again in a moment."
+    "errorServer": "Something went wrong. Try again in a moment.",
+    "length": "Length",
+    "lengthUnsure": "Not sure yet",
+    "successProduct": "Got it. We'll email you when it's ready.",
+    "country": "Country",
+    "countryPlaceholder": "Choose",
+    "countryNote": "For now we only ship within the European Union.",
+    "errorCountry": "Choose your country."
   },
   "Cookies": {
     "title": "Cookies",
@@ -150,6 +161,6 @@
     "technicalText": "Language, cart and this choice.",
     "alwaysOn": "Always on",
     "analytics": "Analytics",
-    "analyticsText": "Visits and pages viewed. None in use yet."
+    "analyticsText": "Visits and pages viewed. We don't use any yet."
   }
 }

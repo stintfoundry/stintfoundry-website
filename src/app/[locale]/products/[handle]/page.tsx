@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { AccordionItem } from "@/components/accordion";
 import { AddToCart } from "@/components/add-to-cart";
 import { Grid } from "@/components/grid";
+import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
 import { ProductImage } from "@/components/product-image";
 import { Link } from "@/i18n/navigation";
@@ -69,8 +70,9 @@ const STICKY =
 
 /*
  * Photos stacked in columns 2–6 (a swipeable row on phones), one row higher
- * than other pages. Columns 8–11 stick beside them: name, year and price with the buy link at the top, and the
- * description, material, care and shipping as accordions at the bottom.
+ * than other pages. Columns 8–11 stick beside them: code, drop, name and price
+ * with the buy button (or, while in production, the notify form) at the top,
+ * and description, specs, care and shipping as accordions at the bottom.
  */
 async function ProductDetails({ product }: { product: Product }) {
   const locale = await getLocale();
@@ -84,6 +86,7 @@ async function ProductDetails({ product }: { product: Product }) {
   const gallery = [...product.images, null, null].slice(0, Math.max(2, product.images.length));
 
   const lengths = product.options.find((o) => o.values.length > 0)?.values ?? [];
+  const sellable = product.variants.some((v) => v.availableForSale);
   const specs = [
     { label: t("weight"), value: product.weightGrams ? `${product.weightGrams} G` : "TBD" },
     ...(lengths.length > 0 ? [{ label: t("length"), value: lengths.join(" / ") }] : []),
@@ -162,21 +165,43 @@ async function ProductDetails({ product }: { product: Product }) {
             <h1>{product.title}</h1>
             <Price money={price} />
           </div>
-          <AddToCart product={product} />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6">
-            {specs.map(({ label, value }) => (
-              <div key={label} className="col-span-2 grid grid-cols-subgrid">
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+          {sellable ? (
+            <AddToCart product={product} />
+          ) : (
+            <div className="space-y-3">
+              <div>
+                <p>{t("comingSoon")}</p>
+                <p className="max-w-[40ch]">{t("notifyText")}</p>
               </div>
-            ))}
-          </dl>
+              <NotifyForm
+                product={[product.code, product.title].filter(Boolean).join(" ")}
+                // One adjustable size: only ask when there is a real choice.
+                lengths={lengths.length > 1 ? lengths : []}
+              />
+            </div>
+          )}
         </div>
 
         <div className="md:mt-auto">
-          {details.map(({ label, value }) => (
+          {[
+            details[0],
+            {
+              label: t("specs"),
+              value: (
+                <dl className="grid grid-cols-[auto_1fr] gap-x-6">
+                  {specs.map((spec) => (
+                    <div key={spec.label} className="col-span-2 grid grid-cols-subgrid">
+                      <dt>{spec.label}</dt>
+                      <dd>{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ),
+            },
+            ...details.slice(1),
+          ].map(({ label, value }) => (
             <AccordionItem key={label} title={label}>
-              <p>{value}</p>
+              <div>{value}</div>
             </AccordionItem>
           ))}
         </div>

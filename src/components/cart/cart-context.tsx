@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Money } from "@/lib/commerce";
+import { isCheckoutOpen } from "@/lib/commerce/checkout";
 
 export type CartLine = {
   variantId: string;
@@ -31,15 +32,18 @@ type Cart = {
   close: () => void;
   add: (line: Omit<CartLine, "quantity">) => void;
   setQuantity: (variantId: string, quantity: number) => void;
+  /** Remember the Shopify cart the buyer was sent to, to empty ours once it's paid. */
+  rememberCheckout: (cartId: string) => void;
 };
 
 const CartContext = createContext<Cart | null>(null);
 const STORAGE_KEY = "sf-cart";
+const CHECKOUT_KEY = "sf-checkout";
 
 /**
- * Client-side cart, kept in localStorage between visits. When Shopify is
- * connected, `add` and `setQuantity` should also sync a Storefront API cart and
- * checkout should go to its checkoutUrl.
+ * Client-side cart, kept in localStorage between visits. Checkout creates a
+ * Shopify cart from these lines (lib/commerce/checkout.ts). On the next visit,
+ * if that Shopify cart is gone (order placed), this cart is emptied.
  */
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -53,6 +57,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (saved) setLines(JSON.parse(saved) as CartLine[]);
     } catch {}
     setRestored(true);
+
+    let checkoutId: string | null = null;
+    try {
+      checkoutId = localStorage.getItem(CHECKOUT_KEY);
+    } catch {}
+    if (checkoutId) {
+      void isCheckoutOpen(checkoutId).then((open) => {
+        if (open) return;
+        setLines([]);
+        try {
+          localStorage.removeItem(CHECKOUT_KEY);
+        } catch {}
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -83,6 +101,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const rememberCheckout = useCallback((cartId: string) => {
+    try {
+      localStorage.setItem(CHECKOUT_KEY, cartId);
+    } catch {}
+  }, []);
+
   const value = useMemo<Cart>(() => {
     const count = lines.reduce((sum, l) => sum + l.quantity, 0);
     const subtotal = lines.length
@@ -100,8 +124,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       close: () => setIsOpen(false),
       add,
       setQuantity,
+      rememberCheckout,
     };
-  }, [lines, isOpen, add, setQuantity]);
+  }, [lines, isOpen, add, setQuantity, rememberCheckout]);
 
   return <CartContext value={value}>{children}</CartContext>;
 }

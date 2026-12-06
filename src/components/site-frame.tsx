@@ -18,7 +18,7 @@ export function SiteFrame() {
       aria-hidden="true"
       // Stays in place, above the header, during page transitions (globals.css).
       style={{ viewTransitionName: "site-frame" }}
-      className="pointer-events-none fixed inset-0 z-40"
+      className="site-frame pointer-events-none fixed inset-0 z-40"
     >
       <span className="absolute inset-y-0 left-(--m) w-px -translate-x-1/2 bg-line" />
       <span className="absolute inset-y-0 right-(--m) w-px translate-x-1/2 bg-line" />

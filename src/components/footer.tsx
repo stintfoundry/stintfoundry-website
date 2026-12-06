@@ -16,7 +16,7 @@ export async function Footer() {
     <footer
       // Stays in place during page transitions (see globals.css).
       style={{ viewTransitionName: "site-footer" }}
-      className="grid h-(--bar) grid-cols-4 items-center gap-x-(--g) bg-canvas px-(--inset) md:grid-cols-12"
+      className="site-footer grid h-(--bar) grid-cols-4 items-center gap-x-(--g) bg-canvas px-(--inset) md:grid-cols-12"
     >
       <div className="col-start-1 md:col-start-2">
         <LocaleSwitcher />

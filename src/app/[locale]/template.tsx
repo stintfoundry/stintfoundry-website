@@ -8,7 +8,7 @@ export default function Template({ children }: { children: ReactNode }) {
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
       {/* Opaque and at least the height between the bars. */}
-      <div className="min-h-[calc(100svh-2*var(--bar))] bg-canvas">{children}</div>
+      <div className="page-shell min-h-[calc(100svh-2*var(--bar))] bg-canvas">{children}</div>
     </ViewTransition>
   );
 }

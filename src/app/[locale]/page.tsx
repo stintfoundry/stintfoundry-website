@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import Image from "next/image";
+import homeImage from "@/assets/home.jpg";
 import { LogoMark } from "@/components/brand";
 import { Link } from "@/i18n/navigation";
 import { jsonLd, localizedAlternates, siteUrl } from "@/lib/seo";
@@ -31,8 +33,22 @@ export default async function HomePage() {
         })}
       />
 
+      {/* Full-screen photo behind everything; the rest turns white with a
+          difference blend over it (globals.css, #home-bg). */}
+      <div id="home-bg" aria-hidden="true" className="fixed inset-0 -z-10 bg-ink">
+        <Image
+          src={homeImage}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          placeholder="blur"
+          className="object-cover object-[50%_30%]"
+        />
+      </div>
+
       {/* The ten rows between the menu and the footer. */}
-      <div className="grid grid-cols-4 grid-rows-[repeat(10,var(--row))] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12">
+      <div className="home-content grid grid-cols-4 grid-rows-[repeat(10,var(--row))] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12">
         <LogoMark className="col-start-1 row-start-3 h-auto w-[clamp(3rem,4.6cqw,5.5rem)] self-end md:col-start-2" />
 
         <div className="relative col-span-4 col-start-1 row-start-4 self-end leading-[1.15] md:col-span-3 md:col-start-2">

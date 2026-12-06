@@ -1,0 +1,235 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { useActionState, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { joinNotifyList, type NotifyState } from "@/lib/notify-action";
+import { shippingCountryOptions } from "@/lib/shipping";
+
+const initial: NotifyState = { status: "idle" };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Notify-list signup: email, country (only those we ship to, see
+ * lib/shipping.ts), consent with a link to the privacy policy, and a small
+ * solid button. On a product page it also sends the piece and, when
+ * there are lengths, the one the person would want, so demand can be read per
+ * piece and length. Wording stays on "let me know", never on buying.
+ */
+export function NotifyForm({
+  product,
+  lengths = [],
+}: {
+  /** Product code and name, e.g. "CAST_001 Stint Chain". */
+  product?: string;
+  lengths?: string[];
+}) {
+  const t = useTranslations("Notify");
+  const locale = useLocale();
+  const [state, action, pending] = useActionState(joinNotifyList, initial);
+  // Controlled, so nothing typed is lost when a check fails.
+  const [email, setEmail] = useState("");
+  const [length, setLength] = useState("");
+  const [country, setCountry] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [check, setCheck] = useState<NotifyState["error"] | null>(null);
+
+  if (state.status === "ok") {
+    return (
+      <p role="status" aria-live="polite">
+        {product ? t("successProduct") : t("success")}
+      </p>
+    );
+  }
+
+  const problem = check ?? state.error;
+  const error =
+    problem === "email"
+      ? t("errorEmail")
+      : problem === "country"
+        ? t("errorCountry")
+        : problem === "consent"
+          ? t("errorConsent")
+          : problem === "server"
+            ? t("errorServer")
+            : null;
+
+  return (
+    <form
+      action={action}
+      noValidate
+      // Checked here first, so the form only goes to the server when it can succeed.
+      onSubmit={(event) => {
+        const problem = !EMAIL.test(email.trim())
+          ? "email"
+          : !country
+            ? "country"
+            : !consent
+              ? "consent"
+              : null;
+        setCheck(problem);
+        if (problem) event.preventDefault();
+      }}
+      className="space-y-4"
+    >
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="source" value={product ? "product" : "notify"} />
+      {product && <input type="hidden" name="product" value={product} />}
+      <input type="hidden" name="consentText" value={t("consentPlain")} />
+      {/* Honeypot, hidden from people and assistive tech. */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
+
+      {lengths.length > 0 && (
+        <SelectRow
+          label={t("length")}
+          name="length"
+          value={length}
+          onChange={setLength}
+          options={[
+            { value: "", label: t("lengthUnsure") },
+            ...lengths.map((l) => ({ value: l, label: l })),
+          ]}
+        />
+      )}
+
+      <label className="block">
+        <span className="sr-only">{t("email")}</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          spellCheck={false}
+          placeholder={t("emailPlaceholder")}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={problem === "email" || undefined}
+          // 16px on phones so iOS doesn't zoom in on focus.
+          className="w-full border-b border-ink bg-transparent pb-1.5 text-[16px] outline-none placeholder:text-ink placeholder:uppercase placeholder:opacity-60 focus-visible:outline-none md:text-base"
+        />
+      </label>
+
+      <div className="space-y-1.5">
+        <SelectRow
+          label={t("country")}
+          name="country"
+          value={country}
+          onChange={(value) => {
+            setCountry(value);
+            if (value && check === "country") setCheck(null);
+          }}
+          placeholder={t("countryPlaceholder")}
+          options={shippingCountryOptions(locale).map((c) => ({ value: c.code, label: c.name }))}
+          required
+          invalid={problem === "country"}
+        />
+        <p className="opacity-60">{t("countryNote")}</p>
+      </div>
+
+      <label className="flex cursor-pointer items-start gap-2">
+        <input
+          type="checkbox"
+          name="consent"
+          checked={consent}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            if (e.target.checked && check === "consent") setCheck(null);
+          }}
+          aria-invalid={problem === "consent" || undefined}
+          className="mt-0.5 size-3 shrink-0 accent-ink"
+        />
+        <span>
+          {t.rich("consent", {
+            link: (chunks) => (
+              <Link href="/legal/privacy" className="body-link">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </span>
+      </label>
+
+      <div className="flex items-center gap-4">
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex h-6 cursor-pointer items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97] disabled:cursor-wait"
+        >
+          {pending ? t("sending") : t("submit")}
+        </button>
+        {error && (
+          <p role="alert" className="normal-case">
+            {error}
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}
+
+/**
+ * A label + value row that opens a native select from anywhere on it: the
+ * select is stretched over the whole row and kept invisible, and the row shows
+ * the chosen option. Keeps the native picker (and its accessibility) on every
+ * device.
+ */
+function SelectRow({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+  placeholder,
+  required,
+  invalid,
+}: {
+  label: string;
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  /** Shown, and not selectable, while nothing is chosen. */
+  placeholder?: string;
+  required?: boolean;
+  invalid?: boolean;
+}) {
+  const shown = options.find((o) => o.value === value)?.label ?? placeholder ?? "";
+  return (
+    <label className="relative flex cursor-pointer items-baseline justify-between gap-4 border-b border-ink pb-1.5">
+      <span>{label}</span>
+      <span aria-hidden="true" className="flex items-center gap-1.5 text-right">
+        {shown}
+        <svg width="7" height="5" viewBox="0 0 7 5" fill="none" className="shrink-0">
+          <path d="M0.5 1L3.5 4L6.5 1" stroke="currentColor" />
+        </svg>
+      </span>
+      <select
+        name={name}
+        value={value}
+        required={required}
+        aria-invalid={invalid || undefined}
+        onChange={(e) => onChange(e.target.value)}
+        // 16px so iOS doesn't zoom in on focus, even though it's invisible.
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-[16px] opacity-0 outline-none"
+      >
+        {placeholder && (
+          <option value="" disabled>
+            {placeholder}
+          </option>
+        )}
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

@@ -4,7 +4,7 @@ import { Grid } from "@/components/grid";
 import { localizedAlternates } from "@/lib/seo";
 import { CURRENT_DROP } from "@/lib/store-config";
 import { MARK_YEAR } from "@/lib/year";
-import { NotifyForm } from "./notify-form";
+import { NotifyForm } from "@/components/notify-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

@@ -56,7 +56,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             </main>
             <Footer />
             <SiteFrame />
-            <CartDrawer />
+            <CartDrawer checkoutEnabled={process.env.COMMERCE_PROVIDER === "shopify"} />
             <CookieBanner />
           </CartProvider>
         </NextIntlClientProvider>

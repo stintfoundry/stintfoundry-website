@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteName": "Stint Foundry",
-    "description": "Objetos de acero hechos para llevar en cada stint. Entrenar, el mar, el trabajo."
+    "description": "Collares de acero para llevar todos los días: entrenando, en el mar o en el trabajo."
   },
   "Navigation": {
     "home": "Inicio",
@@ -59,14 +59,16 @@
     "weight": "Peso",
     "length": "Largo",
     "resists": "Resiste",
-    "resistsBody": "Sudor / Sal / Agua"
+    "resistsBody": "Sudor / Sal / Agua",
+    "notifyText": "Déjanos tu email y te avisamos cuando esté lista. No pagas nada ni te comprometes a comprar.",
+    "specs": "Especificaciones"
   },
   "Pages": {
     "inProgress": "Contenido en preparación.",
     "about": {
       "title": "Sobre nosotros",
-      "description": "Objetos de acero hechos para llevar en cada stint.",
-      "body": "Objetos de acero hechos para llevar en cada stint. Entrenar, el mar, el trabajo. Acero inoxidable 316L que aguanta sudor, sal y agua. Póntelo. No te lo quites."
+      "description": "Por qué hacemos joyería de acero 316L.",
+      "body": "Hacemos joyería de acero para llevar en cada stint, sea una sesión de entreno, un día de mar o una jornada de trabajo. Es acero inoxidable 316L, así que el sudor, la sal y el agua no le afectan. Póntela y olvídate de quitártela."
     },
     "contact": {
       "title": "Contacto",
@@ -107,7 +109,7 @@
   },
   "NotFound": {
     "title": "Página no encontrada",
-    "description": "La página que buscas no existe o se ha movido.",
+    "description": "Esta página no existe o se ha movido.",
     "back": "Volver al inicio"
   },
   "Cart": {
@@ -120,23 +122,32 @@
     "quantity": "Cantidad",
     "remove": "Quitar",
     "subtotal": "Subtotal",
-    "shippingNote": "Envío e impuestos calculados al pagar.",
-    "checkout": "Pagar"
+    "shippingNote": "El envío y los impuestos se calculan al pagar.",
+    "checkout": "Pagar",
+    "redirecting": "Abriendo el pago…",
+    "checkoutError": "No hemos podido abrir el pago. Inténtalo de nuevo en un momento."
   },
   "Notify": {
     "title": "Avísame",
     "description": "Déjanos tu email y te avisamos cuando abra la tienda de Stint Foundry.",
-    "text": "HEAT_01 se está fundiendo. Déjanos tu email y te avisamos cuando abra la tienda. Nada más.",
+    "text": "Seguimos fundiendo HEAT_01. Déjanos tu email y te avisamos cuando abra la tienda. No te vamos a llenar el buzón.",
     "email": "Email",
     "emailPlaceholder": "Tu email",
     "consent": "Acepto la <link>política de privacidad</link> y quiero recibir emails sobre la apertura y los nuevos drops.",
     "consentPlain": "Acepto la política de privacidad y quiero recibir emails sobre la apertura y los nuevos drops.",
     "submit": "Avísame",
     "sending": "Enviando",
-    "success": "Estás en la lista. Te escribimos cuando HEAT_01 esté listo.",
+    "success": "Ya estás en la lista. Te escribiremos cuando HEAT_01 esté listo.",
     "errorEmail": "Ese email no parece correcto.",
     "errorConsent": "Marca la casilla para apuntarte.",
-    "errorServer": "Algo ha fallado. Prueba de nuevo en un momento."
+    "errorServer": "Algo ha fallado. Prueba de nuevo en un momento.",
+    "length": "Largo",
+    "lengthUnsure": "Aún no lo sé",
+    "successProduct": "Apuntado. Te escribiremos cuando esté lista.",
+    "country": "País",
+    "countryPlaceholder": "Elige",
+    "countryNote": "De momento solo enviamos dentro de la Unión Europea.",
+    "errorCountry": "Elige tu país."
   },
   "Cookies": {
     "title": "Cookies",
@@ -150,6 +161,6 @@
     "technicalText": "Idioma, cesta y esta elección.",
     "alwaysOn": "Siempre activas",
     "analytics": "Analítica",
-    "analyticsText": "Visitas y páginas vistas. Ninguna en uso todavía."
+    "analyticsText": "Visitas y páginas vistas. Todavía no usamos ninguna."
   }
 }

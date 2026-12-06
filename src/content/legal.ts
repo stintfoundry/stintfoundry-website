@@ -118,7 +118,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         heading: "Qué datos tratamos y para qué",
         body: [
           [
-            "Lista de aviso. Si nos dejas tu email para que te avisemos cuando abra la tienda o salga un nuevo drop, lo usamos solo para eso. Base legal: tu consentimiento. Lo guardamos hasta que te des de baja (cada email incluye un enlace para hacerlo) o nos lo pidas.",
+            "Lista de aviso. Si nos dejas tu email para que te avisemos cuando abra la tienda, salga un nuevo drop o esté lista una pieza, lo usamos solo para eso, junto con la fecha, el idioma, tu país y, si nos lo indicas, la pieza y el largo que te interesan. Base legal: tu consentimiento. Lo guardamos hasta que te des de baja (cada email incluye un enlace para hacerlo) o nos lo pidas.",
             "Contacto. Si nos escribes, usamos tus datos para responderte. Base legal: tu consentimiento al escribirnos. Los guardamos el tiempo necesario para atender tu consulta.",
             "Pedidos. Cuando la tienda esté activa, usaremos tu nombre, dirección, email y teléfono para gestionar tu compra, el envío, la facturación y las devoluciones. Base legal: la ejecución del contrato de compraventa y el cumplimiento de obligaciones legales. Los guardamos durante los plazos que exige la normativa fiscal y mercantil.",
           ],
@@ -166,7 +166,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         heading: "What data we process and why",
         body: [
           [
-            "Notify list. If you leave your email so we can tell you when the store opens or a new drop comes out, we use it only for that. Legal basis: your consent. We keep it until you unsubscribe (every email has a link to do so) or ask us to delete it.",
+            "Notify list. If you leave your email so we can tell you when the store opens, a new drop comes out or a piece is ready, we use it only for that, together with the date, the language, your country and, if you tell us, the piece and length you are interested in. Legal basis: your consent. We keep it until you unsubscribe (every email has a link to do so) or ask us to delete it.",
             "Contact. If you write to us, we use your details to reply. Legal basis: your consent when you write. We keep them for as long as it takes to deal with your enquiry.",
             "Orders. Once the store is open, we will use your name, address, email and phone number to process your purchase, shipping, invoicing and returns. Legal basis: performance of the sales contract and compliance with legal obligations. We keep them for the periods required by tax and commercial law.",
           ],

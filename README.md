@@ -66,9 +66,9 @@ To add a page: create the folder under `src/app/[locale]`, add its localized URL
 Pages only call `getProducts()` and `getProduct()` from `@/lib/commerce`, so the UI does not change when the data source does.
 
 - **Now:** `COMMERCE_PROVIDER=mock` reads the catalog in `src/lib/commerce/providers/mock.ts`. Edit products, prices and options there.
-- **Later:** create a Shopify store, install the Headless (or Storefront API) app, then set `COMMERCE_PROVIDER=shopify`, `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`. The Shopify provider is written but has not been run against a real store yet.
+- **Shopify:** set `COMMERCE_PROVIDER=shopify`, `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`. Products come from the Storefront API, and "Checkout" in the side cart creates a Shopify cart and goes to its checkout (`src/lib/commerce/checkout.ts`).
+- **Store setup, test purchase and moving to the live store:** see [docs/shopify.md](docs/shopify.md).
 - Product data is cached with the `products` tag. A Shopify product webhook calling `revalidateTag("products")` will refresh it.
-- Still to build with Shopify: cart, checkout redirect and pre-order handling.
 
 ## Search engines
 
@@ -84,7 +84,7 @@ Services planned for launch, and why (prices as checked in December 2026):
 | Hosting this site                         | Vercel Pro (Hobby is non-commercial only).                                                                                                                                                              | 20 $/month                                                                                                                                      |
 | Domain and DNS                            | Cloudflare (already registered). `stintfoundry.com` points to Vercel; a subdomain such as `checkout.stintfoundry.com` points to Shopify so the payment page keeps our domain.                           | Yearly renewal                                                                                                                                  |
 | `hello@stintfoundry.com`                  | Cloudflare Email Routing: forwards to an existing inbox, free. Use Google Workspace or Zoho only if a real mailbox is needed.                                                                           | Free                                                                                                                                            |
-| Notify list and launch emails             | Brevo free plan (300 emails/day, up to 100,000 contacts). Point `WAITLIST_WEBHOOK_URL` at it and name it in `src/lib/legal.ts`.                                                                         | Free                                                                                                                                            |
+| Notify list and launch emails             | Brevo free plan (300 emails/day, up to 100,000 contacts). Set `BREVO_API_KEY` and `BREVO_LIST_ID` (see `.env.example`) and name it in `src/lib/legal.ts`.                                               | Free                                                                                                                                            |
 | Analytics                                 | None yet. If added, gate it behind cookie consent (`src/lib/consent.ts`) and list it in the cookie policy.                                                                                              | —                                                                                                                                               |
 
 ## Before launch
@@ -96,11 +96,11 @@ Services planned for launch, and why (prices as checked in December 2026):
 - [ ] Final claim and copy in `messages/*.json`
 - [ ] Legal pages written (required before the first sale, pre-orders included); have them reviewed by a lawyer or gestoría
 - [ ] Cookie consent banner before adding any analytics or ad pixels
-- [ ] Connect the side cart to a Shopify cart and its checkout (`src/components/cart/`)
+- [x] Connect the side cart to a Shopify cart and its checkout (`src/components/cart/`)
 - [ ] Replace the placeholder contact email in `src/lib/store-config.ts`
 - [ ] Fill in the owner data in `src/lib/legal.ts` and have the legal texts reviewed
 - [ ] Write the terms of sale and the returns policy (`/legal/terms`, `/legal/returns`)
-- [ ] Set `WAITLIST_WEBHOOK_URL` and link `/notify` from the site at launch
+- [ ] Set `BREVO_API_KEY` / `BREVO_LIST_ID` and link `/notify` from the site
 - [ ] Category pages (the home tiles link to the shop for now)
-- [ ] Shopify connected, cart and checkout
+- [ ] Live Shopify store set up following [docs/shopify.md](docs/shopify.md) (the dev store can't go live)
 - [ ] Hosting (Vercel recommended for Next.js) and the stintfoundry.com domain

@@ -49,6 +49,9 @@
 
 @layer base {
   html {
+    /* The canvas colour lives on the root, so the body can go transparent over
+       the home photo (body:has(#home-bg) below). */
+    background-color: var(--color-canvas);
     -webkit-text-size-adjust: 100%;
     /* The scrollbar's space stays reserved, so opening the cart never shifts the page. */
     scrollbar-gutter: stable;
@@ -160,6 +163,26 @@
       text-decoration-color: currentColor;
     }
   }
+}
+
+/*
+ * Home (#home-bg): the photo fills the screen behind everything. The page,
+ * header and footer go transparent, and the text, menu, footer and frame turn
+ * white with a difference blend, so they invert what's behind them: dark on
+ * the light backdrop, light on the shirt and the shadows.
+ */
+body:has(#home-bg),
+body:has(#home-bg) :is(.page-shell, .site-header, .site-footer) {
+  background-color: transparent;
+}
+
+body:has(#home-bg) :is(.home-content, .site-header, .site-footer, .site-frame) {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+body:has(#home-bg) .site-frame svg {
+  color: #fff;
 }
 
 /* Cart drawer (cart-drawer.tsx): slides in from the right over a faint veil. */

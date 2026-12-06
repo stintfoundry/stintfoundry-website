@@ -41,10 +41,7 @@ const seeds: MockProductSeed[] = [
     options: [
       {
         name: { es: "Largo", en: "Length" },
-        values: {
-          es: ["45 cm", "50 cm", "55 cm", "60 cm"],
-          en: ["45 cm", "50 cm", "55 cm", "60 cm"],
-        },
+        values: { es: ["50–55 cm ajustable"], en: ["50–55 cm adjustable"] },
       },
     ],
     tags: ["chain"],
@@ -63,7 +60,7 @@ const seeds: MockProductSeed[] = [
     options: [
       {
         name: { es: "Largo", en: "Length" },
-        values: { es: ["45 cm", "50 cm", "55 cm"], en: ["45 cm", "50 cm", "55 cm"] },
+        values: { es: ["50–55 cm ajustable"], en: ["50–55 cm adjustable"] },
       },
     ],
     tags: ["pendant"],
@@ -82,7 +79,7 @@ const seeds: MockProductSeed[] = [
     options: [
       {
         name: { es: "Largo", en: "Length" },
-        values: { es: ["45 cm", "50 cm", "55 cm"], en: ["45 cm", "50 cm", "55 cm"] },
+        values: { es: ["50–55 cm ajustable"], en: ["50–55 cm adjustable"] },
       },
     ],
     tags: ["pendant"],

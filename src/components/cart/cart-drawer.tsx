@@ -1,21 +1,42 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
+import { startCheckout } from "@/lib/commerce/checkout";
 import { useFormatPrice } from "../price";
 import { useCart } from "./cart-context";
 
 /**
  * Side cart: a modal <dialog> sliding in from the right (globals.css). Escape,
- * the close button or a click on the veil close it.
+ * the close button or a click on the veil close it. Checkout only works with
+ * Shopify connected (`checkoutEnabled`, from COMMERCE_PROVIDER).
  */
-export function CartDrawer() {
+export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: boolean }) {
   const t = useTranslations("Cart");
+  const locale = useLocale();
   const formatPrice = useFormatPrice();
-  const { lines, count, subtotal, isOpen, close, setQuantity } = useCart();
+  const { lines, count, subtotal, isOpen, close, setQuantity, rememberCheckout } = useCart();
   const ref = useRef<HTMLDialogElement>(null);
+  const [pending, startTransition] = useTransition();
+  const [failed, setFailed] = useState(false);
+
+  function checkout() {
+    setFailed(false);
+    startTransition(async () => {
+      const result = await startCheckout(
+        lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+        locale,
+      );
+      if ("url" in result) {
+        rememberCheckout(result.cartId);
+        window.location.assign(result.url);
+      } else {
+        setFailed(true);
+      }
+    });
+  }
 
   useEffect(() => {
     const dialog = ref.current;
@@ -109,14 +130,15 @@ export function CartDrawer() {
                 {subtotal && <span>{formatPrice(subtotal)}</span>}
               </p>
               <p>{t("shippingNote")}</p>
-              {/* TODO: go to the Shopify checkout (cart.checkoutUrl) once connected. */}
               <button
                 type="button"
-                disabled
+                onClick={checkout}
+                disabled={!checkoutEnabled || pending}
                 className="cursor-pointer body-link disabled:cursor-not-allowed disabled:no-underline"
               >
-                {t("checkout")}
+                {pending ? t("redirecting") : t("checkout")}
               </button>
+              {failed && <p role="alert">{t("checkoutError")}</p>}
             </div>
           </>
         )}
