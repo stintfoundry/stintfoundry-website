@@ -152,15 +152,15 @@ async function ProductDetails({ product }: { product: Product }) {
 
       {/* Row 1: back to where the visitor came from (or the shop) on the
           left, the product's line, and its code and drop top right. */}
-      <div className="col-span-2 col-start-1 row-start-1 self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-2">
+      <div className="col-span-2 col-start-1 row-start-1 self-start py-(--g) leading-[1.3] md:col-span-3 md:col-start-2">
         <BackLink fallback="/shop" />
       </div>
       {product.tagline && (
-        <p className="hidden self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-1 md:block">
+        <p className="hidden self-start py-(--g) leading-[1.3] md:col-span-3 md:col-start-8 md:row-start-1 md:block">
           {product.tagline}
         </p>
       )}
-      <div className="col-span-2 col-start-3 row-start-1 self-start justify-self-end py-(--g) text-right leading-[1.15] md:col-span-2 md:col-start-10">
+      <div className="col-span-2 col-start-3 row-start-1 self-start justify-self-end py-(--g) text-right leading-[1.3] md:col-span-2 md:col-start-10">
         <p>{product.code}</p>
         <p>{CURRENT_DROP}</p>
       </div>
@@ -176,7 +176,7 @@ async function ProductDetails({ product }: { product: Product }) {
           buy button (or, in production, the notify form). Scrolls on its own
           if an open accordion below leaves it short of room. */}
       <div className="col-span-4 col-start-1 row-start-3 [scrollbar-width:none] space-y-(--g) py-[calc(1.5*var(--g))] md:col-start-8 md:row-start-2 md:min-h-0 md:overflow-y-auto">
-        <div className="leading-[1.15]">
+        <div className="leading-[1.3]">
           <h1>{product.title}</h1>
           <Price money={price} />
         </div>
