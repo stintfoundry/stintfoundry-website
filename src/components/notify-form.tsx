@@ -145,7 +145,8 @@ export function NotifyForm({
           <p>{t("countryNote")}</p>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2">
+        {/* The fine print: a step smaller than the rest. */}
+        <label className="flex cursor-pointer items-start gap-2 text-[0.625rem] leading-[1.35]">
           <input
             type="checkbox"
             name="consent"
@@ -155,7 +156,7 @@ export function NotifyForm({
               if (e.target.checked && check === "consent") setCheck(null);
             }}
             aria-invalid={problem === "consent" || undefined}
-            className="mt-0.5 size-3 shrink-0 accent-current"
+            className="mt-px size-2.5 shrink-0 accent-current"
           />
           <span>
             {t.rich("consent", {
