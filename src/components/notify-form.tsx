@@ -213,11 +213,14 @@ function SelectRow({
   required?: boolean;
   invalid?: boolean;
 }) {
-  const shown = options.find((o) => o.value === value)?.label ?? placeholder ?? "";
+  const chosen = options.find((o) => o.value === value);
+  const shown = chosen?.label ?? placeholder ?? "";
+  // Until something is chosen the row reads like the email placeholder: grey.
+  const muted = chosen ? "" : "opacity-60";
   return (
     <label className="relative flex cursor-pointer items-baseline justify-between gap-4 border-b border-current pb-1.5">
-      <span>{label}</span>
-      <span aria-hidden="true" className="flex items-center gap-1.5 text-right">
+      <span className={muted}>{label}</span>
+      <span aria-hidden="true" className={`flex items-center gap-1.5 text-right ${muted}`}>
         {shown}
         <svg width="7" height="5" viewBox="0 0 7 5" fill="none" className="shrink-0">
           <path d="M0.5 1L3.5 4L6.5 1" stroke="currentColor" />

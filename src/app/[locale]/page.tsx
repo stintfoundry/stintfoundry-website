@@ -19,9 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
  * The first screen: the checker sits on the bottom of row 3, and row 4 holds
  * the name (column 2), the claim (column 5) and the button to the shop
  * (column 8), all on one baseline. The year hangs under the name. On phones the
- * blocks stack in the same order. In waitlist mode (lib/site-lock.ts) column 8
- * holds the notify form instead of the button, hanging from the same baseline;
- * on phones everything moves up a row or two to make room for it. Under it all
+ * mark sits alone and the name and the claim share the row under it, side by
+ * side from the mark's left edge, with the button further down. In waitlist
+ * mode (lib/site-lock.ts) column 8 holds the notify form instead of the button,
+ * hanging from the same baseline; on phones everything moves up a row and the
+ * form hangs from the row right under the name and the claim. Under it all
  * runs a full-width hairline, always two gaps below the form or the button,
  * and from it down to the footer bar the photo fills the rest of the screen,
  * between the side hairlines and cropped around its centre. No scroll.
@@ -60,21 +62,21 @@ export default async function HomePage() {
           mark, the name and the claim keep their places; the form (or the
           button) takes what it needs and the photo fills the rest. */}
       <div
-        className={`home-content grid min-h-[calc(100svh-2*var(--bar))] grid-cols-4 gap-(--g) px-(--inset) pt-(--g) md:grid-cols-12 ${SITE_LOCKED ? "grid-rows-[repeat(5,var(--row))_auto_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_auto_minmax(0,1fr)]" : "grid-rows-[repeat(7,var(--row))_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_minmax(0,1fr)]"}`}
+        className={`home-content grid min-h-[calc(100svh-2*var(--bar))] grid-cols-4 gap-(--g) px-(--inset) pt-(--g) md:grid-cols-12 ${SITE_LOCKED ? "grid-rows-[repeat(4,var(--row))_auto_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_auto_minmax(0,1fr)]" : "grid-rows-[repeat(6,var(--row))_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_minmax(0,1fr)]"}`}
       >
         <LogoMark
           className={`col-start-1 h-auto w-[clamp(3rem,4.6cqw,5.5rem)] self-end md:col-start-2 md:row-start-3 ${SITE_LOCKED ? "row-start-2" : "row-start-3"}`}
         />
 
         <div
-          className={`relative col-span-4 col-start-1 self-end leading-[1.15] md:col-span-3 md:col-start-2 md:row-start-4 ${SITE_LOCKED ? "row-start-3" : "row-start-4"}`}
+          className={`relative col-span-2 col-start-1 self-end leading-[1.15] md:col-span-3 md:col-start-2 md:row-start-4 ${SITE_LOCKED ? "row-start-3" : "row-start-4"}`}
         >
           <h1>Stintfoundry Co.</h1>
           <p className="absolute top-full left-0">©{MARK_YEAR}</p>
         </div>
 
         <p
-          className={`col-span-4 col-start-1 self-end leading-[1.15] md:col-span-3 md:col-start-5 md:row-start-4 ${SITE_LOCKED ? "row-start-4" : "row-start-6"}`}
+          className={`col-span-2 col-start-3 self-end leading-[1.15] md:col-span-3 md:col-start-5 md:row-start-4 ${SITE_LOCKED ? "row-start-3" : "row-start-4"}`}
         >
           {t("claim")}
         </p>
@@ -84,7 +86,7 @@ export default async function HomePage() {
           // the first line of the text onto the row's bottom, the same baseline
           // as the name and the claim, and the rest of the text, the form and,
           // after signing up, the success message grow the row below.
-          <div className="col-span-4 col-start-1 row-span-2 row-start-5 pt-[calc(var(--row)-1.15em)] leading-[1.15] md:col-start-8 md:row-start-4">
+          <div className="col-span-4 col-start-1 row-span-2 row-start-4 pt-[calc(var(--row)-1.15em)] leading-[1.15] md:col-start-8 md:row-start-4">
             <NotifyForm
               source="home"
               intro={<p className="max-w-[36ch]">{t("notify")}</p>}
@@ -94,7 +96,7 @@ export default async function HomePage() {
         ) : (
           // The button's label sits on the same baseline as the name and the
           // claim; the button itself pokes a few pixels into the gap below.
-          <div className="col-span-4 col-start-1 row-start-7 -mb-[calc((1.5rem-1.15em)/2)] self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">
+          <div className="col-span-4 col-start-1 row-start-6 -mb-[calc((1.5rem-1.15em)/2)] self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">
             <Link
               href="/shop"
               className="inline-flex h-6 items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97]"
@@ -110,7 +112,7 @@ export default async function HomePage() {
             the footer bar, cropped around its centre. The line runs edge to
             edge; the photo runs from one side hairline to the other. */}
         <div
-          className={`relative col-span-full col-start-1 -mx-[calc(var(--inset)-var(--m))] mt-(--g) ${SITE_LOCKED ? "row-start-7 md:row-start-6" : "row-start-8 md:row-start-5"}`}
+          className={`relative col-span-full col-start-1 -mx-[calc(var(--inset)-var(--m))] mt-(--g) ${SITE_LOCKED ? "row-start-6 md:row-start-6" : "row-start-7 md:row-start-5"}`}
         >
           <FadeImage
             src={homeImage}

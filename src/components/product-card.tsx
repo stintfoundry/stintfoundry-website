@@ -1,9 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/commerce";
+import { Price } from "./price";
 import { ProductImage } from "./product-image";
 
 /**
- * Listing card: the photo and a plus under it. The name is for screen readers
+ * Listing card: the photo, and under it the price and a plus, centred. The name is for screen readers
  * only, so the photo is decorative (alt="") instead of repeating it.
  */
 export function ProductCard({
@@ -34,7 +35,8 @@ export function ProductCard({
         className="aspect-[3/4]"
       />
       <h2 className="sr-only">{product.title}</h2>
-      <svg viewBox="0 0 9 9" aria-hidden="true" className="mx-auto mt-3 size-[9px]">
+      <Price money={product.priceRange.minVariantPrice} className="mt-3 block text-center" />
+      <svg viewBox="0 0 9 9" aria-hidden="true" className="mx-auto mt-2 size-[9px]">
         <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" fill="none" />
       </svg>
     </Link>
