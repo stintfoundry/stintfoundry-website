@@ -9,8 +9,8 @@ and `{{ unsubscribe }}` (required unsubscribe link).
 
 | File | Subject | Preview text | Sent |
 | --- | --- | --- | --- |
-| `welcome.en.html` | You're on the list for HEAT_01 | Thanks for signing up. We'll email you before the store opens. | When someone joins the notify list, if LOCALE is `en` |
-| `welcome.es.html` | Estás en la lista de HEAT_01 | Gracias por apuntarte. Te escribiremos antes de abrir la tienda. | When someone joins the notify list, if LOCALE is `es` |
+| `welcome.en.html` | You're on the list | Thanks for signing up. We'll email you before the store opens. | When someone joins the notify list, if LOCALE is `en` |
+| `welcome.es.html` | Estás en la lista | Gracias por apuntarte. Te escribiremos antes de abrir la tienda. | When someone joins the notify list, if LOCALE is `es` |
 
 The automation (Brevo > Automations): start when a contact is added to the list
 `HEAT_01`, split by the attribute LOCALE, and send the matching template.

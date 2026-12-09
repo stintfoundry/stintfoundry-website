@@ -26,11 +26,12 @@ What the brand does, without naming a product, so it holds as the range grows pa
 - Short sentences. Facts over adjectives: say "316L stainless steel" and "3 mm thick", not "premium" or "high quality".
 - Don't tie the brand to one activity. Training, the sea and work are examples, never the definition.
 - No exclamation marks, emojis or hype words.
+- No scarcity talk. Never "drop", "limited", "exclusive", "premium", "sold out soon", countdowns or numbered runs. Pieces stay in the shop for as long as we decide and leave quietly. The care shows in the making, the specs and the restraint, not in saying it.
 
 ## Naming
 
 - Pieces are casts: `CAST_001`, `CAST_002`… plus a name (CAST_001 Stint Chain).
-- Drops are heats: `HEAT_01`, `HEAT_02`…
+- Production is marked by heats (`HEAT_01`, `HEAT_02`…), like a steel batch from one melt. It's a stamp shown as data next to the year and the codes, never a drop, a launch or a collection to chase.
 - The codes appear in product pages, emails and packaging as they are written here (underscore, capitals).
 
 ## Product line

@@ -13,7 +13,7 @@ import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
 import { getFormatPrice } from "@/lib/format-price";
 import { absoluteUrl, jsonLd, localizedAlternates, pageOpenGraph } from "@/lib/seo";
-import { CURRENT_DROP, FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
+import { CURRENT_HEAT, FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
 
 /*
  * Exactly one screen between the menu bar and the footer bar, divided by a hairline down the middle
- * and across under the first row. Row 1: a back link, the product's own line, and its code and drop. Left: the photos filling the rest, from the left hairline to
+ * and across under the first row. Row 1: a back link, the product's own line, and its code and heat. Left: the photos filling the rest, from the left hairline to
  * the middle line (never past the side hairlines).
  * Right: the main block (title, price, description, buy button or notify form)
  * taking all the room left, and the accordions under it, one open at a time,
@@ -151,7 +151,7 @@ async function ProductDetails({ product }: { product: Product }) {
       <span aria-hidden="true" className={`${line} row-start-3 md:hidden`} />
 
       {/* Row 1: back to where the visitor came from (or the shop) on the
-          left, the product's line, and its code and drop top right. */}
+          left, the product's line, and its code and heat top right. */}
       <div className="col-span-2 col-start-1 row-start-1 self-start py-(--g) leading-[1.3] md:col-span-3 md:col-start-2">
         <BackLink fallback="/shop" />
       </div>
@@ -162,7 +162,7 @@ async function ProductDetails({ product }: { product: Product }) {
       )}
       <div className="col-span-2 col-start-3 row-start-1 self-start justify-self-end py-(--g) text-right leading-[1.3] md:col-span-2 md:col-start-10">
         <p>{product.code}</p>
-        <p>{CURRENT_DROP}</p>
+        <p>{CURRENT_HEAT}</p>
       </div>
 
       {/* Left, rows 2 and 3: photos from the left hairline to the middle line. */}

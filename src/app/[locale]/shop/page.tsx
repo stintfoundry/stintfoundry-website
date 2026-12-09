@@ -4,7 +4,7 @@ import { BackLink } from "@/components/back-link";
 import { Grid } from "@/components/grid";
 import { ProductCard } from "@/components/product-card";
 import { getProducts } from "@/lib/commerce";
-import { CURRENT_DROP } from "@/lib/store-config";
+import { CURRENT_HEAT } from "@/lib/store-config";
 import { MARK_YEAR } from "@/lib/year";
 import { localizedAlternates, pageOpenGraph } from "@/lib/seo";
 
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Back, "Items (n)" and the drop, then small photos in columns 2–11: five across (two columns each), two on phones. */
+/** Back, "Items (n)" and the heat, then small photos in columns 2–11: five across (two columns each), two on phones. */
 export default async function ShopPage() {
   const locale = await getLocale();
   const [t, products] = await Promise.all([getTranslations("Shop"), getProducts(locale)]);
@@ -30,7 +30,7 @@ export default async function ShopPage() {
         <BackLink fallback="/" className="md:col-span-3" />
         <h1 className="md:col-span-3">{t("items", { count: products.length })}</h1>
         <p className="md:col-span-4">
-          {CURRENT_DROP} ©{MARK_YEAR}
+          {CURRENT_HEAT} ©{MARK_YEAR}
         </p>
       </div>
       {products.length > 0 ? (
