@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageIntro } from "@/components/grid";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, pageOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("title"),
     description: t("description"),
     alternates: localizedAlternates("/about", locale),
+    openGraph: pageOpenGraph(locale, t("title"), t("description")),
   };
 }
 

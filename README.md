@@ -93,8 +93,10 @@ Services planned for launch, and why (prices as checked in December 2026):
 - [x] Typeface (IBM Plex Mono, standing in for Monograf), wordmark, colors and grid
 - [ ] Decide on Monograf: buy the web licence and swap it in `src/app/fonts.ts`, or keep IBM Plex Mono
 - [ ] Product photos for Dark Star and Burnt Destiny (gray placeholders for now)
-- [ ] Favicon and default Open Graph image
-- [ ] Final claim and copy in `messages/*.json`
+- [x] Default Open Graph image (`public/og.png`, logo and claim; per-page Open Graph via `pageOpenGraph` in `src/lib/seo.ts`)
+- [ ] Favicon with the new logo mark
+- [x] Claim ("Leave it on.") and mission in `messages/*.json`, emails and [docs/brand.md](docs/brand.md)
+- [ ] Final copy for the remaining pages (FAQ, size guide, shipping, contact) following docs/brand.md
 - [ ] Legal pages written (required before the first sale, pre-orders included); have them reviewed by a lawyer or gestoría
 - [ ] Cookie consent banner before adding any analytics or ad pixels
 - [x] Connect the side cart to a Shopify cart and its checkout (`src/components/cart/`)
@@ -110,12 +112,8 @@ Services planned for launch, and why (prices as checked in December 2026):
   - Sitemap, robots, canonical and hreflang with the final domain (`NEXT_PUBLIC_SITE_URL=https://www.stintfoundry.com`), and `NEXT_PUBLIC_ALLOW_INDEXING=true` only when the site opens.
   - Core Web Vitals (Lighthouse / PageSpeed): home photo weight, fonts, layout shift.
   - Alt texts, heading order, internal links; Google Search Console and Bing Webmaster set up with the sitemap.
-- [ ] Clean up what's no longer used, after checking nothing imports it:
-  - Fonts: the Pilat Wide files and `IBMPlexMono-Medium.woff2` in `src/app/fonts/` (only IBM Plex Mono Regular is loaded).
-  - Media: `public/videos/` (hero videos and posters), `public/textures/noise.gif`, `src/assets/editorial.jpg`, and `src/assets/home.jpg` plus the commented-out photo and unused imports in the home page if the background photo stays off.
-  - Placeholder catalogue images (`public/images/products/`, the test hoodie) once real photos are in Shopify.
-  - Brand marks in `src/components/brand.tsx` that no page uses (old logo with text, lockup, triangle badge…), and components or message keys left from earlier designs.
-  - `stintfoundry-website.zip` in the project root (keep it out of git).
+- [x] Cleanup (09.12.2026): Pilat Wide and IBM Plex Mono Medium fonts, hero videos, noise texture, editorial and home photos, the commented-out home photo and its CSS, unused brand marks, the `freeShipping` message key and the project `.zip`.
+- [ ] Remove the placeholder catalogue images (`public/images/products/`, the test hoodie) once real photos are in Shopify.
 - [ ] Shipping setup before the first sale:
   - Choose the carrier (Correos, an agency or a shipping aggregator) and add its rates to the Shopify shipping zones (`docs/shopify.md`).
   - Labels: at first, print on A4 (adhesive label sheets, or paper and clear tape), or use the carrier's QR drop-off with no label if it offers one.

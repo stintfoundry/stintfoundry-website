@@ -72,7 +72,11 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-start gap-4 px-(--m) pt-(--g)">
             <p>{t("empty")}</p>
-            <Link href="/shop" onClick={close} className="body-link">
+            <Link
+              href="/shop"
+              onClick={close}
+              className="inline-flex h-6 items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97]"
+            >
               {t("continue")}
             </Link>
           </div>

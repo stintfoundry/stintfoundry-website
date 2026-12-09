@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { AppPathname } from "@/i18n/routing";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, pageOpenGraph } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { PageIntro } from "./grid";
 
@@ -37,6 +37,7 @@ export function contentPage(
       title: t("title"),
       description: t("description"),
       alternates: localizedAlternates(pathname, locale),
+      openGraph: pageOpenGraph(locale, t("title"), t("description")),
     };
   }
 

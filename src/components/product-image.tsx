@@ -17,6 +17,7 @@ export function ProductImage({
   className = "aspect-[4/5]",
   preload = false,
   eager = false,
+  decorative = false,
 }: {
   image: ProductImageType | null;
   hoverImage?: ProductImageType | null;
@@ -27,6 +28,8 @@ export function ProductImage({
   preload?: boolean;
   /** Above the fold, but not the LCP image. */
   eager?: boolean;
+  /** Next to text that already names it (listing cards): alt stays empty. */
+  decorative?: boolean;
 }) {
   return (
     // The placeholder tone only marks a missing photo: a photo fades in on the
@@ -40,7 +43,7 @@ export function ProductImage({
       {image && (
         <FadeImage
           src={image.url}
-          alt={image.altText ?? alt}
+          alt={decorative ? "" : (image.altText ?? alt)}
           fill
           sizes={sizes}
           preload={preload}

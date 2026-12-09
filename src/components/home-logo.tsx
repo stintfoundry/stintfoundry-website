@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LogoMark } from "./brand";
 
-/** Checker linking home, in column 2 of the header; left out on the home page itself. */
+/** Logo mark linking home, in column 2 of the header; left out on the home page itself. */
 export function HomeLogo() {
   const t = useTranslations("Navigation");
   if (usePathname() === "/") return null;

@@ -7,7 +7,8 @@ import { LocaleSwitcher } from "./locale-switcher";
 /**
  * Bar at the very bottom, below the bottom crosshairs: language in column 2,
  * the site revision in column 5, Instagram in column 8 and cookie settings,
- * legal and privacy in columns 9 to 11. On phones the links share the bar
+ * legal and privacy in columns 9 to 11, each starting on its column's left
+ * edge like the rest of the grid's text. On phones the links share the bar
  * evenly (no revision). Sticky, like the menu bar: always on screen, with
  * longer pages scrolling under it.
  */
@@ -28,15 +29,15 @@ export async function Footer() {
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="nav-link md:col-start-8 md:justify-self-center"
+        className="nav-link md:col-start-8 md:justify-self-start"
       >
         Instagram
       </a>
-      <CookieSettingsLink className="md:col-start-9 md:justify-self-center" />
-      <Link href="/legal/notice" className="nav-link md:col-start-10 md:justify-self-center">
+      <CookieSettingsLink className="md:col-start-9 md:justify-self-start" />
+      <Link href="/legal/notice" className="nav-link md:col-start-10 md:justify-self-start">
         {t("legal")}
       </Link>
-      <Link href="/legal/privacy" className="nav-link md:col-start-11 md:justify-self-center">
+      <Link href="/legal/privacy" className="nav-link md:col-start-11 md:justify-self-start">
         {t("privacy")}
       </Link>
     </footer>

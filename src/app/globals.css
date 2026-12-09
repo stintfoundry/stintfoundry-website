@@ -51,8 +51,6 @@
 
 @layer base {
   html {
-    /* The canvas colour lives on the root, so the body can go transparent over
-       the home photo (body:has(#home-bg) below). */
     background-color: var(--color-canvas);
     -webkit-text-size-adjust: 100%;
     /* The scrollbar's space stays reserved, so opening the cart never shifts the page. */
@@ -181,33 +179,6 @@
 }
 
 /*
- * Home (#home-bg): the photo fills the screen behind everything. The page,
- * header and footer go transparent, and the text, menu, footer and frame turn
- * white with a difference blend, so they invert what's behind them: dark on
- * the light backdrop, light on the shirt and the shadows.
- */
-body:has(#home-bg),
-body:has(#home-bg) :is(.page-shell, .site-header, .site-footer) {
-  background-color: transparent;
-}
-
-body:has(#home-bg) :is(.home-content, .site-header, .site-footer, .site-frame) {
-  color: #fff;
-  mix-blend-mode: difference;
-}
-
-body:has(#home-bg) .site-frame svg {
-  color: #fff;
-}
-
-/* The notify form on the home page: a white button with black text inverts
-   cleanly under the difference blend, like the rest of the text. */
-body:has(#home-bg) .home-content .notify-submit {
-  background-color: #fff;
-  color: #000;
-}
-
-/*
  * Photos (fade-image.tsx) fade in once loaded instead of popping in, over
  * whatever is behind them (the placeholder tone or the page).
  */
@@ -294,9 +265,11 @@ body:has(#home-bg) .home-content .notify-submit {
 :root {
   --ease-window: cubic-bezier(0.32, 0.72, 0, 1);
   --window-duration: 560ms;
-  /* Full open: between the menu and the footer hairlines. */
-  --window-h1: calc(100svh - 2 * var(--bar));
-  /* Closed: a line on the footer hairline, measured from the page's top. */
+  /* Full open: from the menu hairline down to a few pixels past the footer
+     one, so the window's bottom edge always hides under the footer bar. */
+  --window-tuck: 4px;
+  --window-h1: calc(100svh - 2 * var(--bar) + var(--window-tuck));
+  /* Closed: a line just under the footer hairline, measured from the page's top. */
   --window-h0: 1px;
   --window-y0: calc(var(--window-h1) - var(--window-h0));
   /* How far the page content drifts while the window opens. */
@@ -310,8 +283,11 @@ body:has(#home-bg) .home-content .notify-submit {
   overflow: clip;
   outline: 1px solid var(--color-line);
   outline-offset: -1px;
-  /* Only the top edge of the outline shows: the other three sit on the screen edges. */
-  clip-path: inset(0 1px 1px 1px);
+  /* Only the top edge of the outline shows: the sides are clipped off at the
+     screen edges and the bottom sits under the footer bar. (Clipping the
+     bottom edge too left a faint line over the footer hairline while the
+     window moved, from the clip's antialiasing at fractional positions.) */
+  clip-path: inset(0 1px 0 1px);
 }
 
 ::view-transition-image-pair(.page-in),
@@ -388,23 +364,27 @@ body:has(#home-bg) .home-content .notify-submit {
  * Home intro (app/[locale]/page.tsx): only on a page load straight onto the
  * home (<html data-intro>, set by an inline script there). The mark comes in
  * alone, easing up into the middle, and never stops: it keeps drifting up,
- * slow and steady, to the end. Then the frame builds around it: the four
- * crosshairs fly in from the screen corners to their places, the hairlines
- * draw in, and the header and footer text appears. Last, a hairline rises from
+ * slow and steady, to the end. Meanwhile the frame closes in around it like a
+ * scope: the four hairlines slide in from the screen edges with the crosshairs
+ * riding their crossings. Once the mark and the scope have settled, the header
+ * and footer text appears. Last, a hairline rises from
  * the footer bar and closes the scene, carrying the home in under it (the
  * cover's bottom edge, as in the page transition) up to the menu bar; the home
  * settles a touch upwards. About two seconds. The reveal is slower and more
  * even than the page transition, so the line reads.
  */
 :root {
-  --intro-frame-at: 420ms;
-  --intro-text-at: 820ms;
-  --intro-reveal-at: 1150ms;
+  --intro-frame-at: 380ms;
+  --intro-frame: 560ms;
+  /* When the mark (520ms) and the scope (frame-at + frame) have both landed. */
+  --intro-text-at: 960ms;
+  --intro-reveal-at: 1260ms;
   --intro-reveal: 900ms;
   --intro-ease: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Each crosshair starts off screen, beyond its corner. */
+/* Each crosshair starts off screen, beyond its corner, and each hairline beyond
+   its edge by the same distance, so the crossings stay on the crosshairs. */
 .frame-cross-tl {
   --intro-x: calc(-1 * var(--m) - 3rem);
   --intro-y: calc(-1 * var(--bar) - 3rem);
@@ -422,12 +402,25 @@ body:has(#home-bg) .home-content .notify-submit {
   --intro-y: calc(var(--bar) + 3rem);
 }
 
-html[data-intro] .frame-cross {
-  animation: home-intro-cross 520ms var(--ease-out-strong) var(--intro-frame-at) both;
+.frame-line-l {
+  --intro-x: calc(-1 * var(--m) - 3rem);
+  --intro-y: 0px;
+}
+.frame-line-r {
+  --intro-x: calc(var(--m) + 3rem);
+  --intro-y: 0px;
+}
+.frame-line-t {
+  --intro-x: 0px;
+  --intro-y: calc(-1 * var(--bar) - 3rem);
+}
+.frame-line-b {
+  --intro-x: 0px;
+  --intro-y: calc(var(--bar) + 3rem);
 }
 
-html[data-intro] .frame-line {
-  animation: page-fade-in 420ms var(--ease-out-soft) calc(var(--intro-frame-at) + 220ms) both;
+html[data-intro] :is(.frame-cross, .frame-line) {
+  animation: home-intro-cross var(--intro-frame) var(--ease-out-strong) var(--intro-frame-at) both;
 }
 
 html[data-intro] :is(.site-header, .site-footer) > * {
@@ -477,8 +470,10 @@ html[data-intro] .home-intro-mark {
 html[data-intro] .home-intro-edge {
   border-bottom: 1px solid var(--color-line);
   translate: 0 0.5px;
+  /* Hidden until the scope has landed: it sits on the footer hairline, which
+     slides in from below. */
   animation:
-    page-fade-in 420ms var(--ease-out-soft) calc(var(--intro-frame-at) + 220ms) both,
+    home-intro-hold var(--intro-text-at) linear,
     home-intro-edge var(--intro-reveal) var(--intro-ease) var(--intro-reveal-at) both;
 }
 
@@ -492,6 +487,13 @@ html[data-intro] .home-content {
   }
   to {
     clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes home-intro-hold {
+  from,
+  to {
+    opacity: 0;
   }
 }
 
@@ -559,8 +561,44 @@ html[data-intro] .home-content {
   z-index: 3;
 }
 
+/*
+ * Noise (experiment): the animated grain from public/textures/noise.gif, tiled
+ * over the whole site, above everything and never in the way of a click. Grey
+ * (the gif is in colour) and faint. It keeps its own place during page
+ * transitions (named site-noise, one frozen copy on top). Off for reduced
+ * motion. To remove: this block, the two rules under it and the div in
+ * app/[locale]/layout.tsx.
+ */
+.site-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("/textures/noise.gif");
+  background-repeat: repeat;
+  opacity: 0.06;
+  filter: grayscale(1);
+}
+
+::view-transition-group(site-noise) {
+  z-index: 4;
+  animation: none;
+}
+
+::view-transition-old(site-noise) {
+  display: none;
+}
+
+::view-transition-new(site-noise) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* Pages and photos still fade (it helps to see the change), but nothing moves. */
+  .site-noise {
+    display: none;
+  }
+
   ::view-transition-group(.page-in),
   ::view-transition-group(page-old) {
     outline: none;

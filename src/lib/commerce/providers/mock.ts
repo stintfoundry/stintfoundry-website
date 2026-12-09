@@ -94,6 +94,30 @@ const seeds: MockProductSeed[] = [
     ],
     tags: ["pendant"],
   },
+  {
+    // Sheet and production notes: docs/cast-004.md.
+    handle: "foundry-link",
+    code: "CAST_004",
+    weightGrams: null,
+    title: { es: "Foundry Link", en: "Foundry Link" },
+    tagline: {
+      es: "Nuestra marca, cortada en 3 mm de acero.",
+      en: "Our mark, cut in 3 mm of steel.",
+    },
+    description: {
+      es: "La marca de Stint Foundry, cortada con láser en acero inoxidable 316L de 3 mm y montada entre dos tramos de cadena forzada de 2,6 mm. Ni el sudor, ni la sal, ni el agua la cambian. Leave it on.",
+      en: "The Stint Foundry mark, laser cut from 3 mm 316L stainless steel and set between two lengths of 2.6 mm trace chain. Sweat, salt and water don't change it. Leave it on.",
+    },
+    price: "45.00",
+    images: [],
+    options: [
+      {
+        name: { es: "Largo", en: "Length" },
+        values: { es: ["50 cm"], en: ["50 cm"] },
+      },
+    ],
+    tags: ["pendant"],
+  },
 ];
 
 function cartesian(options: ProductOption[]): { name: string; value: string }[][] {

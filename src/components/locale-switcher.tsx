@@ -13,7 +13,7 @@ export function LocaleSwitcher() {
   const params = useParams();
 
   return (
-    <ul aria-label={t("label")} className="flex items-center gap-[1ch]">
+    <ul aria-label={t("label")} className="flex items-center gap-[1.5ch]">
       {routing.locales.map((locale) => (
         <li key={locale}>
           <Link

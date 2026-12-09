@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteName": "Stint Foundry",
-    "description": "Collares de acero para llevar todos los días: entrenando, en el mar o en el trabajo."
+    "description": "Hacemos cosas que te acompañan, pases por lo que pases. Cadenas y colgantes de acero inoxidable 316L."
   },
   "Navigation": {
     "home": "Inicio",
@@ -32,9 +32,10 @@
     "returns": "Devoluciones y garantía"
   },
   "Home": {
-    "claim": "The weight you wear",
+    "claim": "Leave it on.",
     "heroCta": "Ver HEAT_01",
-    "notify": "La tienda abre pronto. Déjanos tu email y te avisamos."
+    "notify": "La tienda abre pronto. Déjanos tu email y te avisamos.",
+    "imageAlt": "Una cadena de acero inoxidable sobre nieve fresca."
   },
   "Shop": {
     "title": "Tienda",
@@ -43,10 +44,10 @@
     "items": "Artículos ({count})"
   },
   "Product": {
+    "back": "Volver",
     "from": "Desde {price}",
     "comingSoon": "En producción",
     "addToCart": "Añadir a la cesta",
-    "freeShipping": "Envío gratis en pedidos de más de {amount}",
     "careBody": "Acláralo con agua después de entrenar y sécalo con un paño suave. Evita productos abrasivos.",
     "shippingBody": "Envío gratis en pedidos de más de {amount}.",
     "shippingLink": "Envíos",
@@ -68,8 +69,8 @@
     "inProgress": "Contenido en preparación.",
     "about": {
       "title": "Sobre nosotros",
-      "description": "Por qué hacemos joyería de acero 316L.",
-      "body": "Hacemos joyería de acero para llevar en cada stint, sea una sesión de entreno, un día de mar o una jornada de trabajo. Es acero inoxidable 316L, así que el sudor, la sal y el agua no le afectan. Póntela y olvídate de quitártela."
+      "description": "Cosas que te acompañan, pases por lo que pases.",
+      "body": "Hacemos cosas que te acompañan, pases por lo que pases. Cada pieza es de acero inoxidable 316L, así que ni el sudor, ni la sal, ni el agua, ni el día a día la cambian. Te la pones una vez. Leave it on."
     },
     "contact": {
       "title": "Contacto",

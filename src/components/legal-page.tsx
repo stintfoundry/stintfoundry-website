@@ -4,7 +4,7 @@ import { getLegalDoc, type LegalKey } from "@/content/legal";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEGAL_UPDATED } from "@/lib/legal";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, pageOpenGraph } from "@/lib/seo";
 import { Grid } from "./grid";
 
 type LegalPath =
@@ -32,6 +32,7 @@ export function legalPage(doc: LegalKey, key: PageKey, pathname: LegalPath) {
       title: t("title"),
       description: t("description"),
       alternates: localizedAlternates(pathname, locale),
+      openGraph: pageOpenGraph(locale, t("title"), t("description")),
     };
   }
 
@@ -50,7 +51,8 @@ export function legalPage(doc: LegalKey, key: PageKey, pathname: LegalPath) {
           <ul>
             {ALL.filter((item) => item.key !== key).map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="nav-link">
+                {/* 24 px tall rows: big enough to tap without hitting the next one. */}
+                <Link href={item.href} className="inline-block py-[4.5px] nav-link">
                   {pages(`${item.key}.title`)}
                 </Link>
               </li>

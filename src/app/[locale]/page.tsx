@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import Image from "next/image";
-import homeImage from "@/assets/home.jpg";
 import { LogoMark } from "@/components/brand";
+import { FadeImage } from "@/components/fade-image";
 import { NotifyForm } from "@/components/notify-form";
 import { Link } from "@/i18n/navigation";
 import { jsonLd, localizedAlternates, siteUrl } from "@/lib/seo";
 import { SITE_LOCKED } from "@/lib/site-lock";
 import { INSTAGRAM_URL } from "@/lib/store-config";
 import { MARK_YEAR } from "@/lib/year";
+import homeImage from "@/assets/home-chain-snow.jpg";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -16,13 +16,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /*
- * One screen: the ten rows between the menu bar and the footer bar. The checker sits on the bottom of row 3, and row 4 holds the name
- * (column 2), the claim (column 5) and the link to the shop (column 8), all on
- * one baseline. The year hangs under the name. On phones the blocks stack in
- * the same order. In waitlist mode (lib/site-lock.ts) column 8 holds the notify
- * form instead of the shop link, hanging from the same baseline; on phones
- * everything moves up a row or two to make room for it. A full-width hairline
- * runs under it all, in a row gap.
+ * The first screen: the checker sits on the bottom of row 3, and row 4 holds
+ * the name (column 2), the claim (column 5) and the button to the shop
+ * (column 8), all on one baseline. The year hangs under the name. On phones the
+ * blocks stack in the same order. In waitlist mode (lib/site-lock.ts) column 8
+ * holds the notify form instead of the button, hanging from the same baseline;
+ * on phones everything moves up a row or two to make room for it. Under it all
+ * runs a full-width hairline, always two gaps below the form or the button,
+ * and from it down to the footer bar the photo fills the rest of the screen,
+ * between the side hairlines and cropped around its centre. No scroll.
  * A page load straight onto the home (not a navigation inside the site) opens
  * with the intro: the mark alone in the middle, then the home rises in from the
  * footer hairline like the page transition (globals.css, "Home intro").
@@ -48,28 +50,18 @@ export default async function HomePage() {
         })}
       />
 
-      {/* Full-screen photo behind everything; the rest turns white with a
-          difference blend over it (globals.css, #home-bg). */}
-      {/* <div id="home-bg" aria-hidden="true" className="fixed inset-0 -z-10 bg-ink">
-        <Image
-          src={homeImage}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          placeholder="blur"
-          className="object-cover object-[50%_30%]"
-        />
-      </div> */}
-
       <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <div aria-hidden="true" className="home-intro">
         <LogoMark className="home-intro-mark w-[clamp(4rem,7cqw,7.5rem)] text-ink" />
       </div>
       <div aria-hidden="true" className="home-intro-edge" />
 
-      {/* The ten rows between the menu and the footer. */}
-      <div className="home-content grid grid-cols-4 grid-rows-[repeat(10,var(--row))] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12">
+      {/* Exactly one screen between the bars. The first rows are fixed, so the
+          mark, the name and the claim keep their places; the form (or the
+          button) takes what it needs and the photo fills the rest. */}
+      <div
+        className={`home-content grid min-h-[calc(100svh-2*var(--bar))] grid-cols-4 gap-(--g) px-(--inset) pt-(--g) md:grid-cols-12 ${SITE_LOCKED ? "grid-rows-[repeat(5,var(--row))_auto_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_auto_minmax(0,1fr)]" : "grid-rows-[repeat(7,var(--row))_minmax(0,1fr)] md:grid-rows-[repeat(4,var(--row))_minmax(0,1fr)]"}`}
+      >
         <LogoMark
           className={`col-start-1 h-auto w-[clamp(3rem,4.6cqw,5.5rem)] self-end md:col-start-2 md:row-start-3 ${SITE_LOCKED ? "row-start-2" : "row-start-3"}`}
         />
@@ -87,33 +79,51 @@ export default async function HomePage() {
           {t("claim")}
         </p>
 
-        {/* Under the text and the form, edge to edge, in the middle of a row
-            gap: before row 8 (row 10 on phones, where the form sits lower). */}
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none col-span-full col-start-1 -mx-(--inset) -mt-[calc(0.5*var(--g)+0.5px)] h-px self-start bg-line ${SITE_LOCKED ? "row-start-10 md:row-start-8" : "row-start-8 md:row-start-6"}`}
-        />
-
         {SITE_LOCKED ? (
-          // One line tall, so the first line of the text sits on the same
-          // baseline as the name and the claim; the rest of the text, the form
-          // and, after signing up, the success message hang below it.
-          <div className="relative col-span-4 col-start-1 row-start-5 h-[1.15em] self-end leading-[1.15] md:col-start-8 md:row-start-4">
-            <div className="absolute top-0 left-0 w-full">
-              <NotifyForm
-                source="home"
-                intro={<p className="max-w-[36ch]">{t("notify")}</p>}
-                formClassName="pt-(--g)"
-              />
-            </div>
+          // Spans its fixed row and the flowing row after it: the padding drops
+          // the first line of the text onto the row's bottom, the same baseline
+          // as the name and the claim, and the rest of the text, the form and,
+          // after signing up, the success message grow the row below.
+          <div className="col-span-4 col-start-1 row-span-2 row-start-5 pt-[calc(var(--row)-1.15em)] leading-[1.15] md:col-start-8 md:row-start-4">
+            <NotifyForm
+              source="home"
+              intro={<p className="max-w-[36ch]">{t("notify")}</p>}
+              formClassName="pt-(--g)"
+            />
           </div>
         ) : (
-          <div className="col-span-4 col-start-1 row-start-7 self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">
-            <Link href="/shop" className="body-link">
+          // The button's label sits on the same baseline as the name and the
+          // claim; the button itself pokes a few pixels into the gap below.
+          <div className="col-span-4 col-start-1 row-start-7 -mb-[calc((1.5rem-1.15em)/2)] self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">
+            <Link
+              href="/shop"
+              className="inline-flex h-6 items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97]"
+            >
               {t("heroCta")}
             </Link>
           </div>
         )}
+
+        {/* The rest of the screen: a hairline two gaps under whatever sits
+            above it (the form, the message once signed up, or the button), so
+            it never touches it, and the photo filling everything from there to
+            the footer bar, cropped around its centre. The line runs edge to
+            edge; the photo runs from one side hairline to the other. */}
+        <div
+          className={`relative col-span-full col-start-1 -mx-[calc(var(--inset)-var(--m))] mt-(--g) ${SITE_LOCKED ? "row-start-7 md:row-start-6" : "row-start-8 md:row-start-5"}`}
+        >
+          <FadeImage
+            src={homeImage}
+            alt={t("imageAlt")}
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-[calc(-1*var(--m))] z-1 h-px w-[100cqw] bg-line"
+          />
+        </div>
       </div>
     </>
   );

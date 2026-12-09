@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Grid } from "@/components/grid";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, pageOpenGraph } from "@/lib/seo";
 import { CURRENT_DROP } from "@/lib/store-config";
 import { MARK_YEAR } from "@/lib/year";
 import { NotifyForm } from "@/components/notify-form";
@@ -13,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("title"),
     description: t("description"),
     alternates: localizedAlternates("/notify", locale),
+    openGraph: pageOpenGraph(locale, t("title"), t("description")),
     // Not linked yet; it goes live with the launch.
     robots: { index: false, follow: false },
   };

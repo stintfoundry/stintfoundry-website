@@ -30,3 +30,35 @@ export function localizedAlternates(href: Href, locale: Locale): Metadata["alter
 export function jsonLd(data: Record<string, unknown>) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
+
+type OpenGraph = NonNullable<Metadata["openGraph"]>;
+
+/** Default share image (public/og.png): the logo mark and the claim. */
+export const OG_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Stint Foundry logo mark. Leave it on.",
+};
+
+/**
+ * Open Graph for one page. A page's openGraph replaces the layout's whole
+ * (Next.js doesn't merge it), so every page sends the full set: site name,
+ * locale, title, description and the default image unless it has its own.
+ */
+export function pageOpenGraph(
+  locale: string,
+  title: string,
+  description: string,
+  images: OpenGraph["images"] = [OG_IMAGE],
+): OpenGraph {
+  const siteName = "Stint Foundry";
+  return {
+    type: "website",
+    siteName,
+    locale: locale === "es" ? "es_ES" : "en_GB",
+    title: title === siteName ? title : `${title} | ${siteName}`,
+    description,
+    images,
+  };
+}

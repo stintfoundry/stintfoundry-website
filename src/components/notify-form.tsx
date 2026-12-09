@@ -142,7 +142,7 @@ export function NotifyForm({
             required
             invalid={problem === "country"}
           />
-          <p className="opacity-60">{t("countryNote")}</p>
+          <p>{t("countryNote")}</p>
         </div>
 
         <label className="flex cursor-pointer items-start gap-2">

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteName": "Stint Foundry",
-    "description": "Steel necklaces made to wear every day, whether you're training, in the sea or at work."
+    "description": "We make things that stay with you, whatever you go through. Chains and pendants in 316L stainless steel."
   },
   "Navigation": {
     "home": "Home",
@@ -32,9 +32,10 @@
     "returns": "Returns and warranty"
   },
   "Home": {
-    "claim": "The weight you wear",
+    "claim": "Leave it on.",
     "heroCta": "Shop HEAT_01",
-    "notify": "The store opens soon. Leave your email and we'll let you know."
+    "notify": "The store opens soon. Leave your email and we'll let you know.",
+    "imageAlt": "A stainless steel chain resting on fresh snow."
   },
   "Shop": {
     "title": "Shop",
@@ -43,10 +44,10 @@
     "items": "Items ({count})"
   },
   "Product": {
+    "back": "Back",
     "from": "From {price}",
     "comingSoon": "In production",
     "addToCart": "Add to cart",
-    "freeShipping": "Free shipping on orders over {amount}",
     "careBody": "Rinse with water after training and dry with a soft cloth. Avoid abrasive products.",
     "shippingBody": "Free shipping on orders over {amount}.",
     "shippingLink": "Shipping",
@@ -68,8 +69,8 @@
     "inProgress": "Content in progress.",
     "about": {
       "title": "About",
-      "description": "Why we make jewellery in 316L steel.",
-      "body": "We make steel jewellery to wear through every stint, whether that's a training session, a day in the sea or a shift at work. It's 316L stainless steel, so sweat, salt and water don't bother it. Put it on and leave it on."
+      "description": "Things that stay with you, whatever you go through.",
+      "body": "We make things that stay with you, whatever you go through. Every piece is 316L stainless steel, so sweat, salt, water and everyday wear don't change it. You put it on once. Leave it on."
     },
     "contact": {
       "title": "Contact",

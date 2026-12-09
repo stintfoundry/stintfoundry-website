@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { AccordionItem } from "@/components/accordion";
 import { AddToCart } from "@/components/add-to-cart";
+import { BackLink } from "@/components/back-link";
 import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
 import { ProductGallery } from "@/components/product-gallery";
@@ -11,9 +12,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
 import { getFormatPrice } from "@/lib/format-price";
-import { absoluteUrl, jsonLd, localizedAlternates } from "@/lib/seo";
+import { absoluteUrl, jsonLd, localizedAlternates, pageOpenGraph } from "@/lib/seo";
 import { CURRENT_DROP, FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
-import { MARK_YEAR } from "@/lib/year";
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -36,11 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.seo.title ?? product.title,
     description,
     alternates: localizedAlternates(href, locale),
-    openGraph: {
-      title: product.title,
+    openGraph: pageOpenGraph(
+      locale,
+      product.title,
       description,
-      images: product.featuredImage ? [{ url: product.featuredImage.url }] : undefined,
-    },
+      product.featuredImage ? [{ url: product.featuredImage.url }] : undefined,
+    ),
   };
 }
 
@@ -58,8 +59,7 @@ export default async function ProductPage({ params }: Props) {
 
 /*
  * Exactly one screen between the menu bar and the footer bar, divided by a hairline down the middle
- * and across under the first row. Row 1: name, the product's own line, and its
- * code and drop. Left: the photos filling the rest, from the left hairline to
+ * and across under the first row. Row 1: a back link, the product's own line, and its code and drop. Left: the photos filling the rest, from the left hairline to
  * the middle line (never past the side hairlines).
  * Right: the main block (title, price, description, buy button or notify form)
  * taking all the room left, and the accordions under it, one open at a time,
@@ -150,10 +150,10 @@ async function ProductDetails({ product }: { product: Product }) {
       <span aria-hidden="true" className={`${line} row-start-2`} />
       <span aria-hidden="true" className={`${line} row-start-3 md:hidden`} />
 
-      {/* Row 1: name, the product's line, and its code and drop top right. */}
+      {/* Row 1: back to where the visitor came from (or the shop) on the
+          left, the product's line, and its code and drop top right. */}
       <div className="col-span-2 col-start-1 row-start-1 self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-2">
-        <p>Stintfoundry Co.</p>
-        <p>©{MARK_YEAR}</p>
+        <BackLink fallback="/shop" />
       </div>
       {product.tagline && (
         <p className="hidden self-start py-(--g) leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-1 md:block">

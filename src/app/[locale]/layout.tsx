@@ -12,7 +12,7 @@ import { BackTransition } from "@/components/back-transition";
 import { POPSTATE_FIRST } from "@/lib/popstate-first";
 import { SiteFrame } from "@/components/site-frame";
 import { routing, type Locale } from "@/i18n/routing";
-import { allowIndexing, siteUrl } from "@/lib/seo";
+import { allowIndexing, pageOpenGraph, siteUrl } from "@/lib/seo";
 import { plexMono } from "../fonts";
 import "../globals.css";
 
@@ -30,11 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     applicationName: t("siteName"),
     robots: allowIndexing ? undefined : { index: false, follow: false },
-    openGraph: {
-      type: "website",
-      siteName: t("siteName"),
-      locale: locale === "es" ? "es_ES" : "en_GB",
-    },
+    openGraph: pageOpenGraph(locale, t("siteName"), t("description")),
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -63,6 +60,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             </main>
             <Footer />
             <SiteFrame />
+            {/* Film grain over everything (experiment, globals.css "Noise"). */}
+            <div
+              aria-hidden="true"
+              className="site-noise"
+              style={{ viewTransitionName: "site-noise" }}
+            />
             <BackTransition />
             <CartDrawer checkoutEnabled={process.env.COMMERCE_PROVIDER === "shopify"} />
             <CookieBanner />
