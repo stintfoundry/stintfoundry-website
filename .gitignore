@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local archives
 *.zip
+
+# private business notes (costs, suppliers): never committed
+/private/

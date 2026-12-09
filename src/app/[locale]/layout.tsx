@@ -8,6 +8,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { CookieBanner } from "@/components/consent/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { BackTransition } from "@/components/back-transition";
+import { POPSTATE_FIRST } from "@/lib/popstate-first";
 import { SiteFrame } from "@/components/site-frame";
 import { routing, type Locale } from "@/i18n/routing";
 import { allowIndexing, siteUrl } from "@/lib/seo";
@@ -41,7 +43,11 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = await getTranslations({ locale: locale as Locale, namespace: "Navigation" });
 
   return (
-    <html lang={locale} className={plexMono.variable}>
+    // The home intro marks <html> (data-intro) before hydration.
+    <html lang={locale} className={plexMono.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: POPSTATE_FIRST }} />
+      </head>
       <body className="flex min-h-svh flex-col">
         <NextIntlClientProvider>
           <CartProvider>
@@ -57,6 +63,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             </main>
             <Footer />
             <SiteFrame />
+            <BackTransition />
             <CartDrawer checkoutEnabled={process.env.COMMERCE_PROVIDER === "shopify"} />
             <CookieBanner />
             {/* Cookieless visit counts (Vercel Web Analytics), so no consent needed. */}

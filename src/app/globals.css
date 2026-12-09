@@ -274,35 +274,266 @@ body:has(#home-bg) .home-content .notify-submit {
 }
 
 /*
- * Page transition (src/app/[locale]/template.tsx): the old page fades out
- * quickly; the new one fades in a touch slower, rising 6px into place, with
- * the two overlapping slightly so there's never a blank frame. The header, the footer and the frame stay
- * put (named site-header, site-footer and site-frame) and sit above the pages,
- * the frame on top so the hairlines never get covered.
+ * Page transition, the "window" (src/app/[locale]/template.tsx): the next page
+ * opens on the footer hairline and grows up to the menu hairline, its top edge
+ * a hairline rising across the full width. It stays between the two frame
+ * hairlines, never over the bars. The old page stays still and gets covered;
+ * the new one stays put inside the window (the image counter-moves the group)
+ * and only settles a touch upwards. A strong ease-out, so it answers the
+ * click at once and spends its time landing.
+ * Going back (components/back-transition.tsx, named page-old and page-new)
+ * plays it in reverse: the current page folds down into the footer hairline,
+ * uncovering the previous one.
+ * The group is the window: its height and position animate, overflow clips
+ * the page, the outline draws the moving hairline (the image pair sits under
+ * it, z-index -1). The math assumes the opening page starts at the top
+ * (scroll 0) and the closing one at --vt-scroll.
+ * The header, the footer and the frame stay put (named site-header,
+ * site-footer and site-frame) above the pages, the frame on top.
  */
-::view-transition-old(.page-out) {
-  animation: page-out 140ms var(--ease-out-soft) both;
+:root {
+  --ease-window: cubic-bezier(0.32, 0.72, 0, 1);
+  --window-duration: 560ms;
+  /* Full open: between the menu and the footer hairlines. */
+  --window-h1: calc(100svh - 2 * var(--bar));
+  /* Closed: a line on the footer hairline, measured from the page's top. */
+  --window-h0: 1px;
+  --window-y0: calc(var(--window-h1) - var(--window-h0));
+  /* How far the page content drifts while the window opens. */
+  --window-settle: 1rem;
+  --vt-scroll: 0px;
+}
+
+::view-transition-group(.page-in),
+::view-transition-group(page-old) {
+  z-index: 1;
+  overflow: clip;
+  outline: 1px solid var(--color-line);
+  outline-offset: -1px;
+  /* Only the top edge of the outline shows: the other three sit on the screen edges. */
+  clip-path: inset(0 1px 1px 1px);
+}
+
+::view-transition-image-pair(.page-in),
+::view-transition-image-pair(page-old) {
+  z-index: -1;
+}
+
+::view-transition-group(.page-in) {
+  animation: window-open var(--window-duration) var(--ease-window) both;
 }
 
 ::view-transition-new(.page-in) {
-  animation: page-in 320ms var(--ease-out-soft) 80ms both;
+  animation: window-open-page var(--window-duration) var(--ease-window) both;
 }
 
-@keyframes page-out {
+::view-transition-group(page-old) {
+  animation: window-close var(--window-duration) var(--ease-window) both;
+}
+
+::view-transition-old(page-old) {
+  animation: window-close-page var(--window-duration) var(--ease-window) both;
+}
+
+/* The page being covered or uncovered waits underneath, untouched. */
+::view-transition-group(.page-out),
+::view-transition-old(.page-out),
+::view-transition-group(page-new),
+::view-transition-new(page-new) {
+  z-index: 0;
+  animation: none;
+}
+
+@keyframes window-open {
+  from {
+    height: var(--window-h0);
+    translate: 0 var(--window-y0);
+  }
   to {
-    opacity: 0;
+    height: var(--window-h1);
+    translate: 0 0;
   }
 }
 
-@keyframes page-in {
+@keyframes window-open-page {
+  from {
+    translate: 0 calc(var(--window-settle) - var(--window-y0));
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes window-close {
+  from {
+    height: var(--window-h1);
+    translate: 0 var(--vt-scroll);
+  }
+  to {
+    height: var(--window-h0);
+    translate: 0 calc(var(--vt-scroll) + var(--window-y0));
+  }
+}
+
+@keyframes window-close-page {
+  from {
+    translate: 0 calc(-1 * var(--vt-scroll));
+  }
+  to {
+    translate: 0 calc(var(--window-settle) - var(--vt-scroll) - var(--window-y0));
+  }
+}
+
+/*
+ * Home intro (app/[locale]/page.tsx): only on a page load straight onto the
+ * home (<html data-intro>, set by an inline script there). The mark comes in
+ * alone, easing up into the middle, and never stops: it keeps drifting up,
+ * slow and steady, to the end. Then the frame builds around it: the four
+ * crosshairs fly in from the screen corners to their places, the hairlines
+ * draw in, and the header and footer text appears. Last, a hairline rises from
+ * the footer bar and closes the scene, carrying the home in under it (the
+ * cover's bottom edge, as in the page transition) up to the menu bar; the home
+ * settles a touch upwards. About two seconds. The reveal is slower and more
+ * even than the page transition, so the line reads.
+ */
+:root {
+  --intro-frame-at: 420ms;
+  --intro-text-at: 820ms;
+  --intro-reveal-at: 1150ms;
+  --intro-reveal: 900ms;
+  --intro-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Each crosshair starts off screen, beyond its corner. */
+.frame-cross-tl {
+  --intro-x: calc(-1 * var(--m) - 3rem);
+  --intro-y: calc(-1 * var(--bar) - 3rem);
+}
+.frame-cross-tr {
+  --intro-x: calc(var(--m) + 3rem);
+  --intro-y: calc(-1 * var(--bar) - 3rem);
+}
+.frame-cross-bl {
+  --intro-x: calc(-1 * var(--m) - 3rem);
+  --intro-y: calc(var(--bar) + 3rem);
+}
+.frame-cross-br {
+  --intro-x: calc(var(--m) + 3rem);
+  --intro-y: calc(var(--bar) + 3rem);
+}
+
+html[data-intro] .frame-cross {
+  animation: home-intro-cross 520ms var(--ease-out-strong) var(--intro-frame-at) both;
+}
+
+html[data-intro] .frame-line {
+  animation: page-fade-in 420ms var(--ease-out-soft) calc(var(--intro-frame-at) + 220ms) both;
+}
+
+html[data-intro] :is(.site-header, .site-footer) > * {
+  animation: page-fade-in 360ms var(--ease-out-soft) var(--intro-text-at) both;
+}
+
+html[data-intro] .site-footer > * {
+  animation-delay: calc(var(--intro-text-at) + 60ms);
+}
+
+@keyframes home-intro-cross {
+  from {
+    transform: translate(var(--intro-x), var(--intro-y));
+  }
+}
+
+.home-intro,
+.home-intro-edge {
+  display: none;
+}
+
+html[data-intro] .home-intro,
+html[data-intro] .home-intro-edge {
+  display: block;
+  position: fixed;
+  inset: var(--bar) 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+html[data-intro] .home-intro {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-canvas);
+  animation: home-intro-out var(--intro-reveal) var(--intro-ease) var(--intro-reveal-at) both;
+}
+
+/* Two motions that add up (translate and transform are separate): the ease
+   into the middle, and a constant drift up from start to finish. */
+html[data-intro] .home-intro-mark {
+  animation:
+    home-intro-mark-in 520ms var(--ease-out-strong) both,
+    home-intro-mark-drift calc(var(--intro-reveal-at) + var(--intro-reveal)) linear both;
+}
+
+/* The hairline on the rising edge: the box's bottom border, moved up its full height. */
+html[data-intro] .home-intro-edge {
+  border-bottom: 1px solid var(--color-line);
+  translate: 0 0.5px;
+  animation:
+    page-fade-in 420ms var(--ease-out-soft) calc(var(--intro-frame-at) + 220ms) both,
+    home-intro-edge var(--intro-reveal) var(--intro-ease) var(--intro-reveal-at) both;
+}
+
+html[data-intro] .home-content {
+  animation: home-intro-settle var(--intro-reveal) var(--intro-ease) var(--intro-reveal-at) both;
+}
+
+@keyframes home-intro-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes home-intro-edge {
+  to {
+    translate: 0 calc(0.5px - 100%);
+  }
+}
+
+@keyframes home-intro-mark-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    translate: 0 1.25rem;
+  }
+}
+
+@keyframes home-intro-mark-drift {
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
+@keyframes home-intro-settle {
+  from {
+    translate: 0 var(--window-settle);
   }
 }
 
 @keyframes page-fade-in {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes home-intro-out-fade {
+  to {
     opacity: 0;
   }
 }
@@ -321,17 +552,46 @@ body:has(#home-bg) .home-content .notify-submit {
 
 ::view-transition-group(site-header),
 ::view-transition-group(site-footer) {
-  z-index: 1;
+  z-index: 2;
 }
 
 ::view-transition-group(site-frame) {
-  z-index: 2;
+  z-index: 3;
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* Pages and photos still fade (it helps to see the change), but nothing moves. */
+  ::view-transition-group(.page-in),
+  ::view-transition-group(page-old) {
+    outline: none;
+    clip-path: none;
+    animation: none;
+  }
+
   ::view-transition-new(.page-in) {
     animation: page-fade-in 200ms var(--ease-out-soft) both;
+  }
+
+  ::view-transition-old(.page-out) {
+    animation: page-fade-out 200ms var(--ease-out-soft) both;
+  }
+
+  /* The intro only fades: the cover goes, nothing moves. */
+  html[data-intro] .home-intro {
+    animation: home-intro-out-fade 240ms var(--ease-out-soft) 500ms both;
+  }
+
+  html[data-intro] .home-intro-mark {
+    animation: page-fade-in 240ms var(--ease-out-soft) both;
+  }
+
+  html[data-intro] .home-intro-edge,
+  html[data-intro] .home-content,
+  html[data-intro] .frame-cross,
+  html[data-intro] .frame-line,
+  html[data-intro] :is(.site-header, .site-footer) > * {
+    animation: none;
+    border: none;
   }
 
   details::details-content,

@@ -21,8 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
  * one baseline. The year hangs under the name. On phones the blocks stack in
  * the same order. In waitlist mode (lib/site-lock.ts) column 8 holds the notify
  * form instead of the shop link, hanging from the same baseline; on phones
- * everything moves up a row or two to make room for it.
+ * everything moves up a row or two to make room for it. A full-width hairline
+ * runs under it all, in a row gap.
+ * A page load straight onto the home (not a navigation inside the site) opens
+ * with the intro: the mark alone in the middle, then the home rises in from the
+ * footer hairline like the page transition (globals.css, "Home intro").
  */
+/** Marks <html> for the intro and clears it when it ends. React doesn't run
+    scripts it inserts on client navigations, so this only fires on a load. */
+const INTRO_SCRIPT =
+  'document.documentElement.setAttribute("data-intro","");var r=function(e){if(!e||e.animationName.indexOf("home-intro-out")===0){document.documentElement.removeAttribute("data-intro");removeEventListener("animationend",r)}};addEventListener("animationend",r);setTimeout(r,3000)';
+
 export default async function HomePage() {
   const [t, meta] = await Promise.all([getTranslations("Home"), getTranslations("Metadata")]);
 
@@ -53,6 +62,12 @@ export default async function HomePage() {
         />
       </div> */}
 
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      <div aria-hidden="true" className="home-intro">
+        <LogoMark className="home-intro-mark w-[clamp(4rem,7cqw,7.5rem)] text-ink" />
+      </div>
+      <div aria-hidden="true" className="home-intro-edge" />
+
       {/* The ten rows between the menu and the footer. */}
       <div className="home-content grid grid-cols-4 grid-rows-[repeat(10,var(--row))] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12">
         <LogoMark
@@ -72,14 +87,25 @@ export default async function HomePage() {
           {t("claim")}
         </p>
 
+        {/* Under the text and the form, edge to edge, in the middle of a row
+            gap: before row 8 (row 10 on phones, where the form sits lower). */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none col-span-full col-start-1 -mx-(--inset) -mt-[calc(0.5*var(--g)+0.5px)] h-px self-start bg-line ${SITE_LOCKED ? "row-start-10 md:row-start-8" : "row-start-8 md:row-start-6"}`}
+        />
+
         {SITE_LOCKED ? (
-          <div className="relative col-span-4 col-start-1 row-start-5 self-end leading-[1.15] md:col-start-8 md:row-start-4">
-            {/* After signing up, only the success message stays, on this baseline. */}
-            <NotifyForm
-              source="home"
-              intro={<p className="max-w-[36ch]">{t("notify")}</p>}
-              formClassName="absolute top-full left-0 w-full pt-(--g)"
-            />
+          // One line tall, so the first line of the text sits on the same
+          // baseline as the name and the claim; the rest of the text, the form
+          // and, after signing up, the success message hang below it.
+          <div className="relative col-span-4 col-start-1 row-start-5 h-[1.15em] self-end leading-[1.15] md:col-start-8 md:row-start-4">
+            <div className="absolute top-0 left-0 w-full">
+              <NotifyForm
+                source="home"
+                intro={<p className="max-w-[36ch]">{t("notify")}</p>}
+                formClassName="pt-(--g)"
+              />
+            </div>
           </div>
         ) : (
           <div className="col-span-4 col-start-1 row-start-7 self-end leading-[1.15] md:col-span-3 md:col-start-8 md:row-start-4">

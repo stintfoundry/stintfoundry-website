@@ -29,7 +29,9 @@ export function ProductImage({
   eager?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-placeholder ${className}`}>
+    // The placeholder tone only marks a missing photo: a photo fades in on the
+    // page itself, as it will sit once loaded.
+    <div className={`relative overflow-hidden ${image ? "" : "bg-placeholder"} ${className}`}>
       {!image && (
         <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
           IMAGE_PENDING

@@ -116,6 +116,10 @@ Services planned for launch, and why (prices as checked in December 2026):
   - Placeholder catalogue images (`public/images/products/`, the test hoodie) once real photos are in Shopify.
   - Brand marks in `src/components/brand.tsx` that no page uses (old logo with text, lockup, triangle badge…), and components or message keys left from earlier designs.
   - `stintfoundry-website.zip` in the project root (keep it out of git).
+- [ ] Shipping setup before the first sale:
+  - Choose the carrier (Correos, an agency or a shipping aggregator) and add its rates to the Shopify shipping zones (`docs/shopify.md`).
+  - Labels: at first, print on A4 (adhesive label sheets, or paper and clear tape), or use the carrier's QR drop-off with no label if it offers one.
+  - Thermal label printer (no ink, 100 × 150 mm rolls, the standard size most carriers generate; entry models such as Zebra, Munbyn or Rollo, about 100–200 €) once there are more than 5–10 orders a week. Check it works with the chosen carrier's label format before buying.
 - [ ] Lighthouse 100 in Performance, Accessibility, Best Practices and SEO on the home, shop, product and legal pages, mobile and desktop (or as close as the stack allows; note what can't reach 100 and why). Measure on production (`www.stintfoundry.com`), not locally.
 - [ ] Security review (first pass done 06.12.2026):
   - [x] No secrets in the repo or its git history (checked `.env*`, Brevo, Shopify and preview tokens); `.env*` and `*.zip` are gitignored. Only `NEXT_PUBLIC_*` values reach the browser.

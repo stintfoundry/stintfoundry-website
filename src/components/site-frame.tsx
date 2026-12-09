@@ -5,12 +5,14 @@ import { Crosshair } from "./brand";
  * margin, one across the full width under the menu bar and above the footer
  * bar, and a crosshair where they meet.
  * The crosshairs sit over the lines. Never intercepts clicks.
+ * The frame-* classes are for the home intro (globals.css), which flies the
+ * crosshairs in from the screen corners and then draws the lines.
  */
 const corners = [
-  "left-(--m) top-(--bar) -translate-x-1/2 -translate-y-1/2",
-  "right-(--m) top-(--bar) translate-x-1/2 -translate-y-1/2",
-  "left-(--m) bottom-(--bar) -translate-x-1/2 translate-y-1/2",
-  "right-(--m) bottom-(--bar) translate-x-1/2 translate-y-1/2",
+  "frame-cross-tl left-(--m) top-(--bar) -translate-x-1/2 -translate-y-1/2",
+  "frame-cross-tr right-(--m) top-(--bar) translate-x-1/2 -translate-y-1/2",
+  "frame-cross-bl left-(--m) bottom-(--bar) -translate-x-1/2 translate-y-1/2",
+  "frame-cross-br right-(--m) bottom-(--bar) translate-x-1/2 translate-y-1/2",
 ];
 
 export function SiteFrame() {
@@ -21,14 +23,14 @@ export function SiteFrame() {
       style={{ viewTransitionName: "site-frame" }}
       className="site-frame pointer-events-none fixed inset-0 z-40"
     >
-      <span className="absolute inset-y-0 left-(--m) w-px -translate-x-1/2 bg-line" />
-      <span className="absolute inset-y-0 right-(--m) w-px translate-x-1/2 bg-line" />
-      <span className="absolute inset-x-0 top-(--bar) h-px -translate-y-1/2 bg-line" />
-      <span className="absolute inset-x-0 bottom-(--bar) h-px translate-y-1/2 bg-line" />
+      <span className="frame-line absolute inset-y-0 left-(--m) w-px -translate-x-1/2 bg-line" />
+      <span className="frame-line absolute inset-y-0 right-(--m) w-px translate-x-1/2 bg-line" />
+      <span className="frame-line absolute inset-x-0 top-(--bar) h-px -translate-y-1/2 bg-line" />
+      <span className="frame-line absolute inset-x-0 bottom-(--bar) h-px translate-y-1/2 bg-line" />
       {corners.map((position) => (
         <Crosshair
           key={position}
-          className={`absolute w-[clamp(1.25rem,2.1cqw,2rem)] text-ink ${position}`}
+          className={`frame-cross absolute w-[clamp(1.25rem,2.1cqw,2rem)] text-ink ${position}`}
         />
       ))}
     </div>

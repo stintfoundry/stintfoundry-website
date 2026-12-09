@@ -55,11 +55,12 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
       onClick={(event) => event.target === ref.current && close()}
       className="cart-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink md:w-[max(24rem,33cqw)] md:border-l md:border-line"
     >
-      {/* Hairlines run the full width of the panel, and the header and the
-          empty strip at the bottom are one bar tall, so they line up with the
-          site's top and bottom lines. */}
+      {/* The header and the empty strip at the bottom are one bar tall; their
+          hairlines run the full width of the panel and are drawn exactly like
+          the frame's (site-frame.tsx, centred on the bar edge), so they line up
+          with the site's top and bottom lines. */}
       <div className="flex h-full flex-col">
-        <div className="flex h-(--bar) shrink-0 items-center justify-between border-b border-line px-(--m)">
+        <div className="flex h-(--bar) shrink-0 items-center justify-between px-(--m)">
           <h2 id="cart-title">
             {t("title")} ({count})
           </h2>
@@ -155,8 +156,16 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
             </div>
           </>
         )}
-        <div aria-hidden="true" className="h-(--bar) shrink-0 border-t border-line" />
+        <div aria-hidden="true" className="h-(--bar) shrink-0" />
       </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-(--bar) h-px -translate-y-1/2 bg-line"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-(--bar) h-px translate-y-1/2 bg-line"
+      />
     </dialog>
   );
 }

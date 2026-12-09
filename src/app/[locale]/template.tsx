@@ -2,7 +2,8 @@ import { ViewTransition, type ReactNode } from "react";
 
 /**
  * Templates remount on every navigation (layouts don't), so each page enters
- * and exits through this boundary with a plain fade (globals.css).
+ * and exits through this boundary: the new page opens in a window that grows
+ * from the bottom bar (globals.css, "Page transition").
  */
 export default function Template({ children }: { children: ReactNode }) {
   return (

@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
-import { Suspense } from "react";
 import { AccordionItem } from "@/components/accordion";
 import { AddToCart } from "@/components/add-to-cart";
-import { Grid } from "@/components/grid";
 import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
 import { ProductGallery } from "@/components/product-gallery";
@@ -54,16 +52,12 @@ export default async function ProductPage({ params }: Props) {
 
   if (!product) notFound();
 
-  return (
-    <Suspense fallback={<ProductSkeleton />}>
-      <ProductDetails product={product} />
-    </Suspense>
-  );
+  // No skeleton: the page arrives whole, inside the page transition.
+  return <ProductDetails product={product} />;
 }
 
 /*
- * Exactly one screen between the menu bar and the footer bar (whose full-width
- * hairlines come from the site frame), divided by a hairline down the middle
+ * Exactly one screen between the menu bar and the footer bar, divided by a hairline down the middle
  * and across under the first row. Row 1: name, the product's own line, and its
  * code and drop. Left: the photos filling the rest, from the left hairline to
  * the middle line (never past the side hairlines).
@@ -219,13 +213,5 @@ async function ProductDetails({ product }: { product: Product }) {
         ))}
       </div>
     </section>
-  );
-}
-
-function ProductSkeleton() {
-  return (
-    <Grid className="md:h-[calc(100svh-2*var(--bar))]">
-      <div className="col-span-4 aspect-square bg-placeholder md:col-span-6 md:col-start-7 md:aspect-auto" />
-    </Grid>
   );
 }
