@@ -32,10 +32,10 @@
     "returns": "Returns and warranty"
   },
   "Home": {
+    "headline": "The weight you wear.",
     "claim": "Leave it on.",
-    "heroCta": "Shop",
-    "notify": "The store opens soon. Leave your email and we'll let you know.",
-    "imageAlt": "A stainless steel chain resting on fresh snow."
+    "heroCta": "Shop now",
+    "notifyCta": "Notify me"
   },
   "Shop": {
     "title": "Shop",
@@ -56,7 +56,6 @@
     "material": "Material",
     "materialBody": "316L stainless steel",
     "careLabel": "Care",
-    "shippingLabel": "Shipping",
     "description": "Description",
     "weight": "Weight",
     "length": "Length",

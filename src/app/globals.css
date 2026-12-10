@@ -9,8 +9,15 @@
   --color-ink: #322a29;
   --color-line: #d8d5d5;
   --color-placeholder: #efeded;
+  /* Label panels (the product's spec strip): a faint grey on the canvas. */
+  --color-panel: #eeeceb;
 
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-overused-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  /* Tracking: -1 % on the one text size; -5 % for anything set large
+     (tracking-display), should it ever appear. */
+  --tracking-base: -0.01em;
+  --tracking-display: -0.05em;
 
   /* One size for everything (11px); the hierarchy comes from placement, not size. */
   --text-base: 0.75rem;
@@ -66,7 +73,8 @@
     container-type: inline-size;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-base);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     font-weight: 400;
@@ -561,6 +569,13 @@ html[data-intro] .home-content {
   z-index: 3;
 }
 
+/* The frame is the same on every page: show only the new copy (two stacked
+   copies would double any translucent hairline for the length of the
+   transition). */
+::view-transition-old(site-frame) {
+  display: none;
+}
+
 /*
  * Noise (experiment): the animated grain from public/textures/noise.gif, tiled
  * over the whole site, above everything and never in the way of a click. Grey
@@ -640,5 +655,42 @@ html[data-intro] .home-content {
   .cart-drawer,
   .cart-drawer::backdrop {
     transition-duration: 0ms;
+  }
+}
+
+/*
+ * The window's moving edge fades as it rises, so it never doubles the menu
+ * hairline when it gets there; going back, it appears out of it. Same easing
+ * as the window, so the fade follows the edge.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.page-in) {
+    animation:
+      window-open var(--window-duration) var(--ease-window) both,
+      window-edge-fade-open var(--window-duration) var(--ease-window) both;
+  }
+
+  ::view-transition-group(page-old) {
+    animation:
+      window-close var(--window-duration) var(--ease-window) both,
+      window-edge-fade-close var(--window-duration) var(--ease-window) both;
+  }
+}
+
+@keyframes window-edge-fade-open {
+  from {
+    outline-color: var(--color-line);
+  }
+  to {
+    outline-color: transparent;
+  }
+}
+
+@keyframes window-edge-fade-close {
+  from {
+    outline-color: transparent;
+  }
+  to {
+    outline-color: var(--color-line);
   }
 }

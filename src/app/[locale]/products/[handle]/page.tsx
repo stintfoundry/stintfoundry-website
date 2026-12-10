@@ -8,12 +8,17 @@ import { BackLink } from "@/components/back-link";
 import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
 import { ProductGallery } from "@/components/product-gallery";
+import { SpecStrip } from "@/components/spec-strip";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
 import { getFormatPrice } from "@/lib/format-price";
 import { absoluteUrl, jsonLd, localizedAlternates, pageOpenGraph } from "@/lib/seo";
 import { CURRENT_HEAT, FREE_SHIPPING_THRESHOLD } from "@/lib/store-config";
+import { MARK_YEAR } from "@/lib/year";
+
+/** The spec label above the accordion, hidden for now (components/spec-strip.tsx). */
+const SHOW_SPEC_STRIP = false;
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -82,6 +87,22 @@ async function ProductDetails({ product }: { product: Product }) {
     { label: t("resists"), value: t("resistsBody") },
   ];
 
+  // Under the buy button (or the notify form): what shipping costs, with the
+  // shipping and returns pages.
+  const shippingNote = (
+    <div className="leading-[1.3]">
+      <p>{t("shippingBody", { amount: shippingAmount })}</p>
+      <p className="flex flex-wrap gap-x-4">
+        <Link href="/shipping" className="body-link">
+          {t("shippingLink")}
+        </Link>
+        <Link href="/legal/returns" className="body-link">
+          {t("returnsLink")}
+        </Link>
+      </p>
+    </div>
+  );
+
   const details = [
     {
       label: t("specs"),
@@ -97,20 +118,6 @@ async function ProductDetails({ product }: { product: Product }) {
       ),
     },
     { label: t("careLabel"), value: t("careBody") },
-    {
-      label: t("shippingLabel"),
-      value: (
-        <>
-          {t("shippingBody", { amount: shippingAmount })}{" "}
-          <Link href="/shipping" className="body-link">
-            {t("shippingLink")}
-          </Link>{" "}
-          <Link href="/legal/returns" className="body-link">
-            {t("returnsLink")}
-          </Link>
-        </>
-      ),
-    },
   ];
 
   // Full-width hairline at the top of a grid row. Every other item has an
@@ -176,15 +183,18 @@ async function ProductDetails({ product }: { product: Product }) {
           buy button (or, in production, the notify form). Scrolls on its own
           if an open accordion below leaves it short of room. */}
       <div className="col-span-4 col-start-1 row-start-3 [scrollbar-width:none] space-y-(--g) py-[calc(1.5*var(--g))] md:col-start-8 md:row-start-2 md:min-h-0 md:overflow-y-auto">
-        <div className="leading-[1.3]">
-          <h1>{product.title}</h1>
-          <Price money={price} />
+        <div>
+          <h1 className="text-[2rem] leading-none font-medium tracking-display">{product.title}</h1>
+          <Price money={price} className="mt-2 block leading-[1.3]" />
         </div>
         <p className="max-w-[56ch]">{product.description}</p>
         {sellable ? (
-          <AddToCart product={product} />
+          <div className="space-y-3 pt-(--g)">
+            <AddToCart product={product} />
+            {shippingNote}
+          </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-3 pt-(--g)">
             <div>
               <p>{t("comingSoon")}</p>
               <p className="max-w-[40ch]">{t("notifyText")}</p>
@@ -194,6 +204,7 @@ async function ProductDetails({ product }: { product: Product }) {
               // One adjustable size: only ask when there is a real choice.
               lengths={lengths.length > 1 ? lengths : []}
             />
+            {shippingNote}
           </div>
         )}
       </div>
@@ -201,6 +212,18 @@ async function ProductDetails({ product }: { product: Product }) {
       {/* Right, row 3: specs, care and shipping. Hairlines across the whole
           block, text on the grid; one open at a time. */}
       <div className="col-span-4 col-start-1 row-start-4 -mx-(--inset) md:col-span-6 md:col-start-7 md:row-start-3 md:mr-[calc(-1*var(--inset))] md:ml-[calc(-0.5*var(--g))]">
+        {SHOW_SPEC_STRIP && (
+          <SpecStrip
+            code={product.code}
+            cells={[
+              { label: t("material"), value: t("materialBody") },
+              { label: t("length"), value: lengths.length > 0 ? lengths.join(" / ") : "TBD" },
+              { label: t("resists"), value: t("resistsBody") },
+            ]}
+            heat={CURRENT_HEAT}
+            year={MARK_YEAR}
+          />
+        )}
         {details.map(({ label, value }) => (
           <AccordionItem
             key={label}

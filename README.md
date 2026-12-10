@@ -1,6 +1,6 @@
 # Stint Foundry website
 
-Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4, IBM Plex Mono in one size, all uppercase, on a 12-column grid. Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
+Storefront for Stint Foundry. Next.js 16 (App Router, Cache Components), next-intl for Spanish and English, Tailwind CSS v4, Overused Grotesk in one size, all uppercase, on a 12-column grid. Product data goes through a small commerce layer that uses a mock catalog today and the Shopify Storefront API later.
 
 ## Getting started
 
@@ -90,8 +90,7 @@ Services planned for launch, and why (prices as checked in December 2026):
 
 ## Before launch
 
-- [x] Typeface (IBM Plex Mono, standing in for Monograf), wordmark, colors and grid
-- [ ] Decide on Monograf: buy the web licence and swap it in `src/app/fonts.ts`, or keep IBM Plex Mono
+- [x] Typeface (Overused Grotesk, 10.12.2026; IBM Plex Mono before), wordmark, colors and grid
 - [ ] Product photos for Dark Star and Burnt Destiny (gray placeholders for now)
 - [x] Default Open Graph image (`public/og.png`, logo and claim; per-page Open Graph via `pageOpenGraph` in `src/lib/seo.ts`)
 - [ ] Favicon with the new logo mark

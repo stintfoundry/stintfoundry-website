@@ -32,10 +32,10 @@
     "returns": "Devoluciones y garantía"
   },
   "Home": {
+    "headline": "The weight you wear.",
     "claim": "Leave it on.",
     "heroCta": "Ver tienda",
-    "notify": "La tienda abre pronto. Déjanos tu email y te avisamos.",
-    "imageAlt": "Una cadena de acero inoxidable sobre nieve fresca."
+    "notifyCta": "Avísame"
   },
   "Shop": {
     "title": "Tienda",
@@ -56,7 +56,6 @@
     "material": "Material",
     "materialBody": "Acero inoxidable 316L",
     "careLabel": "Cuidado",
-    "shippingLabel": "Envío",
     "description": "Descripción",
     "weight": "Peso",
     "length": "Largo",

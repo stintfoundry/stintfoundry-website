@@ -5,7 +5,7 @@ import { FadeImage } from "../fade-image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { startCheckout } from "@/lib/commerce/checkout";
-import { solidButton } from "../add-to-cart";
+import { ArrowRight } from "../arrow";
 import { useFormatPrice } from "../price";
 import { useCart } from "./cart-context";
 
@@ -148,19 +148,22 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
                 {subtotal && <span>{formatPrice(subtotal)}</span>}
               </p>
               <p>{t("shippingNote")}</p>
-              <button
-                type="button"
-                onClick={checkout}
-                disabled={!checkoutEnabled || pending}
-                className={`${solidButton} cursor-pointer active:scale-[0.97]`}
-              >
-                {pending ? t("redirecting") : t("checkout")}
-              </button>
               {failed && <p role="alert">{t("checkoutError")}</p>}
             </div>
+
+            {/* Checkout fills the bottom bar, edge to edge. */}
+            <button
+              type="button"
+              onClick={checkout}
+              disabled={!checkoutEnabled || pending}
+              className="group flex h-(--bar) w-full shrink-0 cursor-pointer items-center justify-between gap-3 bg-ink px-(--m) text-[1rem] font-medium tracking-display whitespace-nowrap text-canvas disabled:cursor-not-allowed"
+            >
+              {pending ? t("redirecting") : t("checkout")}
+              <ArrowRight className="w-[0.875em] transition-transform duration-200 ease-out group-enabled:group-hover:translate-x-[0.15em]" />
+            </button>
           </>
         )}
-        <div aria-hidden="true" className="h-(--bar) shrink-0" />
+        {lines.length === 0 && <div aria-hidden="true" className="h-(--bar) shrink-0" />}
       </div>
       <span
         aria-hidden="true"

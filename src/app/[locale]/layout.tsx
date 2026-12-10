@@ -13,7 +13,7 @@ import { POPSTATE_FIRST } from "@/lib/popstate-first";
 import { SiteFrame } from "@/components/site-frame";
 import { routing, type Locale } from "@/i18n/routing";
 import { allowIndexing, pageOpenGraph, siteUrl } from "@/lib/seo";
-import { plexMono } from "../fonts";
+import { overusedGrotesk } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -41,7 +41,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
 
   return (
     // The home intro marks <html> (data-intro) before hydration.
-    <html lang={locale} className={plexMono.variable} suppressHydrationWarning>
+    <html lang={locale} className={overusedGrotesk.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: POPSTATE_FIRST }} />
       </head>
