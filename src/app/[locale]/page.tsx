@@ -54,7 +54,7 @@ export default async function HomePage() {
       </div>
       <div aria-hidden="true" className="home-intro-edge" />
 
-      <div className="home-content grid min-h-[calc(100svh-2*var(--bar))] grid-cols-4 grid-rows-[repeat(2,var(--row))_auto_auto_minmax(0,1fr)_var(--row)] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12 md:grid-rows-[repeat(3,var(--row))_auto_minmax(0,1fr)_repeat(2,var(--row))]">
+      <div className="home-content grid min-h-[calc(100svh-2*var(--bar))] grid-cols-4 grid-rows-[repeat(2,var(--row))_auto_minmax(0,1fr)_var(--row)_auto] gap-(--g) px-(--inset) py-(--g) md:grid-cols-12 md:grid-rows-[repeat(3,var(--row))_auto_minmax(0,1fr)_repeat(2,var(--row))]">
         <LogoMark className="col-start-1 row-start-2 h-auto w-[clamp(3rem,4.6cqw,5.5rem)] self-center md:col-start-2 md:row-start-3 md:self-start" />
 
         {/* Hairlines: across above and under the band, edge to edge, in the
@@ -79,20 +79,20 @@ export default async function HomePage() {
 
         {/* The band's right cell is the shop link: from the vertical hairline to
             the frame, between the two hairlines across. Fills in ink on hover.
-            On phones it sits under the headline, already filled. */}
+            On phones it closes the page, already filled, down on the footer hairline. */}
         <Link
           href={SITE_LOCKED ? "/notify" : "/shop"}
-          className="group col-span-4 col-start-1 row-start-4 -mx-[calc(1.75*var(--g))] -mt-[calc(0.5*var(--g)-0.5px)] flex items-center justify-between gap-[0.4em] bg-ink py-[calc(0.5*var(--g))] pr-(--g) pl-[calc(1.75*var(--g))] text-[clamp(2rem,3.1cqw,4rem)] leading-[0.95] font-medium tracking-display whitespace-nowrap text-canvas transition-colors duration-200 ease-out md:col-span-5 md:col-start-8 md:row-start-4 md:-my-[calc(0.5*var(--g)-0.5px)] md:mr-[calc(-1.75*var(--g))] md:-ml-[calc(0.5*var(--g)-0.5px)] md:justify-end md:bg-transparent md:text-ink md:hover:bg-ink md:hover:text-canvas md:focus-visible:bg-ink md:focus-visible:text-canvas"
+          className="group col-span-4 col-start-1 row-start-6 -mx-[calc(1.75*var(--g))] -mb-(--g) flex items-center justify-between gap-[0.4em] bg-ink py-[calc(0.5*var(--g))] pr-(--g) pl-[calc(1.75*var(--g))] text-[clamp(2rem,3.1cqw,4rem)] leading-[0.95] font-medium tracking-display whitespace-nowrap text-canvas transition-colors duration-200 ease-out md:col-span-5 md:col-start-8 md:row-start-4 md:-my-[calc(0.5*var(--g)-0.5px)] md:mr-[calc(-1.75*var(--g))] md:-ml-[calc(0.5*var(--g)-0.5px)] md:justify-end md:bg-transparent md:text-ink md:hover:bg-ink md:hover:text-canvas md:focus-visible:bg-ink md:focus-visible:text-canvas"
         >
           {SITE_LOCKED ? t("notifyCta") : t("heroCta")}
           <ArrowRight className="w-[0.7em] transition-transform duration-200 ease-out group-hover:translate-x-[0.12em]" />
         </Link>
 
-        <h1 className="col-span-2 col-start-1 row-start-6 self-end leading-[1.3] md:col-span-3 md:col-start-2">
+        <h1 className="col-span-2 col-start-1 row-start-5 self-end leading-[1.3] md:col-span-3 md:col-start-2 md:row-start-6">
           Stintfoundry Co.
           <span className="block md:hidden">©{MARK_YEAR}</span>
         </h1>
-        <p className="col-span-2 col-start-3 row-start-6 self-end justify-self-end text-right leading-[1.3] md:col-span-3 md:col-start-5 md:justify-self-start md:text-left">
+        <p className="col-span-2 col-start-3 row-start-5 self-end justify-self-end text-right leading-[1.3] md:col-span-3 md:col-start-5 md:row-start-6 md:justify-self-start md:text-left">
           {t("claim")}
         </p>
         <p className="col-span-2 col-start-9 row-start-6 hidden self-end leading-[1.3] md:block">

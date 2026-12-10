@@ -7,18 +7,21 @@ type NavigateEvent = Event & {
 type Navigation = EventTarget & { currentEntry: { index: number; key: string } | null };
 
 /**
- * React skips view transitions on history moves (popstate), so going back
- * runs the page transition itself, the "window" in reverse (globals.css): it
- * holds the popstate, names the current page page-old, starts the view
- * transition, and inside it replays the popstate for Next.js, then names the
- * page that comes back page-new.
+ * React skips view transitions on history moves (popstate), so the browser's
+ * back and forward run the page transition themselves (globals.css): it holds
+ * the popstate, names the current page, starts the view transition, and inside
+ * it replays the popstate for Next.js, then names the page that comes in.
+ * Back plays the "window" in reverse: the current page (page-old) folds down
+ * into the footer hairline, uncovering the previous one (page-new). Forward
+ * plays it as a link does: the next page (page-fwd) opens over the current one
+ * (page-under), at the scroll it was left at.
  * The popstate listener is POPSTATE_FIRST (lib/popstate-first.ts), inlined in
  * <head> by the layout so it runs before Next.js's own; it hands the event to
  * the handler set here.
- * Skipped when the browser already animated
- * the move (a swipe back on iOS), on browser forward (told apart with the
- * Navigation API, where there is one), with reduced motion, and where view
- * transitions don't exist.
+ * Back and forward are told apart with the Navigation API; without it (older
+ * Safari) every move plays as back. Skipped when the browser already animated
+ * the move (a swipe on iOS), with reduced motion, and where view transitions
+ * don't exist.
  */
 type BackWindow = { __backTransition?: (event: PopStateEvent) => boolean };
 if (typeof window !== "undefined" && !(window as BackWindow).__backTransition) listen();
@@ -58,7 +61,6 @@ function listen() {
     if (
       replaying ||
       running ||
-      !back ||
       !old ||
       !document.startViewTransition ||
       (event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition ||
@@ -72,12 +74,13 @@ function listen() {
     if (to !== null) history.scrollRestoration = "manual";
     const from = window.scrollY;
     root.style.setProperty("--vt-scroll", `${from}px`);
+    if (!back) root.style.setProperty("--vt-open-scroll", `${to ?? 0}px`);
     // Chrome restores the scroll anyway, after this event; put it back just
     // before the old page is captured (animation frames run before capture).
     requestAnimationFrame(() => {
       if (window.scrollY !== from) window.scrollTo({ top: from, behavior: "instant" });
     });
-    old.style.viewTransitionName = "page-old";
+    old.style.viewTransitionName = back ? "page-old" : "page-under";
     let page: HTMLElement | null = null;
 
     const transition = document.startViewTransition(async () => {
@@ -94,11 +97,12 @@ function listen() {
       page = await nextPage(old);
       delete doc.startViewTransition;
       if (to !== null) window.scrollTo({ top: to, behavior: "instant" });
-      if (page) page.style.viewTransitionName = "page-new";
+      if (page) page.style.viewTransitionName = back ? "page-new" : "page-fwd";
     });
     transition.finished.finally(() => {
       running = false;
       history.scrollRestoration = restoration;
+      root.style.removeProperty("--vt-open-scroll");
       old.style.viewTransitionName = "";
       if (page) page.style.viewTransitionName = "";
     });

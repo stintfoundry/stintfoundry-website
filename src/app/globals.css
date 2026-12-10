@@ -260,18 +260,22 @@
  * the new one stays put inside the window (the image counter-moves the group)
  * and only settles a touch upwards. A strong ease-out, so it answers the
  * click at once and spends its time landing.
- * Going back (components/back-transition.tsx, named page-old and page-new)
- * plays it in reverse: the current page folds down into the footer hairline,
- * uncovering the previous one.
+ * The browser's back and forward run it too (components/back-transition.tsx).
+ * Back plays it in reverse (page-old over page-new): the current page folds
+ * down into the footer hairline, uncovering the previous one, on an ease-in-out
+ * (an ease-out spent the fold in its first frames and read as a cut). Forward
+ * plays it as a link does (page-fwd over page-under), opening at the scroll
+ * the page was left at (--vt-open-scroll).
  * The group is the window: its height and position animate, overflow clips
  * the page, the outline draws the moving hairline (the image pair sits under
- * it, z-index -1). The math assumes the opening page starts at the top
- * (scroll 0) and the closing one at --vt-scroll.
+ * it, z-index -1). The math assumes the opening page starts at
+ * --vt-open-scroll (0 after a link) and the closing one at --vt-scroll.
  * The header, the footer and the frame stay put (named site-header,
  * site-footer and site-frame) above the pages, the frame on top.
  */
 :root {
   --ease-window: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-window-close: cubic-bezier(0.65, 0, 0.35, 1);
   --window-duration: 560ms;
   /* Full open: from the menu hairline down to a few pixels past the footer
      one, so the window's bottom edge always hides under the footer bar. */
@@ -283,9 +287,11 @@
   /* How far the page content drifts while the window opens. */
   --window-settle: 1rem;
   --vt-scroll: 0px;
+  --vt-open-scroll: 0px;
 }
 
 ::view-transition-group(.page-in),
+::view-transition-group(page-fwd),
 ::view-transition-group(page-old) {
   z-index: 1;
   overflow: clip;
@@ -299,29 +305,34 @@
 }
 
 ::view-transition-image-pair(.page-in),
+::view-transition-image-pair(page-fwd),
 ::view-transition-image-pair(page-old) {
   z-index: -1;
 }
 
-::view-transition-group(.page-in) {
+::view-transition-group(.page-in),
+::view-transition-group(page-fwd) {
   animation: window-open var(--window-duration) var(--ease-window) both;
 }
 
-::view-transition-new(.page-in) {
+::view-transition-new(.page-in),
+::view-transition-new(page-fwd) {
   animation: window-open-page var(--window-duration) var(--ease-window) both;
 }
 
 ::view-transition-group(page-old) {
-  animation: window-close var(--window-duration) var(--ease-window) both;
+  animation: window-close var(--window-duration) var(--ease-window-close) both;
 }
 
 ::view-transition-old(page-old) {
-  animation: window-close-page var(--window-duration) var(--ease-window) both;
+  animation: window-close-page var(--window-duration) var(--ease-window-close) both;
 }
 
 /* The page being covered or uncovered waits underneath, untouched. */
 ::view-transition-group(.page-out),
 ::view-transition-old(.page-out),
+::view-transition-group(page-under),
+::view-transition-old(page-under),
 ::view-transition-group(page-new),
 ::view-transition-new(page-new) {
   z-index: 0;
@@ -331,20 +342,20 @@
 @keyframes window-open {
   from {
     height: var(--window-h0);
-    translate: 0 var(--window-y0);
+    translate: 0 calc(var(--vt-open-scroll) + var(--window-y0));
   }
   to {
     height: var(--window-h1);
-    translate: 0 0;
+    translate: 0 var(--vt-open-scroll);
   }
 }
 
 @keyframes window-open-page {
   from {
-    translate: 0 calc(var(--window-settle) - var(--window-y0));
+    translate: 0 calc(var(--window-settle) - var(--vt-open-scroll) - var(--window-y0));
   }
   to {
-    translate: 0 0;
+    translate: 0 calc(-1 * var(--vt-open-scroll));
   }
 }
 
@@ -615,6 +626,7 @@ html[data-intro] .home-content {
   }
 
   ::view-transition-group(.page-in),
+  ::view-transition-group(page-fwd),
   ::view-transition-group(page-old) {
     outline: none;
     clip-path: none;
@@ -664,7 +676,8 @@ html[data-intro] .home-content {
  * as the window, so the fade follows the edge.
  */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(.page-in) {
+  ::view-transition-group(.page-in),
+  ::view-transition-group(page-fwd) {
     animation:
       window-open var(--window-duration) var(--ease-window) both,
       window-edge-fade-open var(--window-duration) var(--ease-window) both;
@@ -672,8 +685,8 @@ html[data-intro] .home-content {
 
   ::view-transition-group(page-old) {
     animation:
-      window-close var(--window-duration) var(--ease-window) both,
-      window-edge-fade-close var(--window-duration) var(--ease-window) both;
+      window-close var(--window-duration) var(--ease-window-close) both,
+      window-edge-fade-close var(--window-duration) var(--ease-window-close) both;
   }
 }
 

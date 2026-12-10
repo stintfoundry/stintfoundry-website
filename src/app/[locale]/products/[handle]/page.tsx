@@ -185,7 +185,7 @@ async function ProductDetails({ product }: { product: Product }) {
       <div className="col-span-4 col-start-1 row-start-3 [scrollbar-width:none] space-y-(--g) py-[calc(1.5*var(--g))] md:col-start-8 md:row-start-2 md:min-h-0 md:overflow-y-auto">
         <div>
           <h1 className="text-[2rem] leading-none font-medium tracking-display">{product.title}</h1>
-          <Price money={price} className="mt-2 block leading-[1.3]" />
+          <Price money={price} className="mt-2 block text-[0.875rem] leading-[1.3]" />
         </div>
         <p className="max-w-[56ch]">{product.description}</p>
         {sellable ? (

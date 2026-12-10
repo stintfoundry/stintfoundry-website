@@ -5,9 +5,11 @@ import { HomeLogo } from "./home-logo";
 import { PreviewOnly } from "./preview-only";
 
 /**
- * Menu bar at the top, above the top crosshairs. The menu sits centred in
- * columns 5 to 8; on inner pages the checker in column 2 links home (the home
- * page shows it in its body instead). Solid, so content scrolls away under it.
+ * Menu bar at the top, above the top crosshairs. Shop, about and contact sit
+ * centred in columns 5 to 7, one each; the cart stands apart on the right, at
+ * the end of column 12. On inner pages the checker in column 2 links home (the
+ * home page shows it in its body instead). Solid, so content scrolls away
+ * under it.
  */
 export async function Header() {
   const t = await getTranslations("Navigation");
@@ -22,7 +24,7 @@ export async function Header() {
         <HomeLogo />
         <nav
           aria-label={t("mainNavigation")}
-          className="contents md:col-span-4 md:col-start-5 md:grid md:grid-cols-subgrid"
+          className="contents md:col-span-3 md:col-start-5 md:grid md:grid-cols-subgrid"
         >
           {/* Hidden in waitlist mode (lib/site-lock.ts). */}
           <PreviewOnly>
@@ -35,9 +37,11 @@ export async function Header() {
             <Link href="/contact" className="whitespace-nowrap nav-link md:justify-self-center">
               {t("contact")}
             </Link>
-            <CartButton className="md:justify-self-center" />
           </PreviewOnly>
         </nav>
+        <PreviewOnly>
+          <CartButton className="md:col-start-12 md:justify-self-end" />
+        </PreviewOnly>
       </div>
     </header>
   );
