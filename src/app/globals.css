@@ -14,9 +14,9 @@
 
   --font-sans: var(--font-overused-grotesk), ui-sans-serif, system-ui, sans-serif;
 
-  /* Tracking: -1 % on the one text size; -5 % for anything set large
-     (tracking-display), should it ever appear. */
-  --tracking-base: -0.01em;
+  /* Tracking: +1 % on the small text, so it breathes; -5 % for anything set
+     large (tracking-display). */
+  --tracking-base: 0.01em;
   --tracking-display: -0.05em;
 
   /* One size for everything (11px); the hierarchy comes from placement, not size. */

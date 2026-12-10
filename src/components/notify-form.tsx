@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { solidBlock } from "./add-to-cart";
+import { ArrowRight } from "./arrow";
 import { joinNotifyList, type NotifyState } from "@/lib/notify-action";
 import { shippingCountryOptions } from "@/lib/shipping";
 
@@ -11,8 +13,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Notify-list signup: email, country (only those we ship to, see
- * lib/shipping.ts), consent with a link to the privacy policy, and a small
- * solid button. On a product page it also sends the piece and, when
+ * lib/shipping.ts), consent with a link to the privacy policy, and the solid
+ * block as wide as the form. On a product page it also sends the piece and, when
  * there are lengths, the one the person would want, so demand can be read per
  * piece and length. Wording stays on "let me know", never on buying.
  */
@@ -169,13 +171,14 @@ export function NotifyForm({
           </span>
         </label>
 
-        <div className="flex items-center gap-4">
+        <div className="space-y-2">
           <button
             type="submit"
             disabled={pending}
-            className="notify-submit inline-flex h-6 cursor-pointer items-center bg-ink px-2 whitespace-nowrap text-canvas transition-transform duration-150 ease-out active:scale-[0.97] disabled:cursor-wait"
+            className={`${solidBlock} cursor-pointer active:scale-[0.97] disabled:cursor-wait`}
           >
             {pending ? t("sending") : t("submit")}
+            <ArrowRight className="w-[0.875em] transition-transform duration-200 ease-out group-hover:translate-x-[0.15em]" />
           </button>
           {error && (
             <p role="alert" className="normal-case">

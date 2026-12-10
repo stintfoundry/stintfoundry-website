@@ -5,9 +5,12 @@ import type { Product } from "@/lib/commerce";
 import { ArrowRight } from "./arrow";
 import { useCart } from "./cart/cart-context";
 
-/** The add-to-cart block: label left, arrow right, two columns wide. */
-const buyBlock =
-  "group flex h-9 w-full items-center justify-between gap-3 bg-ink px-3 text-[1rem] font-medium tracking-display whitespace-nowrap text-canvas transition-transform duration-150 ease-out disabled:cursor-not-allowed md:w-[calc(2*var(--col)+var(--g))]";
+/** Solid block in ink, label left and arrow right: add to cart, notify me. */
+export const solidBlock =
+  "group flex h-9 w-full items-center justify-between gap-3 bg-ink px-3 text-[1rem] font-medium tracking-display whitespace-nowrap text-canvas transition-transform duration-150 ease-out";
+
+/** The add-to-cart block, two columns wide. */
+const buyBlock = `${solidBlock} disabled:cursor-not-allowed md:w-[calc(2*var(--col)+var(--g))]`;
 
 /**
  * Adds the product to the side cart and opens it. Options (lengths) are not
