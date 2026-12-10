@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     alternates: localizedAlternates("/notify", locale),
     openGraph: pageOpenGraph(locale, t("title"), t("description")),
-    // Not linked yet; it goes live with the launch.
+    // A form page, not something to land on from search.
     robots: { index: false, follow: false },
   };
 }

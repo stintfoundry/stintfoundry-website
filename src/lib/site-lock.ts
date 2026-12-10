@@ -1,7 +1,7 @@
 /**
  * Waitlist mode: while NEXT_PUBLIC_SITE_LOCKED is "true", visitors only see the
- * home page (with the notify form) and the legal pages; every other URL sends
- * them home, and the menu and cart are hidden.
+ * home page, the notify page (the home's button leads there) and the legal
+ * pages; every other URL sends them home, and the menu and cart are hidden.
  *
  * To see the whole site, open any URL with ?preview=<PREVIEW_TOKEN> once: it
  * leaves a cookie for 60 days. ?preview=off removes it. The check runs in
@@ -20,4 +20,10 @@ export const SITE_LOCKED = ["true", "1", "yes"].includes(
 export const PREVIEW_COOKIE = "sf-preview";
 
 /** Internal routes visitors can reach while locked. */
-export const OPEN_ROUTES = ["/", "/legal/notice", "/legal/privacy", "/legal/cookies"] as const;
+export const OPEN_ROUTES = [
+  "/",
+  "/notify",
+  "/legal/notice",
+  "/legal/privacy",
+  "/legal/cookies",
+] as const;
