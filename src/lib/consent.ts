@@ -7,11 +7,11 @@
  */
 /** Categories that can ever be offered; each needs `<name>` and `<name>Text` in Cookies (messages/*.json). */
 export type Category = "analytics";
-// None in use today: Vercel Web Analytics stores nothing on the device. Before
-// loading anything that does (an ad pixel such as Meta's), add its category
-// here, to the type above and to the cookie policy; the banner and the footer
-// panel come back on their own.
-export const OPTIONAL_CATEGORIES: readonly Category[] = [];
+// Analytics: PostHog (lib/analytics.ts). Vercel Web Analytics stores nothing on
+// the device and needs no consent. Anything new that stores data (an ad pixel
+// such as Meta's) gets its category here, in the type above and in the cookie
+// policy.
+export const OPTIONAL_CATEGORIES: readonly Category[] = ["analytics"];
 export type Consent = Record<Category, boolean> & { date: string; version: number };
 
 const KEY = "sf-consent";

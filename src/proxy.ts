@@ -70,6 +70,7 @@ function waitlistGate(request: NextRequest): NextResponse | undefined {
 }
 
 export const config = {
-  // Everything except API routes, Next.js internals and files with an extension.
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // Everything except API routes, PostHog's /ingest (next.config.ts), Next.js
+  // internals and files with an extension.
+  matcher: "/((?!api|ingest|_next|_vercel|.*\\..*).*)",
 };

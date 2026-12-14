@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /*
  * Content-Security-Policy: everything from our own origin (Vercel Analytics
- * included, it's served under /_vercel), Shopify's image CDN, nothing framing
+ * included, it's served under /_vercel; PostHog too, through /ingest), Shopify's image CDN, nothing framing
  * us. 'unsafe-inline' is needed for the inline scripts and styles Next.js
  * writes into statically rendered pages (a nonce would make every page
  * dynamic). Left off in development (hot reload needs eval) and on Vercel
@@ -18,6 +18,8 @@ const csp = [
   "img-src 'self' data: blob: https://cdn.shopify.com",
   "font-src 'self'",
   "connect-src 'self'",
+  // PostHog's session recording compresses in a worker.
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -40,6 +42,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // PostHog's API paths end in a slash; don't redirect them (rewrites below).
+  skipTrailingSlashRedirect: true,
   images: {
     // AVIF first: noticeably smaller than WebP for photos.
     formats: ["image/avif", "image/webp"],
@@ -47,6 +51,20 @@ const nextConfig: NextConfig = {
       // Shopify product images
       { protocol: "https", hostname: "cdn.shopify.com" },
     ],
+  },
+  // PostHog (lib/analytics.ts) through our own domain, to its EU cloud.
+  async rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://eu-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: "https://eu-assets.i.posthog.com/array/:path*",
+      },
+      { source: "/ingest/:path*", destination: "https://eu.i.posthog.com/:path*" },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -120,6 +120,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
           [
             "Lista de aviso. Si nos dejas tu email para que te avisemos cuando abra la tienda, salga una pieza nueva o esté lista la que te interesa, lo usamos solo para eso, junto con la fecha, el idioma, tu país y, si nos lo indicas, la pieza y el largo que te interesan. Base legal: tu consentimiento. Lo guardamos hasta que te des de baja (cada email incluye un enlace para hacerlo) o nos lo pidas.",
             "Estadísticas de visitas. Contamos cuántas personas visitan la web, qué páginas ven, desde qué país y con qué tipo de dispositivo, con Vercel Web Analytics. No usa cookies ni guarda nada en tu dispositivo, y los datos se ven solo de forma agregada, sin identificarte. Base legal: nuestro interés legítimo en saber cómo se usa la web para mejorarla.",
+            "Analítica de uso, solo si la aceptas. Con PostHog vemos qué páginas visitas, por dónde navegas, qué pulsas y hasta qué paso llega una compra, y podemos ver grabaciones de la sesión en las que no aparece lo que escribes en los campos. Te reconocemos con un identificador aleatorio, nunca con tu nombre ni tu email; si llegas al pago, ese identificador acompaña a la compra para saber en qué paso se queda. Base legal: tu consentimiento, que puedes retirar cuando quieras desde el enlace Cookies del pie de página. Lo guardamos un máximo de un año.",
             "Contacto. Si nos escribes, usamos tus datos para responderte. Base legal: tu consentimiento al escribirnos. Los guardamos el tiempo necesario para atender tu consulta.",
             "Pedidos. Cuando la tienda esté activa, usaremos tu nombre, dirección, email y teléfono para gestionar tu compra, el envío, la facturación y las devoluciones. Base legal: la ejecución del contrato de compraventa y el cumplimiento de obligaciones legales. Los guardamos durante los plazos que exige la normativa fiscal y mercantil.",
           ],
@@ -133,6 +134,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
           [
             `Alojamiento web y estadísticas de visitas: ${o.hosting}.`,
             `Envío de emails y gestión de la lista de aviso: ${o.emailProvider}.`,
+            "Analítica de uso (solo si la aceptas): PostHog, con los datos alojados en la Unión Europea.",
             "Plataforma de la tienda y pagos (cuando esté activa): Shopify y su pasarela de pago.",
             "Empresas de transporte, para entregarte los pedidos.",
           ],
@@ -169,6 +171,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
           [
             "Notify list. If you leave your email so we can tell you when the store opens, a new piece comes out or the one you want is ready, we use it only for that, together with the date, the language, your country and, if you tell us, the piece and length you are interested in. Legal basis: your consent. We keep it until you unsubscribe (every email has a link to do so) or ask us to delete it.",
             "Visit statistics. We count how many people visit the site, which pages they see, from which country and on what kind of device, with Vercel Web Analytics. It doesn't use cookies or store anything on your device, and the data is only seen in aggregate, without identifying you. Legal basis: our legitimate interest in knowing how the site is used so we can improve it.",
+            "Usage analytics, only if you accept them. With PostHog we see which pages you visit, how you move around the site, what you click and how far a purchase gets, and we can watch session recordings in which nothing you type into a field appears. We recognise you by a random identifier, never by your name or email; if you go on to pay, that identifier travels with the purchase so we can see which step you stop at. Legal basis: your consent, which you can withdraw at any time from the Cookies link in the footer. We keep it for one year at most.",
             "Contact. If you write to us, we use your details to reply. Legal basis: your consent when you write. We keep them for as long as it takes to deal with your enquiry.",
             "Orders. Once the store is open, we will use your name, address, email and phone number to process your purchase, shipping, invoicing and returns. Legal basis: performance of the sales contract and compliance with legal obligations. We keep them for the periods required by tax and commercial law.",
           ],
@@ -182,6 +185,7 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
           [
             `Web hosting and visit statistics: ${o.hosting}.`,
             `Email sending and notify list: ${o.emailProvider}.`,
+            "Usage analytics (only if you accept them): PostHog, with the data hosted in the European Union.",
             "Store platform and payments (once open): Shopify and its payment gateway.",
             "Carriers, to deliver your orders.",
           ],
@@ -235,9 +239,20 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         ],
       },
       {
+        heading: "Analítica (solo con tu permiso)",
+        body: [
+          "Si aceptas la analítica, PostHog (datos en la Unión Europea) guarda en tu dispositivo un identificador aleatorio para saber que varias visitas son de la misma persona, y datos de la sesión en curso:",
+          [
+            "ph_<clave>_posthog (cookie y almacenamiento local, propia, de PostHog): identificador aleatorio y preferencias de PostHog. Dura un año.",
+            "ph_<clave>_window_id y datos de grabación (almacenamiento de sesión, propio, de PostHog): relacionan la grabación con la pestaña abierta. Se borran al cerrarla.",
+          ],
+          "Si no aceptas, no se carga.",
+        ],
+      },
+      {
         heading: "Cómo gestionarlas",
         body: [
-          "Ahora mismo solo usamos almacenamiento técnico, que no necesita tu consentimiento. Si algún día añadimos cookies opcionales (por ejemplo, de publicidad), te pediremos permiso antes de usarlas y podrás cambiar tu elección desde el enlace Cookies del pie de página. También puedes borrarlas o bloquearlas desde los ajustes de tu navegador; si bloqueas las técnicas, puede que la web no funcione bien.",
+          "Puedes aceptar, rechazar o cambiar tu elección sobre la analítica en cualquier momento desde el enlace Cookies del pie de página; si la retiras, PostHog deja de recoger datos y olvida tu identificador. También puedes borrar o bloquear las cookies desde los ajustes de tu navegador; si bloqueas las técnicas, puede que la web no funcione bien.",
         ],
       },
     ],
@@ -266,9 +281,20 @@ const docs: Record<LegalKey, Record<Locale, LegalSection[]>> = {
         ],
       },
       {
+        heading: "Analytics (only with your permission)",
+        body: [
+          "If you accept analytics, PostHog (data in the European Union) stores a random identifier on your device so it can tell that several visits come from the same person, plus data about the current session:",
+          [
+            "ph_<key>_posthog (cookie and local storage, first party, PostHog): random identifier and PostHog settings. Lasts one year.",
+            "ph_<key>_window_id and recording data (session storage, first party, PostHog): link the recording to the open tab. Deleted when you close it.",
+          ],
+          "If you don't accept, it isn't loaded.",
+        ],
+      },
+      {
         heading: "How to manage them",
         body: [
-          "Right now we only use technical storage, which doesn't need your consent. If we ever add optional cookies (for example, for advertising), we'll ask for your permission before using them and you'll be able to change your choice from the Cookies link in the footer. You can also delete or block them in your browser settings; if you block the technical ones, the site may not work properly.",
+          "You can accept, reject or change your choice about analytics at any time from the Cookies link in the footer; if you withdraw it, PostHog stops collecting data and forgets your identifier. You can also delete or block cookies in your browser settings; if you block the technical ones, the site may not work properly.",
         ],
       },
     ],

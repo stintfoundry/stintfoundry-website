@@ -163,6 +163,6 @@
     "technicalText": "Language, cart and this choice.",
     "alwaysOn": "Always on",
     "analytics": "Analytics",
-    "analyticsText": "Visits and pages viewed. We don't use any yet."
+    "analyticsText": "How the site is used: pages, clicks, how far a purchase gets, and session recordings with what you type hidden (PostHog, EU)."
   }
 }

@@ -7,6 +7,9 @@ import { contextVariables, storefront } from "./providers/shopify";
  * Checkout through Shopify. The cart itself lives in the browser
  * (cart-context.tsx); when the buyer presses "Checkout" we create a
  * Storefront API cart with those lines and send them to its checkoutUrl.
+ * With analytics consent, the visitor's PostHog ids ride along as hidden cart
+ * attributes, so the Shopify pixel (docs/shopify-posthog-pixel.js) can tie the
+ * checkout steps to them.
  */
 
 export type CheckoutLine = { variantId: string; quantity: number };
@@ -51,7 +54,22 @@ function validLines(lines: unknown): CheckoutLine[] | null {
   return ok ? (lines as CheckoutLine[]) : null;
 }
 
-export async function startCheckout(lines: unknown, locale: unknown): Promise<CheckoutResult> {
+/** PostHog ids from lib/analytics.ts: random, so only their shape is checked. */
+function analyticsAttributes(ids: unknown) {
+  const ok = (v: unknown): v is string => typeof v === "string" && /^[\w-]{1,100}$/.test(v);
+  if (!ids || typeof ids !== "object") return [];
+  const { distinctId, sessionId } = ids as Record<string, unknown>;
+  return [
+    ...(ok(distinctId) ? [{ key: "_ph_distinct_id", value: distinctId }] : []),
+    ...(ok(sessionId) ? [{ key: "_ph_session_id", value: sessionId }] : []),
+  ];
+}
+
+export async function startCheckout(
+  lines: unknown,
+  locale: unknown,
+  analytics?: unknown,
+): Promise<CheckoutResult> {
   if (!isShopify()) return { error: "unavailable" };
   const valid = validLines(lines);
   if (!valid) return { error: "failed" };
@@ -70,6 +88,7 @@ export async function startCheckout(lines: unknown, locale: unknown): Promise<Ch
       input: {
         lines: valid.map((l) => ({ merchandiseId: l.variantId, quantity: l.quantity })),
         buyerIdentity: { countryCode: context.country },
+        attributes: analyticsAttributes(analytics),
       },
       ...context,
     });

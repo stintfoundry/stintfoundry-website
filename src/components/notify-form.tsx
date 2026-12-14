@@ -1,8 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { track } from "@/lib/analytics";
 import { solidBlock } from "./add-to-cart";
 import { ArrowRight } from "./arrow";
 import { joinNotifyList, type NotifyState } from "@/lib/notify-action";
@@ -44,8 +45,15 @@ export function NotifyForm({
   const [country, setCountry] = useState("");
   const [consent, setConsent] = useState(false);
   const [check, setCheck] = useState<NotifyState["error"] | null>(null);
+  const done = state.status === "ok";
+  const origin = source ?? (product ? "product" : "notify");
 
-  if (state.status === "ok") {
+  // Who signed up stays in Brevo; analytics only learns that someone did.
+  useEffect(() => {
+    if (done) track("notify_signup", { source: origin, product });
+  }, [done, origin, product]);
+
+  if (done) {
     return (
       <p role="status" aria-live="polite" className="fade-in">
         {product ? t("successProduct") : t("success")}
@@ -88,7 +96,7 @@ export function NotifyForm({
         className={`space-y-4 ${formClassName}`}
       >
         <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="source" value={source ?? (product ? "product" : "notify")} />
+        <input type="hidden" name="source" value={origin} />
         {product && <input type="hidden" name="product" value={product} />}
         {/* Honeypot, hidden from people and assistive tech. */}
         <input

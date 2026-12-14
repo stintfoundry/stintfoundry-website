@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { Product } from "@/lib/commerce";
 import { ArrowRight } from "./arrow";
+import { track } from "@/lib/analytics";
 import { useCart } from "./cart/cart-context";
 
 /** Solid block in ink, label left and arrow right: add to cart, notify me. */
@@ -34,7 +35,13 @@ export function AddToCart({ product }: { product: Product }) {
   return (
     <button
       type="button"
-      onClick={() =>
+      onClick={() => {
+        track("add_to_cart", {
+          handle: product.handle,
+          code: product.code,
+          price: Number(variant.price.amount),
+          currency: variant.price.currencyCode,
+        });
         add({
           variantId: variant.id,
           handle: product.handle,
@@ -42,8 +49,8 @@ export function AddToCart({ product }: { product: Product }) {
           variantTitle: product.variants.length > 1 ? variant.title : "",
           price: variant.price,
           image: product.featuredImage?.url ?? null,
-        })
-      }
+        });
+      }}
       className={`${buyBlock} cursor-pointer active:scale-[0.97]`}
     >
       {t("addToCart")}

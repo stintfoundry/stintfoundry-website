@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FadeImage } from "../fade-image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
+import { analyticsIds, track } from "@/lib/analytics";
 import { startCheckout } from "@/lib/commerce/checkout";
 import { ArrowRight } from "../arrow";
 import { useFormatPrice } from "../price";
@@ -25,10 +26,16 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
 
   function checkout() {
     setFailed(false);
+    track("checkout_clicked", {
+      items: count,
+      value: subtotal ? Number(subtotal.amount) : undefined,
+      currency: subtotal?.currencyCode,
+    });
     startTransition(async () => {
       const result = await startCheckout(
         lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
         locale,
+        await analyticsIds(),
       );
       if ("url" in result) {
         rememberCheckout(result.cartId);

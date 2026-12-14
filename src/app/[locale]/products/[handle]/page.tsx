@@ -9,6 +9,7 @@ import { NotifyForm } from "@/components/notify-form";
 import { Price } from "@/components/price";
 import { ProductGallery } from "@/components/product-gallery";
 import { SpecStrip } from "@/components/spec-strip";
+import { TrackOnView } from "@/components/posthog-consent";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProduct, getProducts, type Product } from "@/lib/commerce";
@@ -126,6 +127,16 @@ async function ProductDetails({ product }: { product: Product }) {
 
   return (
     <section className="relative grid grid-cols-4 gap-x-(--g) px-(--inset) [--col:calc((100cqw-2*var(--inset)-11*var(--g))/12)] md:h-[calc(100svh-2*var(--bar))] md:grid-cols-12 md:grid-rows-[auto_minmax(0,1fr)_auto]">
+      <TrackOnView
+        event="product_viewed"
+        properties={{
+          handle: product.handle,
+          code: product.code,
+          price: Number(price.amount),
+          currency: price.currencyCode,
+          sellable,
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({

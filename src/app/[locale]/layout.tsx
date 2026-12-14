@@ -15,6 +15,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { allowIndexing, pageOpenGraph, siteUrl } from "@/lib/seo";
 import { overusedGrotesk } from "../fonts";
 import "../globals.css";
+import { PostHogConsent } from "@/components/posthog-consent";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -71,6 +72,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             <CookieBanner />
             {/* Cookieless visit counts (Vercel Web Analytics), so no consent needed. */}
             <Analytics />
+            {/* Usage analytics (PostHog), only after consent (lib/analytics.ts). */}
+            <PostHogConsent />
           </CartProvider>
         </NextIntlClientProvider>
       </body>
