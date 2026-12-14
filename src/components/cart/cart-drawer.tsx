@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import posthog from "posthog-js";
 import { FadeImage } from "../fade-image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
@@ -32,8 +33,15 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
       );
       if ("url" in result) {
         rememberCheckout(result.cartId);
+        posthog.capture("checkout_started", {
+          line_count: lines.length,
+          item_count: count,
+          subtotal: subtotal ? Number(subtotal.amount) : undefined,
+          currency: subtotal?.currencyCode,
+        });
         window.location.assign(result.url);
       } else {
+        posthog.capture("checkout_failed", { reason: result.error, item_count: count });
         setFailed(true);
       }
     });
@@ -131,7 +139,14 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
                       </div>
                       <button
                         type="button"
-                        onClick={() => setQuantity(line.variantId, 0)}
+                        onClick={() => {
+                          setQuantity(line.variantId, 0);
+                          posthog.capture("cart_item_removed", {
+                            product_handle: line.handle,
+                            variant_id: line.variantId,
+                            quantity: line.quantity,
+                          });
+                        }}
                         className="ml-auto cursor-pointer nav-link"
                       >
                         {t("remove")}
