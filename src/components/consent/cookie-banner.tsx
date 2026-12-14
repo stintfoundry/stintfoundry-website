@@ -19,7 +19,8 @@ const all = (value: boolean) =>
 
 /**
  * First visit (or after 12 months): a small panel above the footer. Reject and
- * accept are identical buttons, side by side (AEPD guidance); Settings opens
+ * accept are identical buttons, side by side, accept first (AEPD guidance: same
+ * prominence, so reject can't be made weaker); Settings opens
  * the per-category choice. The footer's Cookies link reopens it.
  */
 export function CookieBanner() {
@@ -98,11 +99,11 @@ export function CookieBanner() {
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => decide(all(false))} className={button}>
-          {t("reject")}
-        </button>
         <button type="button" onClick={() => decide(all(true))} className={button}>
           {t("accept")}
+        </button>
+        <button type="button" onClick={() => decide(all(false))} className={button}>
+          {t("reject")}
         </button>
         {settings ? (
           <button type="button" onClick={() => decide(choice)} className={button}>
