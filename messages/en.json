@@ -108,6 +108,12 @@
       "description": "Right of withdrawal, returns and warranty."
     }
   },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "This page couldn't load. Try again in a moment.",
+    "retry": "Try again",
+    "back": "Back to home"
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "This page doesn't exist or has moved.",
@@ -149,7 +155,8 @@
     "countryPlaceholder": "Choose",
     "countryNote": "For now we only ship within the European Union.",
     "errorCountry": "Choose your country.",
-    "errorRate": "Too many tries. Give it a few minutes."
+    "errorRate": "Too many tries. Give it a few minutes.",
+    "errorVerify": "We couldn't check you're not a bot. Wait a second and try again."
   },
   "Cookies": {
     "title": "Cookies",

@@ -8,8 +8,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { CookieBanner } from "@/components/consent/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { BackTransition } from "@/components/back-transition";
-import { POPSTATE_FIRST } from "@/lib/popstate-first";
 import { SiteFrame } from "@/components/site-frame";
 import { routing, type Locale } from "@/i18n/routing";
 import { allowIndexing, pageOpenGraph, siteUrl } from "@/lib/seo";
@@ -43,9 +41,6 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   return (
     // The home intro marks <html> (data-intro) before hydration.
     <html lang={locale} className={overusedGrotesk.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: POPSTATE_FIRST }} />
-      </head>
       <body className="flex min-h-svh flex-col">
         <NextIntlClientProvider>
           <CartProvider>
@@ -56,18 +51,13 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
               {t("skipToContent")}
             </a>
             <Header />
-            <main id="content" className="flex-1">
+            <main id="content" className="flex-1 bg-canvas">
               {children}
             </main>
             <Footer />
             <SiteFrame />
             {/* Film grain over everything (experiment, globals.css "Noise"). */}
-            <div
-              aria-hidden="true"
-              className="site-noise"
-              style={{ viewTransitionName: "site-noise" }}
-            />
-            <BackTransition />
+            <div aria-hidden="true" className="site-noise" />
             <CartDrawer checkoutEnabled={process.env.COMMERCE_PROVIDER === "shopify"} />
             <CookieBanner />
             {/* Cookieless visit counts (Vercel Web Analytics), so no consent needed. */}

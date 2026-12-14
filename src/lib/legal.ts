@@ -18,4 +18,4 @@ export const LEGAL_OWNER = {
 };
 
 /** Date of the last change to the legal texts. */
-export const LEGAL_UPDATED = "14.12.2026";
+export const LEGAL_UPDATED = "15.12.2026";

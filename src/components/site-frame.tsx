@@ -18,12 +18,7 @@ const corners = [
 
 export function SiteFrame() {
   return (
-    <div
-      aria-hidden="true"
-      // Stays in place, above the header, during page transitions (globals.css).
-      style={{ viewTransitionName: "site-frame" }}
-      className="site-frame pointer-events-none fixed inset-0 z-40"
-    >
+    <div aria-hidden="true" className="site-frame pointer-events-none fixed inset-0 z-40">
       <span className="frame-line frame-line-l absolute inset-y-0 left-(--m) w-px -translate-x-1/2 bg-line" />
       <span className="frame-line frame-line-r absolute inset-y-0 right-(--m) w-px translate-x-1/2 bg-line" />
       <span className="frame-line frame-line-t absolute inset-x-0 top-(--bar) h-px -translate-y-1/2 bg-line" />

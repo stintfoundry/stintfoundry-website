@@ -45,8 +45,10 @@ export function legalPage(doc: LegalKey, key: PageKey, pathname: LegalPath) {
       <Grid className="gap-y-(--row) pt-(--page-top) pb-[calc(2*var(--row))]">
         <div className="col-span-4 space-y-(--g) md:col-span-3 md:col-start-2">
           <div>
-            <h1>{pages(`${key}.title`)}</h1>
-            <p>REV {LEGAL_UPDATED}</p>
+            <h1 className="text-[2rem] leading-none font-medium tracking-display">
+              {pages(`${key}.title`)}
+            </h1>
+            <p className="mt-2">REV {LEGAL_UPDATED}</p>
           </div>
           <ul>
             {ALL.filter((item) => item.key !== key).map((item) => (

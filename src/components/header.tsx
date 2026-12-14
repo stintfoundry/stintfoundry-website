@@ -15,11 +15,7 @@ export async function Header() {
   const t = await getTranslations("Navigation");
 
   return (
-    <header
-      // Stays in place during page transitions (see globals.css).
-      style={{ viewTransitionName: "site-header" }}
-      className="site-header sticky top-0 z-30 bg-canvas px-(--inset)"
-    >
+    <header className="site-header sticky top-0 z-30 bg-canvas px-(--inset)">
       <div className="flex h-(--bar) items-center justify-between gap-x-(--g) md:grid md:grid-cols-12">
         <HomeLogo />
         <nav

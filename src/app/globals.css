@@ -252,131 +252,9 @@
   }
 }
 
-/*
- * Page transition, the "window" (src/app/[locale]/template.tsx): the next page
- * opens on the footer hairline and grows up to the menu hairline, its top edge
- * a hairline rising across the full width. It stays between the two frame
- * hairlines, never over the bars. The old page stays still and gets covered;
- * the new one stays put inside the window (the image counter-moves the group)
- * and only settles a touch upwards. A strong ease-out, so it answers the
- * click at once and spends its time landing.
- * The browser's back and forward run it too (components/back-transition.tsx).
- * Back plays it in reverse (page-old over page-new): the current page folds
- * down into the footer hairline, uncovering the previous one, on an ease-in-out
- * (an ease-out spent the fold in its first frames and read as a cut). Forward
- * plays it as a link does (page-fwd over page-under), opening at the scroll
- * the page was left at (--vt-open-scroll).
- * The group is the window: its height and position animate, overflow clips
- * the page, the outline draws the moving hairline (the image pair sits under
- * it, z-index -1). The math assumes the opening page starts at
- * --vt-open-scroll (0 after a link) and the closing one at --vt-scroll.
- * The header, the footer and the frame stay put (named site-header,
- * site-footer and site-frame) above the pages, the frame on top.
- */
+/* How far the home slides up as the intro reveals it (home-intro-settle). */
 :root {
-  --ease-window: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-window-close: cubic-bezier(0.65, 0, 0.35, 1);
-  --window-duration: 560ms;
-  /* Full open: from the menu hairline down to a few pixels past the footer
-     one, so the window's bottom edge always hides under the footer bar. */
-  --window-tuck: 4px;
-  --window-h1: calc(100svh - 2 * var(--bar) + var(--window-tuck));
-  /* Closed: a line just under the footer hairline, measured from the page's top. */
-  --window-h0: 1px;
-  --window-y0: calc(var(--window-h1) - var(--window-h0));
-  /* How far the page content drifts while the window opens. */
   --window-settle: 1rem;
-  --vt-scroll: 0px;
-  --vt-open-scroll: 0px;
-}
-
-::view-transition-group(.page-in),
-::view-transition-group(page-fwd),
-::view-transition-group(page-old) {
-  z-index: 1;
-  overflow: clip;
-  outline: 1px solid var(--color-line);
-  outline-offset: -1px;
-  /* Only the top edge of the outline shows: the sides are clipped off at the
-     screen edges and the bottom sits under the footer bar. (Clipping the
-     bottom edge too left a faint line over the footer hairline while the
-     window moved, from the clip's antialiasing at fractional positions.) */
-  clip-path: inset(0 1px 0 1px);
-}
-
-::view-transition-image-pair(.page-in),
-::view-transition-image-pair(page-fwd),
-::view-transition-image-pair(page-old) {
-  z-index: -1;
-}
-
-::view-transition-group(.page-in),
-::view-transition-group(page-fwd) {
-  animation: window-open var(--window-duration) var(--ease-window) both;
-}
-
-::view-transition-new(.page-in),
-::view-transition-new(page-fwd) {
-  animation: window-open-page var(--window-duration) var(--ease-window) both;
-}
-
-::view-transition-group(page-old) {
-  animation: window-close var(--window-duration) var(--ease-window-close) both;
-}
-
-::view-transition-old(page-old) {
-  animation: window-close-page var(--window-duration) var(--ease-window-close) both;
-}
-
-/* The page being covered or uncovered waits underneath, untouched. */
-::view-transition-group(.page-out),
-::view-transition-old(.page-out),
-::view-transition-group(page-under),
-::view-transition-old(page-under),
-::view-transition-group(page-new),
-::view-transition-new(page-new) {
-  z-index: 0;
-  animation: none;
-}
-
-@keyframes window-open {
-  from {
-    height: var(--window-h0);
-    translate: 0 calc(var(--vt-open-scroll) + var(--window-y0));
-  }
-  to {
-    height: var(--window-h1);
-    translate: 0 var(--vt-open-scroll);
-  }
-}
-
-@keyframes window-open-page {
-  from {
-    translate: 0 calc(var(--window-settle) - var(--vt-open-scroll) - var(--window-y0));
-  }
-  to {
-    translate: 0 calc(-1 * var(--vt-open-scroll));
-  }
-}
-
-@keyframes window-close {
-  from {
-    height: var(--window-h1);
-    translate: 0 var(--vt-scroll);
-  }
-  to {
-    height: var(--window-h0);
-    translate: 0 calc(var(--vt-scroll) + var(--window-y0));
-  }
-}
-
-@keyframes window-close-page {
-  from {
-    translate: 0 calc(-1 * var(--vt-scroll));
-  }
-  to {
-    translate: 0 calc(var(--window-settle) - var(--vt-scroll) - var(--window-y0));
-  }
 }
 
 /*
@@ -547,98 +425,69 @@ html[data-intro] .home-content {
   }
 }
 
-@keyframes page-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes home-intro-out-fade {
   to {
     opacity: 0;
   }
 }
 
-::view-transition-group(site-header),
-::view-transition-old(site-header),
-::view-transition-new(site-header),
-::view-transition-group(site-footer),
-::view-transition-old(site-footer),
-::view-transition-new(site-footer),
-::view-transition-group(site-frame),
-::view-transition-old(site-frame),
-::view-transition-new(site-frame) {
-  animation: none;
-}
-
-::view-transition-group(site-header),
-::view-transition-group(site-footer) {
-  z-index: 2;
-}
-
-::view-transition-group(site-frame) {
-  z-index: 3;
-}
-
-/* The frame is the same on every page: show only the new copy (two stacked
-   copies would double any translucent hairline for the length of the
-   transition). */
-::view-transition-old(site-frame) {
-  display: none;
-}
-
 /*
- * Noise (experiment): the animated grain from public/textures/noise.gif, tiled
- * over the whole site, above everything and never in the way of a click. Grey
- * (the gif is in colour) and faint. It keeps its own place during page
- * transitions (named site-noise, one frozen copy on top). Off for reduced
- * motion. To remove: this block, the two rules under it and the div in
+ * Noise: a still grain tile (public/textures/noise.png, grey, 160 px) over the
+ * whole site, above everything and never in the way of a click. It moves by
+ * jumping the layer around a few times a second, a transform the GPU
+ * composites without repainting anything (the animated gif it replaces
+ * repainted the whole screen 33 times a second). Off for reduced motion.
+ * To remove: this block, the keyframes under it and the div in
  * app/[locale]/layout.tsx.
  */
 .site-noise {
   position: fixed;
-  inset: 0;
+  inset: -160px;
   z-index: 60;
   pointer-events: none;
-  background-image: url("/textures/noise.gif");
+  background-image: url("/textures/noise.png");
   background-repeat: repeat;
   opacity: 0.06;
-  filter: grayscale(1);
+  will-change: transform;
+  animation: site-noise 0.8s steps(1) infinite;
 }
 
-::view-transition-group(site-noise) {
-  z-index: 4;
-  animation: none;
-}
-
-::view-transition-old(site-noise) {
-  display: none;
-}
-
-::view-transition-new(site-noise) {
-  animation: none;
+@keyframes site-noise {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-53px, 37px);
+  }
+  20% {
+    transform: translate(71px, -19px);
+  }
+  30% {
+    transform: translate(-23px, -67px);
+  }
+  40% {
+    transform: translate(41px, 89px);
+  }
+  50% {
+    transform: translate(-97px, 11px);
+  }
+  60% {
+    transform: translate(17px, -43px);
+  }
+  70% {
+    transform: translate(83px, 61px);
+  }
+  80% {
+    transform: translate(-31px, 103px);
+  }
+  90% {
+    transform: translate(59px, -89px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Pages and photos still fade (it helps to see the change), but nothing moves. */
   .site-noise {
     display: none;
-  }
-
-  ::view-transition-group(.page-in),
-  ::view-transition-group(page-fwd),
-  ::view-transition-group(page-old) {
-    outline: none;
-    clip-path: none;
-    animation: none;
-  }
-
-  ::view-transition-new(.page-in) {
-    animation: page-fade-in 200ms var(--ease-out-soft) both;
-  }
-
-  ::view-transition-old(.page-out) {
-    animation: page-fade-out 200ms var(--ease-out-soft) both;
   }
 
   /* The intro only fades: the cover goes, nothing moves. */
@@ -667,43 +516,5 @@ html[data-intro] .home-content {
   .cart-drawer,
   .cart-drawer::backdrop {
     transition-duration: 0ms;
-  }
-}
-
-/*
- * The window's moving edge fades as it rises, so it never doubles the menu
- * hairline when it gets there; going back, it appears out of it. Same easing
- * as the window, so the fade follows the edge.
- */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(.page-in),
-  ::view-transition-group(page-fwd) {
-    animation:
-      window-open var(--window-duration) var(--ease-window) both,
-      window-edge-fade-open var(--window-duration) var(--ease-window) both;
-  }
-
-  ::view-transition-group(page-old) {
-    animation:
-      window-close var(--window-duration) var(--ease-window-close) both,
-      window-edge-fade-close var(--window-duration) var(--ease-window-close) both;
-  }
-}
-
-@keyframes window-edge-fade-open {
-  from {
-    outline-color: var(--color-line);
-  }
-  to {
-    outline-color: transparent;
-  }
-}
-
-@keyframes window-edge-fade-close {
-  from {
-    outline-color: transparent;
-  }
-  to {
-    outline-color: var(--color-line);
   }
 }

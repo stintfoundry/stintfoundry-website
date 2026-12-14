@@ -127,5 +127,6 @@ Services planned for launch, and why (prices as checked in December 2026):
   - [x] Checkout action: validates cart lines and cart IDs before calling Shopify; errors never reach visitors.
   - [ ] 2FA on GitHub, Vercel, Cloudflare, Shopify and Brevo.
   - [ ] Vercel env vars set for Production only where needed; least-privilege keys (Brevo: Contacts only; Shopify: public Storefront token only). Rotate any key that was ever pasted somewhere public.
-  - [ ] If junk signups ever show up: move the rate limit to a shared store (e.g. Upstash Redis) or turn on Brevo's double opt-in.
+  - [x] Notify form bot check: Cloudflare Turnstile (`src/lib/turnstile.ts`); set `TURNSTILE_SECRET` in Vercel (site key built in).
+  - [ ] If junk signups still show up: move the rate limit to a shared store (e.g. Upstash Redis) or turn on Brevo's double opt-in.
   - [ ] Waitlist mode: `PREVIEW_TOKEN` long and random, changed if it leaks.

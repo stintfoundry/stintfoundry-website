@@ -5,10 +5,11 @@ import { headers } from "next/headers";
 import { routing, type Locale } from "@/i18n/routing";
 import { flushPostHogLogs, logError, logInfo } from "./posthog-logs";
 import { isShippingCountry } from "./shipping";
+import { verifyTurnstile } from "./turnstile";
 
 export type NotifyState = {
   status: "idle" | "ok" | "error";
-  error?: "email" | "country" | "consent" | "rate" | "server";
+  error?: "email" | "country" | "consent" | "rate" | "verify" | "server";
 };
 
 type Signup = {
@@ -27,10 +28,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SOURCES = ["home", "notify", "product"];
 
 /*
- * Rate limit: at most 5 signups per IP every 10 minutes, so a script can't fill
- * the Brevo list (and its free-plan quota) with junk. Kept in memory, so it
- * only covers one server instance; enough against casual abuse. For more, move
- * it to a shared store (e.g. Upstash Redis) or turn on Brevo's double opt-in.
+ * Rate limit: at most 5 signups per IP every 10 minutes. Kept in memory, so it
+ * only covers one server instance; the real guard against scripts is
+ * Cloudflare Turnstile (lib/turnstile.ts), with the honeypot below.
  */
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -67,6 +67,9 @@ export async function joinNotifyList(_: NotifyState, form: FormData): Promise<No
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) return { status: "error", error: "rate" };
+  // Cloudflare Turnstile (lib/turnstile.ts): proves a person sent the form.
+  const human = await verifyTurnstile(form.get("cf-turnstile-response"), ip);
+  if (!human) return { status: "error", error: "verify" };
 
   const email = String(form.get("email") ?? "")
     .trim()

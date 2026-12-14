@@ -7,8 +7,7 @@ type NavigationWindow = { navigation?: { canGoBack?: boolean } };
 
 /**
  * "← Back", top left on the shop and product pages. When the visitor came from
- * inside the site it goes back in history, so it plays the reverse page
- * transition and returns to the same scroll (components/back-transition.tsx);
+ * inside the site it goes back in history, so it returns to the same scroll;
  * opened straight from a link or a new tab, it goes to `fallback` instead.
  */
 export function BackLink({

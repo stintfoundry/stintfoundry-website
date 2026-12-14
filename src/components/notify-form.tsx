@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics";
+import { missingTurnstileToken, Turnstile } from "./turnstile";
 import { solidBlock } from "./add-to-cart";
 import { ArrowRight } from "./arrow";
 import { joinNotifyList, type NotifyState } from "@/lib/notify-action";
@@ -71,9 +72,11 @@ export function NotifyForm({
           ? t("errorConsent")
           : problem === "rate"
             ? t("errorRate")
-            : problem === "server"
-              ? t("errorServer")
-              : null;
+            : problem === "verify"
+              ? t("errorVerify")
+              : problem === "server"
+                ? t("errorServer")
+                : null;
 
   return (
     <>
@@ -89,7 +92,9 @@ export function NotifyForm({
               ? "country"
               : !consent
                 ? "consent"
-                : null;
+                : missingTurnstileToken(event.currentTarget)
+                  ? "verify"
+                  : null;
           setCheck(problem);
           if (problem) event.preventDefault();
         }}
@@ -134,7 +139,7 @@ export function NotifyForm({
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={problem === "email" || undefined}
             // 16px on phones so iOS doesn't zoom in on focus.
-            className="w-full border-b border-current bg-transparent pb-1.5 text-[16px] outline-none placeholder:text-base placeholder:text-current placeholder:uppercase placeholder:opacity-60 focus-visible:outline-none md:text-base"
+            className="w-full border-b border-current bg-transparent pb-1.5 text-[16px] outline-none placeholder:text-base placeholder:text-current placeholder:uppercase placeholder:opacity-70 focus-visible:border-b-2 focus-visible:pb-[calc(0.375rem-1px)] md:text-base"
           />
         </label>
 
@@ -178,6 +183,8 @@ export function NotifyForm({
             })}
           </span>
         </label>
+
+        <Turnstile resetKey={state} />
 
         <div className="space-y-2">
           <button
@@ -227,10 +234,11 @@ function SelectRow({
 }) {
   const chosen = options.find((o) => o.value === value);
   const shown = chosen?.label ?? placeholder ?? "";
-  // Until something is chosen the row reads like the email placeholder: grey.
-  const muted = chosen ? "" : "opacity-60";
+  // Until something is chosen the row reads like the email placeholder: grey
+  // (70 %, the lightest that keeps 4.5:1 contrast on the canvas).
+  const muted = chosen ? "" : "opacity-70";
   return (
-    <label className="relative flex cursor-pointer items-baseline justify-between gap-4 border-b border-current pb-1.5">
+    <label className="relative flex cursor-pointer items-baseline justify-between gap-4 border-b border-current pb-1.5 has-[select:focus-visible]:border-b-2 has-[select:focus-visible]:pb-[calc(0.375rem-1px)]">
       <span className={muted}>{label}</span>
       <span aria-hidden="true" className={`flex items-center gap-1.5 text-right ${muted}`}>
         {shown}

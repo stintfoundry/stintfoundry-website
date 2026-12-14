@@ -22,11 +22,12 @@ export function LocaleSwitcher() {
             locale={locale}
             lang={locale}
             hrefLang={locale}
-            aria-label={t(locale)}
             aria-current={locale === current ? "true" : undefined}
             className="nav-link aria-[current=true]:decoration-current"
           >
             {locale.toUpperCase()}
+            {/* Spoken as "ES Español": the name keeps the visible text (WCAG 2.5.3). */}
+            <span className="sr-only"> {t(locale)}</span>
           </Link>
         </li>
       ))}

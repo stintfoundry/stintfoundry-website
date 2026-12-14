@@ -108,6 +108,12 @@
       "description": "Derecho de desistimiento, devoluciones y garantía."
     }
   },
+  "Error": {
+    "title": "Algo ha fallado",
+    "description": "Esta página no ha podido cargar. Prueba de nuevo en un momento.",
+    "retry": "Reintentar",
+    "back": "Volver al inicio"
+  },
   "NotFound": {
     "title": "Página no encontrada",
     "description": "Esta página no existe o se ha movido.",
@@ -149,7 +155,8 @@
     "countryPlaceholder": "Elige",
     "countryNote": "De momento solo enviamos dentro de la Unión Europea.",
     "errorCountry": "Elige tu país.",
-    "errorRate": "Demasiados intentos. Prueba dentro de unos minutos."
+    "errorRate": "Demasiados intentos. Prueba dentro de unos minutos.",
+    "errorVerify": "No hemos podido comprobar que no eres un bot. Espera un segundo y vuelve a intentarlo."
   },
   "Cookies": {
     "title": "Cookies",

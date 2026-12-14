@@ -28,7 +28,9 @@ export function PageIntro({
 }) {
   return (
     <Grid className="gap-y-4 pt-(--page-top)">
-      <h1 className="col-span-4 md:col-span-3 md:col-start-2">{title}</h1>
+      <h1 className="col-span-4 text-[2rem] leading-none font-medium tracking-display md:col-span-3 md:col-start-2">
+        {title}
+      </h1>
       {text && <div className="col-span-4 md:col-span-3 md:col-start-5">{text}</div>}
       {aside && <div className="col-span-4 md:col-span-3 md:col-start-8">{aside}</div>}
     </Grid>
