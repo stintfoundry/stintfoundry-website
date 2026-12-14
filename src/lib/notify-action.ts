@@ -3,6 +3,7 @@
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { routing, type Locale } from "@/i18n/routing";
+import { flushPostHogLogs, logError, logInfo } from "./posthog-logs";
 import { isShippingCountry } from "./shipping";
 
 export type NotifyState = {
@@ -103,9 +104,18 @@ export async function joinNotifyList(_: NotifyState, form: FormData): Promise<No
     } else {
       throw new Error("No notify storage configured (BREVO_API_KEY / WAITLIST_WEBHOOK_URL)");
     }
+    logInfo("notify signup saved", { source, locale, country, product: signup.product });
+    flushPostHogLogs();
     return { status: "ok" };
   } catch (error) {
     console.error("[notify] could not save signup:", error);
+    logError("notify signup failed", {
+      source,
+      locale,
+      country,
+      "error.type": error instanceof Error ? error.name : "unknown",
+    });
+    flushPostHogLogs();
     return { status: "error", error: "server" };
   }
 }

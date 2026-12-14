@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import posthog from "posthog-js";
 import { useActionState, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { solidBlock } from "./add-to-cart";
@@ -37,7 +38,22 @@ export function NotifyForm({
 }) {
   const t = useTranslations("Notify");
   const locale = useLocale();
-  const [state, action, pending] = useActionState(joinNotifyList, initial);
+  const [state, action, pending] = useActionState(
+    async (prev: NotifyState, form: FormData): Promise<NotifyState> => {
+      const result = await joinNotifyList(prev, form);
+      if (result.status === "ok") {
+        posthog.capture("notify_list_joined", {
+          source: source ?? (product ? "product" : "notify"),
+          product: product || undefined,
+          length: String(form.get("length") ?? "") || undefined,
+          country: String(form.get("country") ?? "") || undefined,
+          locale,
+        });
+      }
+      return result;
+    },
+    initial,
+  );
   // Controlled, so nothing typed is lost when a check fails.
   const [email, setEmail] = useState("");
   const [length, setLength] = useState("");

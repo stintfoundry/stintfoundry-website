@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import posthog from "posthog-js";
 import type { Product } from "@/lib/commerce";
 import { ArrowRight } from "./arrow";
 import { useCart } from "./cart/cart-context";
@@ -34,7 +35,7 @@ export function AddToCart({ product }: { product: Product }) {
   return (
     <button
       type="button"
-      onClick={() =>
+      onClick={() => {
         add({
           variantId: variant.id,
           handle: product.handle,
@@ -42,8 +43,15 @@ export function AddToCart({ product }: { product: Product }) {
           variantTitle: product.variants.length > 1 ? variant.title : "",
           price: variant.price,
           image: product.featuredImage?.url ?? null,
-        })
-      }
+        });
+        posthog.capture("product_added_to_cart", {
+          product_handle: product.handle,
+          product_title: product.title,
+          variant_id: variant.id,
+          price: Number(variant.price.amount),
+          currency: variant.price.currencyCode,
+        });
+      }}
       className={`${buyBlock} cursor-pointer active:scale-[0.97]`}
     >
       {t("addToCart")}
