@@ -1,6 +1,7 @@
 "use server";
 
 import { routing, type Locale } from "@/i18n/routing";
+import { flushPostHogLogs, logError, logInfo } from "../posthog-logs";
 import { contextVariables, storefront } from "./providers/shopify";
 
 /**
@@ -95,11 +96,23 @@ export async function startCheckout(
     const { cart, userErrors } = data.cartCreate;
     if (!cart || userErrors.length > 0) {
       console.error("[checkout] cartCreate errors", userErrors);
+      logError("checkout cart creation rejected", {
+        locale: lang,
+        "user_errors.count": userErrors.length,
+      });
+      flushPostHogLogs();
       return { error: "failed" };
     }
+    logInfo("checkout cart created", { locale: lang, "lines.count": valid.length });
+    flushPostHogLogs();
     return { url: cart.checkoutUrl, cartId: cart.id };
   } catch (error) {
     console.error("[checkout]", error);
+    logError("checkout cart creation failed", {
+      locale: lang,
+      "error.type": error instanceof Error ? error.name : "unknown",
+    });
+    flushPostHogLogs();
     return { error: "failed" };
   }
 }

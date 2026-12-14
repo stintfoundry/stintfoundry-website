@@ -46,3 +46,4 @@ next-env.d.ts
 
 # private business notes (costs, suppliers): never committed
 /private/
+.env.local

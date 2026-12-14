@@ -17,7 +17,13 @@ import { CONSENT_EVENT, hasConsent } from "./consent";
 const TOKEN = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 
 export type AnalyticsEvent =
-  "product_viewed" | "add_to_cart" | "cart_opened" | "checkout_clicked" | "notify_signup";
+  | "product_viewed"
+  | "add_to_cart"
+  | "cart_opened"
+  | "cart_item_removed"
+  | "checkout_clicked"
+  | "checkout_failed"
+  | "notify_signup";
 
 let loading: Promise<PostHog> | null = null;
 
@@ -31,6 +37,8 @@ function start() {
       // Anonymous visitors only: no person profiles, nobody is identified.
       person_profiles: "identified_only",
       session_recording: { maskAllInputs: true },
+      // Unhandled errors to Error Tracking (app/global-error.tsx covers the root).
+      capture_exceptions: true,
     });
     return posthog;
   });

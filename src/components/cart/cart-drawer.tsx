@@ -41,6 +41,7 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
         rememberCheckout(result.cartId);
         window.location.assign(result.url);
       } else {
+        track("checkout_failed", { reason: result.error, items: count });
         setFailed(true);
       }
     });
@@ -138,7 +139,13 @@ export function CartDrawer({ checkoutEnabled = false }: { checkoutEnabled?: bool
                       </div>
                       <button
                         type="button"
-                        onClick={() => setQuantity(line.variantId, 0)}
+                        onClick={() => {
+                          setQuantity(line.variantId, 0);
+                          track("cart_item_removed", {
+                            handle: line.handle,
+                            quantity: line.quantity,
+                          });
+                        }}
                         className="ml-auto cursor-pointer nav-link"
                       >
                         {t("remove")}
