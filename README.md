@@ -94,6 +94,8 @@ Services planned for launch, and why (prices as checked in December 2026):
 - [ ] Product photos for Dark Star and Burnt Destiny (gray placeholders for now)
 - [x] Default Open Graph image (`public/og.png`, logo and claim; per-page Open Graph via `pageOpenGraph` in `src/lib/seo.ts`)
 - [ ] Favicon with the new logo mark
+- [x] Redesign the notify-list welcome email (`emails/welcome.{en,es}.html`, from the Figma frames, 15.12.2026)
+- [ ] Re-paste the welcome emails in Brevo (Code your own) after deploying `public/email/`, fill in the owner data in their footer, and make sure the logo doesn't show as an attachment (Brevo's "embed images" option off).
 - [x] Claim ("Leave it on.") and mission in `messages/*.json`, emails and [docs/brand.md](docs/brand.md)
 - [ ] Final copy for the remaining pages (FAQ, size guide, shipping, contact) following docs/brand.md
 - [ ] Legal pages written (required before the first sale, pre-orders included); have them reviewed by a lawyer or gestoría

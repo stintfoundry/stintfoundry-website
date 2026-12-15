@@ -4,45 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <title>Estás en la lista</title>
+<!--
+  Notify-list welcome email (Brevo automation), composed from the Figma frames
+  "EMAIL CONFIRMATION ES/EN" (IG FEED page) at 600 px: the 1080 px frame scaled
+  by 0.556. Overused Grotesk loads from the site (public/email/fonts) in the
+  clients that allow web fonts (Apple Mail, iOS Mail, Outlook for Mac,
+  Thunderbird); Gmail and Outlook for Windows fall back to Helvetica/Arial.
+  Images: logo in Brevo's library; the crosshair line is public/email/cross.png.
+  Brevo tag: {{ unsubscribe }}. Subject and preview text go in Brevo's fields.
+-->
 <style>
-  body { margin: 0; padding: 0; background: #fcfbfb; }
+  @font-face { font-family: 'Overused Grotesk'; font-weight: 400; font-style: normal; src: url('https://www.stintfoundry.com/email/fonts/OverusedGrotesk-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Overused Grotesk'; font-weight: 500; font-style: normal; src: url('https://www.stintfoundry.com/email/fonts/OverusedGrotesk-Medium.woff2') format('woff2'); }
+  body { margin: 0; padding: 0; background: #fcfbfb; -webkit-text-size-adjust: 100%; }
   a { color: #322a29; }
-  @media (max-width: 600px) { .frame { width: 100% !important; } .pad { padding: 32px 20px !important; } }
+  @media (max-width: 600px) {
+    .frame { width: 100% !important; }
+    .title { font-size: 48px !important; }
+    .text { font-size: 15px !important; }
+    .head { padding-left: 16px !important; padding-right: 16px !important; }
+    .gap-l { padding-top: 64px !important; }
+    .gap-m { padding-top: 48px !important; }
+    .d { display: none !important; }
+  }
 </style>
 </head>
 <body style="margin:0;padding:0;background:#fcfbfb;">
-<!-- Welcome email for the notify list (Brevo automation). Subject and preview text go in Brevo's own fields, not here. Brevo tags: {{ contact.PRODUCT }}, {{ unsubscribe }}.
-     The logo (public/email/logo.png) is hosted in Brevo's image library. -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fcfbfb;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Gracias por apuntarte. Te escribiremos antes de abrir la tienda.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fcfbfb;">
   <tr>
-    <td align="center" style="padding:40px 12px;">
-      <table role="presentation" class="frame" width="560" cellpadding="0" cellspacing="0" style="width:560px;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;">
+    <td align="center" style="padding:0;">
+      <table role="presentation" class="frame" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#fcfbfb;">
         <tr>
-          <td class="pad" style="padding:40px 36px;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#322a29;text-transform:uppercase;letter-spacing:-0.01em;">
-            <img src="https://img.mailinblue.com/13031355/images/content_library/original/6b14180d53dd986d355eea1a.png" width="72" height="19" alt="Stint Foundry" style="display:block;border:0;width:72px;height:auto;margin:0 0 20px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td style="font-family:inherit;font-size:13px;color:#322a29;">STINTFOUNDRY CO.</td>
-                <td align="right" style="font-family:inherit;font-size:13px;color:#322a29;">HEAT_01 &copy;2027</td>
+                <td class="head" align="left" valign="top" style="padding:36px 0 0 45px;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.2;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;">Stintfoundry Co.<br>&copy;2027</td>
+                <td class="head" align="right" valign="top" style="padding:36px 45px 0 0;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.2;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;">Leave it on.</td>
               </tr>
             </table>
-
-            <p style="margin:64px 0 16px;">Ya estás en la lista.</p>
-            <p style="margin:0 0 16px;">Gracias por apuntarte. Seguimos fundiendo y te escribiremos cuando abra la tienda.</p>
-            {% if contact.PRODUCT %}
-            <p style="margin:0 0 16px;">Nos dijiste que te interesa {{ contact.PRODUCT }}.</p>
-            {% endif %}
-            <p style="margin:0 0 16px;">Hasta entonces no te mandaremos nada más.</p>
-            <p style="margin:0 0 56px;">Si tienes cualquier duda, responde a este email.</p>
-
-            <p style="margin:0 0 4px;">Leave it on.</p>
-            <p style="margin:0 0 4px;">Stint Foundry</p>
-            <p style="margin:0 0 72px;"><a href="https://stintfoundry.com" style="color:#322a29;text-decoration:underline;">STINTFOUNDRY.COM</a></p>
-
-            <p style="margin:0;padding-top:16px;border-top:1px solid #d8d5d5;font-size:11px;line-height:1.5;">
-              Te llega este email porque te apuntaste en stintfoundry.com. <a href="{{ unsubscribe }}" style="color:#322a29;text-decoration:underline;">Darte de baja</a>
-            </p>
+            <a href="https://www.stintfoundry.com" style="display:inline-block;margin-top:6px;"><img src="https://img.mailinblue.com/13031355/images/content_library/original/6b14180d53dd986d355eea1a.png" width="80" alt="Stint Foundry" style="display:block;border:0;width:80px;height:auto;"></a>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td class="gap-l" width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;padding:113px 24px 0;">
+            <h1 class="title" style="margin:0;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;font-size:77px;line-height:0.9;letter-spacing:-0.05em;color:#322a29;">ESTÁS EN<br>LA LISTA.</h1>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;padding:30px 24px 160px;">
+            <p class="text" style="margin:0 auto;max-width:400px;font-size:18px;line-height:1.4;">Gracias por apuntarte. Te escribiremos antes de abrir la tienda, para que te enteres antes que nadie.</p>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="font-size:0;line-height:0;"><img src="https://www.stintfoundry.com/email/cross.png" width="600" height="10" alt="" style="display:block;border:0;width:100%;height:auto;"></td>
+        </tr>
+        <tr>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td class="gap-m" width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;padding:86px 24px 0;">
+            <p class="text" style="margin:0;font-size:18px;line-height:1.4;">Te escribiremos antes de abrir la tienda <br class="d">y cuando haya piezas nuevas. Nada más. <br class="d">Puedes darte de baja cuando quieras.</p>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td class="gap-l" width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;padding:116px 24px 0;">
+            <p class="text" style="margin:0;font-size:18px;line-height:1.4;">¿Dudas?<br>Responde a este email.</p>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+          <td class="gap-m" width="88%" align="center" style="width:88%;border-left:1px solid #d8d5d5;border-right:1px solid #d8d5d5;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;color:#322a29;text-transform:uppercase;letter-spacing:-0.02em;padding:72px 24px 36px;">
+            <a href="https://www.stintfoundry.com" style="font-size:13px;line-height:1;color:#322a29;text-decoration:none;">stintfoundry.com</a>
+          </td>
+          <td width="6%" style="width:6%;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+      </table>
+      <table role="presentation" class="frame" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+        <tr>
+          <td align="center" style="padding:24px 24px 40px;font-family:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.5;color:#6f6968;">
+            Recibes este email porque te apuntaste a la lista de aviso de Stint Foundry en stintfoundry.com.<br>
+            <a href="{{ unsubscribe }}" style="color:#6f6968;">Darte de baja</a> &middot; <a href="https://www.stintfoundry.com/es/legal/privacidad" style="color:#6f6968;">Política de privacidad</a><br>
+            Stint Foundry · Unax · 48610 &middot; <a href="mailto:hello@stintfoundry.com" style="color:#6f6968;">hello@stintfoundry.com</a>
           </td>
         </tr>
       </table>
